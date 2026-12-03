@@ -22,22 +22,22 @@ export interface ButtonProps
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-on-primary border border-primary hover:bg-primary-hover hover:border-primary-hover shadow-xs",
+    "bg-primary text-on-primary border border-transparent hover:bg-primary-hover shadow-[var(--glow-primary)] hover:shadow-[0_10px_28px_-4px_var(--primary)]",
   secondary:
-    "bg-surface text-text border border-border hover:bg-surface-2 hover:border-text-muted/40 shadow-[var(--shadow-card)]",
+    "bg-surface text-text border border-border hover:bg-surface-2 hover:border-primary/40 shadow-[var(--shadow-card)]",
   ghost:
     "bg-transparent text-text border border-transparent hover:bg-surface-2 hover:text-primary",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs gap-1.5 md:h-9 md:px-3.5 md:text-small",
-  md: "h-9 px-4 text-xs gap-1.5 md:h-10 md:px-5 md:text-small md:gap-2",
-  lg: "h-10 px-4.5 text-[13px] gap-2 md:h-12 md:px-6 md:text-small md:gap-2.5",
+  sm: "h-8 px-3 text-xs gap-1 md:h-9 md:px-4 md:text-small md:gap-1.5",
+  md: "h-9 px-4 text-xs gap-1.5 md:h-11 md:px-6 md:text-small md:gap-2",
+  lg: "h-10 px-4.5 text-[13px] gap-1.5 md:h-13 md:px-7 md:text-body md:gap-2.5",
 };
 
 /**
  * Section 6 Primitive — Button (primary, secondary, ghost)
- * - Radius: 8px (rounded-input control radius)
+ * - Radius: 999px (rounded-pill) per Section 2.5
  * - Renders a Next.js `<Link>` when `href` is provided so `<button>` is never nested inside `<a>`.
  */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -61,9 +61,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || isLoading;
 
     const sharedClassName = cn(
-      "group relative inline-flex items-center justify-center rounded-input font-medium select-none",
-      "transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-      "active:scale-[0.99]",
+      "group relative inline-flex items-center justify-center rounded-pill font-medium select-none",
+      "transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+      "active:scale-[0.98]",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
       "disabled:pointer-events-none disabled:opacity-50",
       variantClasses[variant],

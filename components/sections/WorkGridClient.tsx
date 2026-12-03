@@ -130,7 +130,7 @@ export function WorkGridClient() {
                     </div>
                   </DeviceMockup>
 
-                  <h2 className="font-heading text-lg md:text-xl font-semibold text-text group-hover:text-primary transition-colors">
+                  <h2 className="font-heading text-2xl font-semibold text-text group-hover:text-primary transition-colors">
                     {project.title}
                   </h2>
                   <p className="text-small text-text-muted leading-relaxed">
@@ -138,11 +138,11 @@ export function WorkGridClient() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-text group-hover:text-primary transition-colors">
+                <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
                   <span>Open Interactive Concept Demo</span>
                   <ArrowRight
                     strokeWidth={1.5}
-                    className="h-4 w-4 text-text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary"
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5"
                   />
                 </div>
               </div>

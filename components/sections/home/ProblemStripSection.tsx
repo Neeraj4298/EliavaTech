@@ -48,18 +48,18 @@ export function ProblemStripSection() {
                 <Card
                   variant="default"
                   padding="sm"
-                  className="h-full flex flex-col justify-between gap-4 hover:border-text-muted/40"
+                  className="group h-full flex flex-col justify-between gap-4 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5"
                 >
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-input border border-border bg-surface-2 text-text-muted">
-                        <Icon strokeWidth={1.5} className="h-4 w-4" />
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-input border border-border bg-surface-2 text-primary transition-transform duration-200 group-hover:scale-105">
+                        <Icon strokeWidth={1.5} className="h-5 w-5" />
                       </span>
                       <span className="font-mono text-xs text-text-muted tabular-nums">
                         0{idx + 1}
                       </span>
                     </div>
-                    <h3 className="font-heading text-base font-semibold text-text">
+                    <h3 className="font-heading text-base font-semibold text-text group-hover:text-primary transition-colors">
                       {card.title}
                     </h3>
                   </div>

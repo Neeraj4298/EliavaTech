@@ -414,13 +414,13 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
               disabled={!canSend}
               aria-label="Send message"
               className={cn(
-                "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-input transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 canSend
-                  ? "bg-primary text-on-primary hover:bg-primary-hover"
-                  : "border border-border bg-surface-2 text-text-muted cursor-not-allowed"
+                  ? "bg-primary text-white shadow-[var(--glow-primary)] hover:bg-primary-hover hover:scale-105 active:scale-95"
+                  : "border border-primary/35 bg-primary/15 text-primary cursor-not-allowed"
               )}
             >
-              <Send strokeWidth={1.5} className="h-3.5 w-3.5" />
+              <Send strokeWidth={1.85} className="h-4 w-4 -ml-0.5" />
             </button>
           </div>
         </div>

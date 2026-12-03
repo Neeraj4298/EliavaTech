@@ -114,7 +114,7 @@ export function WorkPreviewSection() {
                         )}
                       </DeviceMockup>
 
-                      <h3 className="font-heading text-lg md:text-xl font-semibold text-text group-hover:text-primary transition-colors">
+                      <h3 className="font-heading text-xl font-semibold text-text group-hover:text-primary transition-colors">
                         {project.title}
                       </h3>
                       <p className="text-small text-text-muted leading-relaxed">
@@ -122,11 +122,11 @@ export function WorkPreviewSection() {
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-text group-hover:text-primary transition-colors">
+                    <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
                       <span>Inspect Concept Project</span>
                       <ArrowRight
                         strokeWidth={1.5}
-                        className="h-4 w-4 text-text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5"
                       />
                     </div>
                   </div>

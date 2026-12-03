@@ -92,10 +92,10 @@ export function ProcessTimelineSection() {
             return (
               <Card
                 key={item.step}
-                variant="default"
+                variant={isActivated ? "elevated" : "default"}
                 className={cn(
-                  "flex flex-col justify-between gap-5 transition-colors duration-200",
-                  isActivated && "border-text-muted/40"
+                  "flex flex-col justify-between gap-5 transition-all duration-250 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5",
+                  isActivated && "border-primary/50"
                 )}
               >
                 <div className="space-y-3">

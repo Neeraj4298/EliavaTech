@@ -69,7 +69,7 @@ export function Cursor() {
 
   if (!isEnabled) return null;
 
-  const ringScale = label ? 2.0 : hovered ? 1.35 : 1;
+  const ringScale = label ? 2.15 : hovered ? 1.55 : 1;
 
   return (
     <div
@@ -81,9 +81,9 @@ export function Cursor() {
         style={{
           x: mouseX,
           y: mouseY,
-          opacity: visible ? (label ? 0 : 0.75) : 0,
+          opacity: visible ? (label ? 0 : 1) : 0,
         }}
-        className="fixed left-0 top-0 -ml-0.5 -mt-0.5 h-1.5 w-1.5 rounded-full bg-text will-change-[transform,opacity]"
+        className="fixed left-0 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-primary will-change-[transform,opacity]"
       />
 
       {/* Trailing ring */}
@@ -94,16 +94,17 @@ export function Cursor() {
         }}
         animate={{
           scale: ringScale,
-          opacity: visible ? (hovered || label ? 1 : 0.45) : 0,
+          opacity: visible ? 1 : 0,
         }}
         transition={{
-          duration: 0.18,
-          ease: [0.22, 1, 0.36, 1],
+          type: "spring",
+          stiffness: 260,
+          damping: 24,
         }}
-        className="fixed left-0 top-0 -ml-3.5 -mt-3.5 flex h-7 w-7 items-center justify-center rounded-full border border-text-muted/45 bg-surface/70 backdrop-blur-[1px] will-change-[transform,opacity]"
+        className="fixed left-0 top-0 -ml-4 -mt-4 flex h-8 w-8 items-center justify-center rounded-full border border-primary/65 bg-primary/10 backdrop-blur-[2px] will-change-[transform,opacity]"
       >
         {label && (
-          <span className="scale-[0.5] font-mono text-[10px] font-medium text-text">
+          <span className="scale-[0.46] font-mono text-[10px] font-semibold uppercase tracking-wider text-text">
             {label}
           </span>
         )}

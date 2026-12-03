@@ -81,9 +81,9 @@ export default function IndustriesPage() {
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-text group-hover:text-primary transition-colors">
+                    <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
                       <span>View Workflow and Bundle</span>
-                      <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                      <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
                     </div>
                   </div>
                 </TiltCard>

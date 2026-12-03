@@ -83,13 +83,13 @@ export function Navbar() {
                     className={cn(
                       "group relative inline-flex items-center gap-1 px-3.5 py-2 text-small font-medium transition-colors",
                       isActive || (link.hasMegaMenu && megaMenuOpen)
-                        ? "text-text"
-                        : "text-text-muted hover:text-text"
+                        ? "text-primary"
+                        : "text-text hover:text-primary"
                     )}
                   >
                     <span
                       className={cn(
-                        "relative after:absolute after:left-0 after:-bottom-1 after:h-[1.5px] after:w-full after:origin-left after:bg-primary after:transition-transform after:duration-200",
+                        "relative after:absolute after:left-0 after:-bottom-0.5 after:h-[1.5px] after:w-full after:origin-left after:bg-primary after:transition-transform after:duration-250",
                         isActive
                           ? "after:scale-x-100"
                           : "after:scale-x-0 group-hover:after:scale-x-100"

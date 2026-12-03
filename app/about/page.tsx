@@ -115,22 +115,22 @@ export default function AboutPage() {
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {ABOUT_CONTENT.founders.map((founder, idx) => (
               <StaggerItem key={founder.id} className="h-full">
-                <Card variant="default" className="h-full space-y-4">
+                <Card variant="default" className="group h-full space-y-4 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5">
                   <div className="flex items-center justify-between">
                     <div
                       aria-label={`${founder.name} monogram`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-input border border-border bg-surface-2 font-mono text-small font-semibold text-text"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-input border border-border bg-surface-2 font-mono text-small font-semibold text-primary transition-transform duration-200 group-hover:scale-105"
                     >
                       {founder.initials}
                     </div>
-                    <Badge variant="default" size="sm">{founder.focus}</Badge>
+                    <Badge variant={founder.accent} size="sm">{founder.focus}</Badge>
                   </div>
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-heading text-lg font-semibold text-text">{founder.name}</h3>
+                      <h3 className="font-heading text-xl font-semibold text-text group-hover:text-primary transition-colors">{founder.name}</h3>
                       <span className="font-mono text-xs text-text-muted tabular-nums">0{idx + 1}</span>
                     </div>
-                    <p className="font-mono text-xs text-text-muted mt-0.5">{founder.role}</p>
+                    <p className="font-mono text-xs text-primary mt-0.5">{founder.role}</p>
                   </div>
                   <p className="text-small text-text-muted leading-relaxed">{founder.bio}</p>
                 </Card>

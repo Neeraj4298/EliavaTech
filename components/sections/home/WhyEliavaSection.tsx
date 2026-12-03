@@ -28,7 +28,7 @@ export function WhyEliavaSection() {
             <StaggerItem key={stat.id} className="h-full">
               <Card
                 variant="default"
-                className="h-full flex flex-col justify-between gap-4 hover:border-text-muted/40"
+                className="h-full flex flex-col justify-between gap-4 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
@@ -39,10 +39,10 @@ export function WhyEliavaSection() {
                       0{idx + 1}
                     </span>
                   </div>
-                  <div className="font-mono text-3xl md:text-4xl font-semibold tabular-nums text-text pt-1">
+                  <div className="font-mono text-4xl md:text-5xl font-semibold tabular-nums text-primary pt-1">
                     <StatCounter value={stat.value} suffix={stat.suffix} />
                   </div>
-                  <h3 className="font-heading text-base font-semibold text-text">
+                  <h3 className="font-heading text-lg font-semibold text-text">
                     {stat.label}
                   </h3>
                 </div>

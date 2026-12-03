@@ -75,12 +75,12 @@ export default function ServicesPage() {
                     <div className="flex h-full flex-col justify-between gap-6">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-input border border-border bg-surface-2 text-text-muted transition-colors group-hover:border-primary/30 group-hover:text-primary">
-                            <Icon strokeWidth={1.5} className="h-4 w-4" />
+                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-primary/12 text-primary transition-transform duration-200 group-hover:scale-105">
+                            <Icon strokeWidth={1.5} className="h-5 w-5" />
                           </span>
-                          <Badge variant="default" size="sm">{s.startingPrice}</Badge>
+                          <Badge variant="gold" size="sm">{s.startingPrice}</Badge>
                         </div>
-                        <h2 className="font-heading text-lg md:text-xl font-semibold text-text group-hover:text-primary transition-colors">{s.title}</h2>
+                        <h2 className="font-heading text-lg md:text-2xl font-semibold text-text group-hover:text-primary transition-colors">{s.title}</h2>
                         <p className="text-small text-text-muted">{s.outcome}</p>
                         <ul className="space-y-1.5 pt-1">
                           {s.includedChecklist.slice(0, 4).map((item) => (
@@ -91,9 +91,9 @@ export default function ServicesPage() {
                           ))}
                         </ul>
                       </div>
-                      <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-text group-hover:text-primary transition-colors">
+                      <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
                         <span>View {s.shortTitle} Scope</span>
-                        <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                        <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
                       </div>
                     </div>
                   </TiltCard>

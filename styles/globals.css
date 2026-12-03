@@ -21,41 +21,41 @@
   --danger: #B83232;
   --on-primary: #FFFFFF;
 
-  --shadow-card: 0 1px 2px 0 rgba(11, 16, 32, 0.04);
-  --shadow-card-hover: 0 8px 24px -6px rgba(11, 16, 32, 0.08), 0 2px 6px -1px rgba(11, 16, 32, 0.04);
-  --glow-primary: 0 1px 2px 0 rgba(11, 16, 32, 0.06);
-  --gradient-primary: linear-gradient(180deg, #4338CA 0%, #4338CA 100%);
-  --glass-bg: rgba(255, 255, 255, 0.86);
-  --glass-border: rgba(220, 224, 235, 0.9);
+  --shadow-card: 0 4px 20px -2px rgba(11, 16, 32, 0.05), 0 2px 6px -1px rgba(11, 16, 32, 0.03);
+  --shadow-card-hover: 0 12px 32px -4px rgba(75, 63, 224, 0.12), 0 4px 12px -2px rgba(11, 16, 32, 0.05);
+  --glow-primary: 0 8px 24px -4px rgba(75, 63, 224, 0.18);
+  --gradient-primary: linear-gradient(135deg, #4B3FE0 0%, #6355F5 100%);
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(220, 224, 235, 0.88);
   color-scheme: light;
 }
 
 /* Section 2.3 — Color Tokens (Dark Theme on [data-theme='dark']) */
 [data-theme="dark"] {
-  --bg: #080B12;
-  --surface: #0E131F;
-  --surface-2: #151C2C;
-  --border: #212A3E;
-  --text: #EDEFF7;
-  --text-muted: #94A0B8;
+  --bg: #060912;
+  --surface: #0D1322;
+  --surface-2: #141C31;
+  --border: #222C47;
+  --text: #EEF1F8;
+  --text-muted: #9AA6C3;
   /* Fill colour is darker so white labels reach AA contrast; text colour is lighter so
      indigo text reaches AA on dark panels. */
-  --primary: #635BFF;
-  --primary-text: #8E88FF;
-  --primary-hover: #756EFF;
-  --gold: #E5AD40;
-  --gold-text: #E5AD40;
+  --primary: #6A5AF9;
+  --primary-text: #9185FF;
+  --primary-hover: #7466FB;
+  --gold: #F2B84B;
+  --gold-text: #F2B84B;
   --success: #34D399;
   --success-text: #34D399;
   --danger: #F87171;
   --on-primary: #FFFFFF;
 
-  --shadow-card: none;
-  --shadow-card-hover: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
-  --glow-primary: none;
-  --gradient-primary: linear-gradient(180deg, #635BFF 0%, #635BFF 100%);
-  --glass-bg: rgba(14, 19, 31, 0.86);
-  --glass-border: rgba(33, 42, 62, 0.9);
+  --shadow-card: 0 0 0 1px rgba(34, 44, 71, 0.6);
+  --shadow-card-hover: 0 0 28px -4px rgba(124, 108, 255, 0.25);
+  --glow-primary: 0 0 28px -4px rgba(124, 108, 255, 0.32);
+  --gradient-primary: linear-gradient(135deg, #6A5AF9 0%, #5468E0 100%);
+  --glass-bg: rgba(13, 19, 34, 0.78);
+  --glass-border: rgba(34, 44, 71, 0.85);
   color-scheme: dark;
 }
 
@@ -78,13 +78,13 @@
   --container-max: 75rem;
 
   --radius-card: 0.75rem;
-  --radius-input: 0.5rem;
-  --radius-pill: 0.5rem;
+  --radius-input: 0.75rem;
+  --radius-pill: 999px;
 
   --duration-fast: 150ms;
-  --duration-base: 220ms;
-  --duration-slow: 360ms;
-  --duration-hero: 750ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-hero: 800ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
