@@ -115,7 +115,7 @@ export function BlogListingClient({ posts, categories }: BlogListingClientProps)
 
                     <div className="pt-4 border-t border-border/60 flex items-center justify-between gap-4">
                       <div className="text-xs text-text-muted">
-                        <span className="font-medium text-text">{post.author}</span> · {post.publishedAt}
+                        <span className="font-medium text-text">{post.author}</span>, {post.publishedAt}
                       </div>
                       <span className="inline-flex items-center gap-1.5 text-small font-medium text-primary">
                         <span>Read Guide</span>

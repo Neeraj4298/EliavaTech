@@ -59,7 +59,7 @@ const SERVICE_LABELS: Record<string, string> = {
   "whatsapp-ai-automation": "WhatsApp & AI Automation (from ₹12,999)",
   "custom-software": "Custom Software / CRM (from ₹49,999)",
   "cloud-support": "Cloud & Monthly Care (from ₹1,499/mo)",
-  "not-sure": "Not sure yet — help me decide",
+  "not-sure": "Not sure yet, help me decide",
   bundle: "Website + WhatsApp Automation Bundle",
   crm: "Custom CRM / Dashboard (from ₹49,999)",
   care: "Monthly Care Plan",
@@ -67,13 +67,13 @@ const SERVICE_LABELS: Record<string, string> = {
 
 const BUDGET_LABELS: Record<string, string> = {
   "under-15k": "Under ₹15,000",
-  "15k-35k": "₹15,000 – ₹35,000",
-  "35k-75k": "₹35,000 – ₹75,000",
+  "15k-35k": "₹15,000 to ₹35,000",
+  "35k-75k": "₹35,000 to ₹75,000",
   "75k-plus": "₹75,000+",
-  "monthly-care": "Monthly Care Plan (₹1,499 – ₹5,999/mo)",
-  "10k-25k": "₹10,000 – ₹25,000",
-  "25k-50k": "₹25,000 – ₹50,000",
-  "50k-1L": "₹50,000 – ₹1,00,000",
+  "monthly-care": "Monthly Care Plan (₹1,499 to ₹5,999/mo)",
+  "10k-25k": "₹10,000 to ₹25,000",
+  "25k-50k": "₹25,000 to ₹50,000",
+  "50k-1L": "₹50,000 to ₹1,00,000",
   "1L+": "₹1,00,000+",
   undecided: "Undecided",
 };
@@ -141,7 +141,7 @@ function buildTeamEmailContent(payload: LeadEmailPayload, serviceLabel: string, 
       <p style="margin: 0 0 6px; font-size: 14px;"><strong>Estimated Budget Range:</strong> ${safeBudget}</p>
       <p style="margin: 0 0 16px; font-size: 14px;"><strong>Reference ID:</strong> ${safeLeadId}</p>
       <div style="padding: 14px; border-radius: 8px; background-color: #121624; border: 1px solid #1f2437;">
-        <p style="margin: 0 0 6px; font-size: 12px; text-transform: uppercase; color: #9ca3af;">Project Scope &amp; Goals</p>
+        <p style="margin: 0 0 6px; font-size: 12px; color: #9ca3af;">Project Scope &amp; Goals</p>
         <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #f3f4f6;">${safeMessage}</p>
       </div>
     </div>`,
@@ -155,15 +155,15 @@ function buildUserEmailContent(payload: LeadEmailPayload, serviceLabel: string, 
   const safeMessage = escapeHtml(payload.message).replace(/\n/g, "<br />");
 
   return {
-    subject: `We've received your request — EliavaTech`,
+    subject: `We received your request | EliavaTech`,
     text: [
       `Hi ${payload.name},`,
       ``,
-      `Thank you for reaching out to EliavaTech! We have received your custom quote / consultation request and a co-founder is reviewing your project scope.`,
+      `Thank you for reaching out to EliavaTech. We have received your custom quote / consultation request and a co-founder is reviewing your project scope.`,
       ``,
       `What happens next:`,
       `- We will review your requirements and reply within 1 business day.`,
-      `- We will share a tailored scope, timeline, and transparent investment breakdown.`,
+      `- We will share a clear scope, timeline, and transparent investment breakdown.`,
       ``,
       `Summary of your request:`,
       `- Package / Service: ${serviceLabel}`,
@@ -180,10 +180,10 @@ function buildUserEmailContent(payload: LeadEmailPayload, serviceLabel: string, 
     html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #0b0d14; color: #f3f4f6; border-radius: 12px; border: 1px solid #1f2437;">
       <h2 style="margin: 0 0 12px; font-size: 20px; color: #ffffff;">Hi ${safeName}, we&rsquo;ve received your request.</h2>
       <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #d1d5db;">
-        Thank you for contacting <strong>EliavaTech</strong>. A co-founder is reviewing your project requirements and will reply within <strong>one business day</strong> with a tailored scope, timeline, and investment breakdown.
+        Thank you for contacting <strong>EliavaTech</strong>. A co-founder is reviewing your project requirements and will reply within <strong>one business day</strong> with a clear scope, timeline, and investment breakdown.
       </p>
       <div style="padding: 16px; border-radius: 8px; background-color: #121624; border: 1px solid #1f2437; margin-bottom: 16px;">
-        <p style="margin: 0 0 10px; font-size: 12px; text-transform: uppercase; color: #8b7ffc; font-weight: 600;">Your Submitted Details</p>
+        <p style="margin: 0 0 10px; font-size: 12px; color: #8b7ffc; font-weight: 600;">Your Submitted Details</p>
         <p style="margin: 0 0 6px; font-size: 14px;"><strong>Package / Service:</strong> <span style="color: #f2b84b;">${safeService}</span></p>
         <p style="margin: 0 0 6px; font-size: 14px;"><strong>Estimated Budget Range:</strong> ${safeBudget}</p>
         <p style="margin: 0; font-size: 14px; line-height: 1.5;"><strong>Project Scope &amp; Goals:</strong><br />${safeMessage}</p>
@@ -401,7 +401,7 @@ export async function sendBookingConfirmationEmail(
     email: payload.email,
     phone: payload.phone,
     service: serviceLabel,
-    budgetRange: `${payload.formattedDate} · ${payload.formattedTimeIst}`,
+    budgetRange: `${payload.formattedDate}, ${payload.formattedTimeIst}`,
     message: combinedMessage,
     source: "booking",
   });

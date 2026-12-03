@@ -28,9 +28,9 @@ const ORBIT_TOKENS = [
 ] as const;
 
 const LAYER_LABELS = [
-  { id: "top", text: "03 · AI & Automation", tone: "gold" },
-  { id: "mid", text: "02 · Custom Software", tone: "primary" },
-  { id: "bot", text: "01 · Websites & E-commerce", tone: "default" },
+  { id: "top", text: "03 AI & Automation", tone: "gold" },
+  { id: "mid", text: "02 Custom Software", tone: "primary" },
+  { id: "bot", text: "01 Websites & E-commerce", tone: "default" },
 ] as const;
 
 interface ScreenPoint {
@@ -418,7 +418,7 @@ export function HeroScene({ active = true }: HeroSceneProps) {
 
       <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-text-muted">
         <span className="truncate">
-          {exploded ? "Exploded layer view active" : "Tap or hover layers · Drag to rotate"}
+          {exploded ? "Exploded layer view active" : "Hover layers, drag to rotate"}
         </span>
         <span className="shrink-0">3D Monogram</span>
       </div>

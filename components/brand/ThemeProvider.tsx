@@ -6,7 +6,7 @@ import { ThemeProvider as NextThemesProvider } from "next-themes";
 export type ThemeProviderProps = React.ComponentProps<typeof NextThemesProvider>;
 
 /**
- * Section 5.7 — Theme toggle rules:
+ * Section 5.7 - Theme toggle rules:
  * Use next-themes with the `data-theme` attribute.
  * Default to the visitor's system setting, persist the choice,
  * and avoid a flash of the wrong theme.

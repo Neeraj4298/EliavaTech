@@ -43,7 +43,7 @@ export function LegalPageLayout({
               {eyebrow}
             </span>
             <span className="font-mono text-xs text-text-muted">
-              · Last Updated: {lastUpdated}
+              (Last Updated: {lastUpdated})
             </span>
           </div>
 

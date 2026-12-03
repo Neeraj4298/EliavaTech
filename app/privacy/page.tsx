@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "How EliavaTech collects, uses, and protects personal data in compliance with India's Digital Personal Data Protection Act (DPDP Act).",
   path: "/privacy",
-  ogTag: "Legal · Privacy Policy",
+  ogTag: "Legal: Privacy Policy",
 });
 
 export default function PrivacyPage() {

@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/Button";
 const emptySubscribe = () => () => {};
 
 /**
- * Section 6, 7 & 10 — CookieBanner:
+ * Section 6, 7 & 10 - CookieBanner:
  * - Blocks Google Analytics 4 until the visitor explicitly clicks "Accept Analytics".
  * - Marked with `data-cookie-banner` so the floating ChatWidget/launcher offsets above it when visible.
  * - Complies with India's DPDP Act and WCAG 2.2 AA keyboard & focus standards.

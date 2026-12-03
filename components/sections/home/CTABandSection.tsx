@@ -9,7 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 
 /**
- * Section 4.2 #11 — Final CTA Band:
+ * Section 4.2 #11 - Final CTA Band:
  * "Have a business problem? Let's work out how technology can solve it." with booking button.
  */
 export function CTABandSection() {
@@ -22,7 +22,7 @@ export function CTABandSection() {
               <div className="inline-flex items-center gap-2.5">
                 <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
                 <p className="font-mono text-xs font-medium text-text-muted">
-                  Direct Founder Response · Within 1 Business Day
+                  Reply within one business day
                 </p>
               </div>
             </Reveal>

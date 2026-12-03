@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Filterable showcase of EliavaTech concept projects across clinic booking, retail e-commerce, and real estate CRM.",
   path: "/work",
-  ogTag: "Concept Projects · Proof of Capability",
+  ogTag: "Concept Projects",
 });
 
 export default function WorkPage() {
@@ -28,7 +28,7 @@ export default function WorkPage() {
           <div className="inline-flex items-center gap-2.5">
             <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
             <p className="font-mono text-xs font-medium text-text-muted">
-              Concept Projects · Proof of Capability
+              Concept Projects
             </p>
           </div>
           <SplitHeading

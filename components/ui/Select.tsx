@@ -22,7 +22,7 @@ export interface SelectProps
 }
 
 /**
- * Section 6 Primitive — Select
+ * Section 6 Primitive - Select
  * - Radius: 12px (rounded-input) per Section 2.5
  * - Custom styled native select with Lucide ChevronDown (1.5px stroke)
  */

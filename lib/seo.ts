@@ -18,7 +18,7 @@ export interface PageMetadataOptions {
 }
 
 /**
- * Section 9 — Next.js Metadata API helper:
+ * Section 9 - Next.js Metadata API helper:
  * Sets unique title, description, canonical URL (`alternates.canonical`),
  * Open Graph tags, Twitter card, and dynamic `next/og` image (`/og?...`).
  */
@@ -71,7 +71,7 @@ export function buildPageMetadata({
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${title} — EliavaTech`,
+          alt: `${title} | EliavaTech`,
         },
       ],
     },
@@ -85,7 +85,7 @@ export function buildPageMetadata({
 }
 
 /**
- * Section 9 — JSON-LD Structured Data Builders:
+ * Section 9 - JSON-LD Structured Data Builders:
  * Organization, WebSite, Service, FAQPage, Article, and BreadcrumbList.
  * (LocalBusiness omitted until a physical city/address replaces the remote-first placeholder.)
  */

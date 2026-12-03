@@ -17,7 +17,7 @@ export interface SectionHeadingProps {
 }
 
 /**
- * Section 6 — SectionHeading:
+ * Section 6 - SectionHeading:
  * Reusable section header with quiet typographic eyebrow, SplitHeading H2, and description.
  */
 export function SectionHeading({

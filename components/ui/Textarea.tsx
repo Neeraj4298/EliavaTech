@@ -16,7 +16,7 @@ export interface TextareaProps
 }
 
 /**
- * Section 6 Primitive — Textarea
+ * Section 6 Primitive - Textarea
  * - Radius: 12px (rounded-input) per Section 2.5
  * - Supports standard or floating labels, inline validation, and character count
  */

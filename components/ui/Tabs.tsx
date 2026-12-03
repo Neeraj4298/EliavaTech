@@ -35,7 +35,7 @@ export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Section 6 Primitive — Tabs
+ * Section 6 Primitive - Tabs
  * - Accessible WAI-ARIA tablist, tab, and tabpanel with keyboard navigation
  * - Works via declarative `items` prop or compositional `<TabsList>`, `<TabsTrigger>`, `<TabsContent>`
  */

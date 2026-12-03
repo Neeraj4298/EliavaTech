@@ -11,7 +11,7 @@ import { ParticleField } from "@/components/three/ParticleField";
 import { usePrefersReducedMotion } from "@/lib/motion";
 
 /**
- * Section 4.2 #1 — Hero Section:
+ * Section 4.2 #1 - Hero Section:
  * - Left: label "Digital solutions for growing businesses", H1 "Building What's Next.",
  *   subtext, buttons "Book a Free Consultation" and "See Our Work", trust line below.
  * - Right: interactive 3D scene that scales down and fades as the hero leaves the screen.
@@ -33,7 +33,7 @@ export function HeroSection() {
       className="relative flex min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)] items-center overflow-hidden py-12 md:py-20 border-b border-border/70"
     >
       <div className="container-max relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-        {/* Left Column — Text sits on calm, uncluttered space */}
+        {/* Left Column - Text sits on calm, uncluttered space */}
         <div className="lg:col-span-6 space-y-6 md:space-y-8">
           <div className="inline-flex items-center gap-2.5">
             <span aria-hidden="true" className="h-px w-6 bg-primary shrink-0" />

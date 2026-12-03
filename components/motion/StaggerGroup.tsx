@@ -20,7 +20,7 @@ export interface StaggerGroupProps {
 }
 
 /**
- * Section 5.3 & 5.4 — StaggerGroup:
+ * Section 5.3 & 5.4 - StaggerGroup:
  * Staggers sibling elements by 60 to 80 ms (default 70ms),
  * animating only transform (translateY) and opacity.
  */

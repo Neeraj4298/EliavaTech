@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Section 2.3 — Color Tokens (Light Default on :root & [data-theme='light']) */
+/* Section 2.3 - Color Tokens (Light Default on :root & [data-theme='light']) */
 :root,
 [data-theme="light"] {
   --bg: #F6F7FA;
@@ -30,7 +30,7 @@
   color-scheme: light;
 }
 
-/* Section 2.3 — Color Tokens (Dark Theme on [data-theme='dark']) */
+/* Section 2.3 - Color Tokens (Dark Theme on [data-theme='dark']) */
 [data-theme="dark"] {
   --bg: #060912;
   --surface: #0D1322;
@@ -59,7 +59,7 @@
   color-scheme: dark;
 }
 
-/* Section 2.4, 2.5 & 5.3 — Spacing, Shape, Typography & Motion Tokens */
+/* Section 2.4, 2.5 & 5.3 - Spacing, Shape, Typography & Motion Tokens */
 :root {
   --space-1: 0.5rem;
   --space-2: 1rem;

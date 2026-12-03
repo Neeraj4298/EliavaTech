@@ -68,7 +68,7 @@ export const COLOR_TOKENS: ColorTokenSpec[] = [
     tailwindClass: "bg-gold / text-gold",
     darkHex: "#F2B84B",
     lightHex: "#C98A12",
-    use: "Rare highlights only (max 1–2 per screen)",
+    use: "Rare highlights only (max 1 to 2 per screen)",
   },
   {
     token: "--success",
@@ -131,7 +131,7 @@ export const TYPOGRAPHY_SCALE = [
     desktop: "14px / 22px",
     mobile: "14px / 22px",
     tracking: "0em",
-    sample: "Digital solutions for growing businesses · Response within 1 business day",
+    sample: "Digital solutions for growing businesses, response within 1 business day",
   },
   {
     name: "Code & Numbers",
@@ -140,7 +140,7 @@ export const TYPOGRAPHY_SCALE = [
     desktop: "14px / 22px",
     mobile: "14px / 22px",
     tracking: "0em",
-    sample: "₹24,999 · 99.9% uptime · POST /api/contact → 200 OK (42ms)",
+    sample: "₹24,999 | 99.9% uptime | POST /api/contact 200 OK (42ms)",
   },
 ];
 

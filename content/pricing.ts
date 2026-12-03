@@ -12,7 +12,7 @@ export interface PricingTier {
 }
 
 export const PRICING_HEADER = {
-  badge: "Founding client pricing · Available to the first 10 clients",
+  badge: "Founding client pricing for our first 10 clients",
   title: "Honest, transparent launch pricing",
   description:
     "Founding client launch rates designed to help growing Indian businesses get online and automate operations without big-agency costs.",
@@ -27,7 +27,7 @@ export const PRICING_TIERS: PricingTier[] = [
     billingMode: "one-time",
     name: "Starter",
     price: "₹9,999",
-    unit: "from · one-time",
+    unit: "starting, one-time",
     summary: "Up to 5 pages, responsive, contact form, basic SEO.",
     features: [
       "Up to 5 responsive pages (light and dark themes)",
@@ -42,7 +42,7 @@ export const PRICING_TIERS: PricingTier[] = [
     billingMode: "one-time",
     name: "Business",
     price: "₹24,999",
-    unit: "from · one-time",
+    unit: "starting, one-time",
     summary: "Up to 10 pages, CMS, booking or enquiry integration, analytics.",
     features: [
       "Up to 10 custom pages with editable content sections",
@@ -59,7 +59,7 @@ export const PRICING_TIERS: PricingTier[] = [
     billingMode: "one-time",
     name: "E-commerce",
     price: "₹34,999",
-    unit: "from · one-time",
+    unit: "starting, one-time",
     summary: "Catalogue, Razorpay, orders, GST invoices.",
     features: [
       "Product catalogue with categories, variants and search",
@@ -74,7 +74,7 @@ export const PRICING_TIERS: PricingTier[] = [
     billingMode: "one-time",
     name: "WhatsApp automation",
     price: "₹12,999",
-    unit: "from · setup",
+    unit: "starting, setup",
     summary: "WhatsApp Business flows, lead capture, and appointment reminders.",
     features: [
       "Interactive WhatsApp Business greeting and menu flow",
@@ -89,7 +89,7 @@ export const PRICING_TIERS: PricingTier[] = [
     billingMode: "one-time",
     name: "AI customer support",
     price: "₹14,999",
-    unit: "from · setup",
+    unit: "starting, setup",
     summary: "24/7 AI customer support that answers strictly from your services, pricing and FAQs.",
     features: [
       "Floating website chat widget and full-page assistant",
@@ -104,8 +104,8 @@ export const PRICING_TIERS: PricingTier[] = [
     billingMode: "one-time",
     name: "CRM or business dashboard",
     price: "₹49,999",
-    unit: "from · quoted after discovery",
-    summary: "Tailored internal software built around your sales, inventory, or billing workflow.",
+    unit: "quoted after discovery",
+    summary: "Custom internal software built around your sales, inventory, or billing workflow.",
     features: [
       "Custom PostgreSQL database built for your business",
       "Role-based staff and admin views",

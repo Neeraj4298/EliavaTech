@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Terms governing the use of the EliavaTech website, concept project demonstrations, and service engagements.",
   path: "/terms",
-  ogTag: "Legal · Terms of Service",
+  ogTag: "Legal: Terms of Service",
 });
 
 export default function TermsPage() {

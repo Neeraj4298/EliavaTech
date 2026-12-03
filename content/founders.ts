@@ -40,7 +40,7 @@ export const FOUNDERS: Founder[] = [
     name: "Satish Ramagalla",
     role: "Co-founder",
     focus: "Product Design & UX",
-    bio: "Designs intuitive, accessible interfaces that customers and front-desk teams adopt effortlessly.",
+    bio: "Designs clear, accessible interfaces that customers and front-desk teams can use right away.",
     initials: "SR",
     accent: "success",
   },

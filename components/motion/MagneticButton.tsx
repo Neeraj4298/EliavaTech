@@ -17,7 +17,7 @@ export interface MagneticButtonProps {
 }
 
 /**
- * Section 5.6 — MagneticButton:
+ * Section 5.6 - MagneticButton:
  * Magnetic pull toward the cursor on desktop, subtle press scale.
  * Animates only transform. Disabled on touch devices and prefers-reduced-motion.
  */

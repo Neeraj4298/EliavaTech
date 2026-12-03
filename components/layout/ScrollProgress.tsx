@@ -5,7 +5,7 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/motion";
 
 /**
- * Section 5.4 — Scroll progress bar:
+ * Section 5.4 - Scroll progress bar:
  * A thin primary-colored bar at the top of the page.
  * Animates only `scaleX` (transform), never `width`.
  */

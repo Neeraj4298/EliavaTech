@@ -12,7 +12,7 @@ export interface SceneFallbackProps {
 }
 
 /**
- * Section 5.2 & 5.8 — SceneFallback:
+ * Section 5.2 & 5.8 - SceneFallback:
  * Static architectural SVG & layered monogram fallback displayed when WebGL is
  * unavailable, on low-power phones, when paused, or when prefers-reduced-motion is active.
  */
@@ -20,7 +20,7 @@ export function SceneFallback({ className }: SceneFallbackProps) {
   return (
     <div
       role="img"
-      aria-label="EliavaTech 3D Monogram Architecture — Websites, Custom Software, and AI Automation layers"
+      aria-label="EliavaTech 3D Monogram Architecture: Websites, Custom Software, and AI Automation layers"
       className={cn(
         "relative flex h-[420px] sm:h-[480px] lg:h-[540px] w-full items-center justify-center bg-transparent p-6",
         className
@@ -60,7 +60,7 @@ export function SceneFallback({ className }: SceneFallbackProps) {
           <div className="flex items-center justify-between gap-3">
             <div className="h-3.5 w-28 rounded-xs bg-gold" />
             <Badge variant="gold" size="sm">
-              {HERO_CONTENT.layers[0].badge} · {HERO_CONTENT.layers[0].label}
+              {HERO_CONTENT.layers[0].badge} {HERO_CONTENT.layers[0].label}
             </Badge>
           </div>
         </div>
@@ -70,7 +70,7 @@ export function SceneFallback({ className }: SceneFallbackProps) {
           <div className="flex items-center justify-between gap-3">
             <div className="h-3.5 w-20 rounded-xs bg-primary" />
             <Badge variant="primary" size="sm">
-              {HERO_CONTENT.layers[1].badge} · {HERO_CONTENT.layers[1].label}
+              {HERO_CONTENT.layers[1].badge} {HERO_CONTENT.layers[1].label}
             </Badge>
           </div>
         </div>
@@ -80,7 +80,7 @@ export function SceneFallback({ className }: SceneFallbackProps) {
           <div className="flex items-center justify-between gap-3">
             <div className="h-3.5 w-28 rounded-xs bg-text" />
             <Badge variant="default" size="sm">
-              {HERO_CONTENT.layers[2].badge} · {HERO_CONTENT.layers[2].label}
+              {HERO_CONTENT.layers[2].badge} {HERO_CONTENT.layers[2].label}
             </Badge>
           </div>
         </div>

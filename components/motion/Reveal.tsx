@@ -20,7 +20,7 @@ export interface RevealProps {
 }
 
 /**
- * Section 5.4 — Reveal on scroll:
+ * Section 5.4 - Reveal on scroll:
  * Fade in and move up 24 px, triggered once when 20 percent visible.
  * Respects `prefers-reduced-motion` per Section 5.8.
  */

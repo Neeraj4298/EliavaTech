@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
 /**
- * Section 9 — Dynamic Open Graph Image Route (`/og?title=...&subtitle=...&tag=...`)
+ * Section 9 - Dynamic Open Graph Image Route (`/og?title=...&subtitle=...&tag=...`)
  * Built with `next/og` matching EliavaTech's deep ink (#060912), indigo (#7C6CFF),
  * and gold (#F2B84B) brand tokens and 3-bar stepped E monogram.
  */

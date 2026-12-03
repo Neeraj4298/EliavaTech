@@ -14,11 +14,11 @@ import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Us — Heritage, Mission & Founding Team",
+  title: "About Us: Heritage, Mission & Founding Team",
   description:
     "Learn about EliavaTech's story, the meaning of Eliava, our four core values, and our three co-founders.",
   path: "/about",
-  ogTag: "About EliavaTech · Building What's Next.",
+  ogTag: "About EliavaTech",
 });
 
 export default function AboutPage() {
@@ -78,7 +78,7 @@ export default function AboutPage() {
             <h2 className="text-h3">{ABOUT_CONTENT.nameMeaning.heading}</h2>
             <p className="text-small text-text-muted leading-relaxed">{ABOUT_CONTENT.nameMeaning.body}</p>
             <p className="pt-3 border-t border-border/60 font-mono text-xs text-text-muted">
-              Pronounced eh-lee-AH-vah · Building What&apos;s Next.
+              Pronounced eh-lee-AH-vah
             </p>
           </Card>
         </div>

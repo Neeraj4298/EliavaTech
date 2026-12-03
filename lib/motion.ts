@@ -3,7 +3,7 @@
 import * as React from "react";
 
 /**
- * Section 5.3 — Motion Tokens
+ * Section 5.3 - Motion Tokens
  * - Durations: fast 150 ms, base 250 ms, slow 400 ms, hero 700 to 900 ms.
  * - Easing: standard cubic-bezier(0.22, 1, 0.36, 1), spring (stiffness 260, damping 24).
  * - Stagger: 60 to 80 ms between siblings.
@@ -27,7 +27,7 @@ export const SPRING_PLAYFUL = {
   damping: 24,
 };
 
-export const STAGGER_SIBLINGS = 0.07; // 70ms (within 60–80ms spec)
+export const STAGGER_SIBLINGS = 0.07; // 70ms (within 60-80ms spec)
 
 function subscribeReducedMotion(callback: () => void) {
   if (typeof window === "undefined") return () => {};
@@ -42,7 +42,7 @@ function getReducedMotionSnapshot() {
 }
 
 /**
- * Section 5.8 — Motion Accessibility:
+ * Section 5.8 - Motion Accessibility:
  * React 19 safe hook for `prefers-reduced-motion: reduce`.
  */
 export function usePrefersReducedMotion(): boolean {

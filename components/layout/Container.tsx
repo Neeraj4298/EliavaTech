@@ -6,7 +6,7 @@ export interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Section 2.5 & 6 — Container:
+ * Section 2.5 & 6 - Container:
  * Max content width 1200px (--container-max) with consistent horizontal padding.
  */
 export function Container({

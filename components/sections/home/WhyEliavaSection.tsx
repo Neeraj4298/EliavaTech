@@ -9,7 +9,7 @@ import { StatCounter } from "@/components/ui/StatCounter";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 
 /**
- * Section 4.2 #7 — Why EliavaTech:
+ * Section 4.2 #7 - Why EliavaTech:
  * Four value points with animated counters using honest numbers only
  * (5 service lines, 24h response time, 2-week typical launch, 100% transparent scope).
  */

@@ -35,7 +35,7 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
       { step: "01", trigger: "Patient visits clinic site", action: "Selects doctor and time slot", outcome: "Slot reserved in clinic schedule" },
       { step: "02", trigger: "Booking submitted", action: "n8n triggers WhatsApp API", outcome: "Patient receives instant confirmation and location pin" },
       { step: "03", trigger: "Two hours before visit", action: "Automated reminder sent", outcome: "Patient confirms or reschedules in 1 tap" },
-      { step: "04", trigger: "Consultation complete", action: "Follow-up check-in message", outcome: "Improved patient retention and trust." },
+      { step: "04", trigger: "Consultation complete", action: "Follow-up check-in message", outcome: "Improved patient retention and trust" },
     ],
     conceptProjectSlug: "clinic-booking-system",
   },
@@ -53,13 +53,13 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
     bundle: [
       { item: "Property Listing Portal", description: "Fast project pages with BHK filters, floor plans, amenities, and locality maps." },
       { item: "Instant WhatsApp Brochure Bot", description: "Sends the verified project brochure and pricing sheet immediately after an enquiry." },
-      { item: "Lead & Site-Visit CRM", description: "Pipeline board tracking New Enquiry → Brochure Sent → Site Visit → Booking." },
+      { item: "Lead & Site-Visit CRM", description: "Pipeline board tracking New Enquiry, Brochure Sent, Site Visit, and Booking." },
     ],
     workflowDiagram: [
       { step: "01", trigger: "Buyer requests floor plan", action: "Form captures name and WhatsApp number", outcome: "Lead created in Real Estate CRM" },
       { step: "02", trigger: "New lead webhook", action: "WhatsApp sends PDF brochure", outcome: "Buyer views floor plan within 5 seconds" },
       { step: "03", trigger: "Buyer picks site-visit date", action: "Assigned to sales manager", outcome: "Calendar invite & reminder scheduled" },
-      { step: "04", trigger: "Post-visit +24h", action: "Automated follow-up prompt", outcome: "No high-intent buyer is forgotten" },
+      { step: "04", trigger: "Post-visit +24h", action: "Automated follow-up prompt", outcome: "No interested buyer is forgotten" },
     ],
     conceptProjectSlug: "real-estate-lead-crm",
   },
@@ -149,7 +149,7 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
     bundle: [
       { item: "Searchable B2B Spec Catalogue", description: "Filterable product specifications, datasheets, and compliance certificates." },
       { item: "Structured RFQ & Dealer Portal", description: "Quote request carts for multiple products that capture exact quantities and delivery pin codes." },
-      { item: "Order & Dispatch Dashboard", description: "Internal pipeline tracking RFQ → Quotation → Production → Dispatched." },
+      { item: "Order & Dispatch Dashboard", description: "Internal pipeline tracking RFQ, Quotation, Production, and Dispatched stages." },
     ],
     workflowDiagram: [
       { step: "01", trigger: "Buyer filters product specifications", action: "Adds SKUs to RFQ list", outcome: "Structured RFQ logged in B2B CRM" },

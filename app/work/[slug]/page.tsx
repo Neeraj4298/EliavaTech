@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${project.title} (${project.label})`,
     description: project.summary,
     path: `/work/${project.slug}`,
-    ogTag: `${project.label} · ${project.industryFilter}`,
+    ogTag: `${project.label}: ${project.industryFilter}`,
   });
 }
 
@@ -64,9 +64,9 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
       <Section>
         <div className="space-y-8">
           <SectionHeading
-            eyebrow="Interactive Working Demo · Concept Project"
+            eyebrow="Interactive Concept Demo"
             eyebrowVariant="gold"
-            title="Test the workflow below."
+            title="Test the workflow below"
             description="Use the live controls inside the browser frame to see how the system responds."
           />
           <ConceptProjectDemo demoType={project.demoType} demoUrl={project.demoUrl} />

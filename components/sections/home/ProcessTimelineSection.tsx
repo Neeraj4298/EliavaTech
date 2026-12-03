@@ -10,7 +10,7 @@ import { usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Section 4.2 #4 & Section 5.4 — How We Work (ProcessTimeline):
+ * Section 4.2 #4 & Section 5.4 - How We Work (ProcessTimeline):
  * Dynamically imports GSAP + ScrollTrigger so GSAP is code-split out of the initial JS bundle.
  */
 export function ProcessTimelineSection() {

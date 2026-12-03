@@ -18,7 +18,7 @@ export interface FAQAccordionProps {
 }
 
 /**
- * Section 4.2 #10 & Section 6 — FAQAccordion:
+ * Section 4.2 #10 & Section 6 - FAQAccordion:
  * Accessible keyboard-navigable accordion working in both themes.
  */
 export function FAQAccordion({

@@ -41,7 +41,7 @@ const sizeClasses: Record<BadgeSize, string> = {
 };
 
 /**
- * Section 6 Primitive — Badge
+ * Section 6 Primitive - Badge
  * - Structured 6px architectural tag radius with tabular numbers
  */
 export function Badge({

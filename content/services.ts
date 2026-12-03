@@ -22,14 +22,14 @@ export const SERVICES_COMPARISON_STRIP = [
     ecommerce: "Direct online sales with UPI payments",
     automation: "24/7 instant lead and booking flows",
     software: "Centralised internal operations",
-    cloud: "Uptime, backups and security, with peace of mind",
+    cloud: "Uptime, backups, and security monitoring",
   },
   {
     feature: "Typical Launch Timeline",
-    web: "1–2 weeks",
-    ecommerce: "2–4 weeks",
-    automation: "1–2 weeks",
-    software: "3–6 weeks",
+    web: "1 to 2 weeks",
+    ecommerce: "2 to 4 weeks",
+    automation: "1 to 2 weeks",
+    software: "3 to 6 weeks",
     cloud: "48 hours onboarding",
   },
   {
@@ -52,7 +52,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     outcome:
       "Give your business a trusted online presence that loads quickly on mobile, appears on Google, and sends leads straight to your inbox or WhatsApp.",
     startingPrice: "From ₹9,999",
-    priceNote: "Starter (up to 5 pages) from ₹9,999 · Business (up to 10 pages + CMS/booking) from ₹24,999",
+    priceNote: "Starter (up to 5 pages) from ₹9,999, Business (up to 10 pages + CMS/booking) from ₹24,999",
     whoItIsFor: [
       "Local businesses, clinics, and firms relying only on word-of-mouth or Instagram.",
       "Growing companies whose current website is slow, outdated on mobile, or invisible on Google.",
@@ -150,7 +150,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     outcome:
       "Reply to every customer message in seconds, qualify leads automatically, send appointment reminders and sync chats to your CRM or Google Sheet.",
     startingPrice: "From ₹12,999",
-    priceNote: "WhatsApp automation from ₹12,999 setup · 24/7 AI customer support from ₹14,999 setup",
+    priceNote: "WhatsApp automation from ₹12,999 setup, 24/7 AI customer support from ₹14,999 setup",
     whoItIsFor: [
       "Clinics, salons, and consultants losing bookings to missed calls or forgotten appointments.",
       "Sales teams spending hours replying to the same pricing and brochure requests.",
@@ -195,7 +195,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     title: "Custom Software",
     shortTitle: "Custom Software",
     icon: "Boxes",
-    headline: "Tailored CRM, billing, inventory, and internal dashboards built around your team",
+    headline: "Custom CRM, billing, inventory, and internal dashboards built around your team",
     outcome:
       "Replace messy spreadsheets and rigid ready-made software with a fast web application built around your team's roles, stages and reports.",
     startingPrice: "From ₹49,999",
@@ -248,9 +248,9 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     outcome:
       "Keep your website, database, and automation workflows fast, secure, and backed up every day without hiring an in-house IT engineer.",
     startingPrice: "From ₹1,499/mo",
-    priceNote: "Essential ₹1,499/mo · Growth ₹2,999/mo · Pro ₹5,999/mo",
+    priceNote: "Essential ₹1,499/mo, Growth ₹2,999/mo, Pro ₹5,999/mo",
     whoItIsFor: [
-      "Business owners who want peace of mind that their website, security certificate and database are monitored 24/7.",
+      "Business owners who want their website, SSL certificate, and database monitored 24/7.",
       "Teams that need regular copy, banner, pricing, or page updates without hiring a developer.",
       "Companies running WhatsApp or CRM workflows that require periodic tuning and health checks.",
       "Organisations setting up professional Google Workspace email that is configured correctly.",

@@ -17,7 +17,7 @@ export interface InputProps
 }
 
 /**
- * Section 6 Primitive — Input
+ * Section 6 Primitive - Input
  * - Radius: 12px (rounded-input) per Section 2.5
  * - Supports standard or floating labels, inline validation, and animated checkmark on success (Section 5.6)
  */

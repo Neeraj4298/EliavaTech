@@ -36,7 +36,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 /**
- * Section 4.2 & Section 9 — Home Page:
+ * Section 4.2 & Section 9 - Home Page:
  * Includes Organization, WebSite, and FAQPage JSON-LD schemas and all 11 Home sections.
  */
 export default function HomePage() {

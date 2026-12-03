@@ -40,7 +40,7 @@ export class GeminiApiError extends Error {
 }
 
 /**
- * Section 7.1 — Grounded System Prompt:
+ * Section 7.1 - Grounded System Prompt:
  * Built dynamically from the typed content files so it answers ONLY about
  * EliavaTech services, pricing ranges, process, and timelines.
  */
@@ -51,7 +51,7 @@ export function buildEliavaSystemPrompt(): string {
   ).join("\n");
 
   const pricingSummary = PRICING_TIERS.map(
-    (t) => `- [${t.category}] ${t.name}: ${t.price} (${t.unit}) — ${t.summary}`
+    (t) => `- [${t.category}] ${t.name}: ${t.price} (${t.unit}): ${t.summary}`
   ).join("\n");
 
   const processSummary = PROCESS_STEPS.map(

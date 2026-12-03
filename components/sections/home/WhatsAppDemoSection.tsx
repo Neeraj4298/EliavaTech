@@ -15,7 +15,7 @@ const AUTOMATION_BENEFITS = [
 ];
 
 /**
- * Section 4.2 #6 — Interactive Demo ("See automation in action"):
+ * Section 4.2 #6 - Interactive Demo ("See automation in action"):
  * Looping animated WhatsApp conversation that books an appointment.
  */
 export function WhatsAppDemoSection() {

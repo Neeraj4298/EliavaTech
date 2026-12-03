@@ -8,7 +8,7 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Reveal } from "@/components/motion/Reveal";
 
 /**
- * Section 4.2 #10 — FAQ Section:
+ * Section 4.2 #10 - FAQ Section:
  * Six common questions in an accessible accordion.
  */
 export function FAQSection() {

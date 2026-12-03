@@ -258,7 +258,7 @@ export function PricingPageClient() {
                   label="Project Scope & Goals"
                   rows={3}
                   required
-                  placeholder="Tell us about your business and what you want to launch or automate..."
+                  placeholder="Describe your business and what you want to launch or automate"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                 />

@@ -13,7 +13,7 @@ export interface StatCounterProps {
 }
 
 /**
- * Section 5.4 & 6 — StatCounter:
+ * Section 5.4 & 6 - StatCounter:
  * Counts up smoothly when visible, once only.
  * Respects `prefers-reduced-motion` per Section 5.8.
  */

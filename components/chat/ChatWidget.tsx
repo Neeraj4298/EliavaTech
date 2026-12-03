@@ -388,7 +388,7 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
             }
             onKeyDown={handleTextareaKeyDown}
             maxLength={MAX_CHAT_MESSAGE_LENGTH}
-            placeholder="Ask about services, pricing, or timelines..."
+            placeholder="Ask about services, pricing, or timelines"
             aria-label="Message EliavaTech Assistant"
             style={{ outline: "none", boxShadow: "none" }}
             className="thin-scrollbar overscroll-contain max-h-[96px] min-h-[24px] flex-1 resize-none border-0 bg-transparent py-0.5 text-[15px] leading-[1.5] text-text placeholder:text-text-muted outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-0"

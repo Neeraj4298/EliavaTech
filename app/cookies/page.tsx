@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "How EliavaTech uses strictly necessary storage and consent-gated Google Analytics 4 cookies.",
   path: "/cookies",
-  ogTag: "Legal · Cookie Policy",
+  ogTag: "Legal: Cookie Policy",
 });
 
 export default function CookiesPage() {

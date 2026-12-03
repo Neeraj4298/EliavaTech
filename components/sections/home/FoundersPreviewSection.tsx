@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 
 /**
- * Section 4.2 #9 & Section 4.7 — Founders Preview:
+ * Section 4.2 #9 & Section 4.7 - Founders Preview:
  * Three neutral illustrated founder avatars with their roles and link to About.
  */
 export function FoundersPreviewSection() {

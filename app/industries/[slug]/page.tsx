@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${industry.title} Digital Solutions`,
     description: industry.summary,
     path: `/industries/${industry.slug}`,
-    ogTag: `Industry Bundle · ${industry.title}`,
+    ogTag: `Industry Bundle: ${industry.title}`,
   });
 }
 
@@ -63,7 +63,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
             <ArrowLeft strokeWidth={1.5} className="h-4 w-4" />
             <span>All Industries</span>
           </Link>
-          <p className="font-mono text-xs font-medium text-primary">Industry Bundle · {industry.title}</p>
+          <p className="font-mono text-xs font-medium text-primary">Industry Bundle: {industry.title}</p>
           <SplitHeading text={industry.headline} as="h1" className="text-h1 block" />
           <p className="text-body text-text-muted">{industry.summary}</p>
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -114,7 +114,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
 
       <Section className="border-y border-border/60 bg-surface/40">
         <div className="space-y-8">
-          <SectionHeading eyebrow="Example Workflow" title="How enquiries flow from website to WhatsApp to CRM." />
+          <SectionHeading eyebrow="Example Workflow" title="How enquiries flow from website to WhatsApp to CRM" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {industry.workflowDiagram.map((node) => (
               <Card key={node.step} variant="default" className="flex flex-col justify-between gap-4">

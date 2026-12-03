@@ -19,8 +19,8 @@ export interface SplitHeadingProps {
 }
 
 /**
- * Section 5.4 — Heading text reveal (SplitHeading):
- * Words rise from a masked line, staggered by 60–80ms.
+ * Section 5.4 - Heading text reveal (SplitHeading):
+ * Words rise from a masked line, staggered by 60-80ms.
  * Respects `prefers-reduced-motion` per Section 5.8.
  */
 export function SplitHeading({

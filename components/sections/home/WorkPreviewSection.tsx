@@ -13,7 +13,7 @@ import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 import { TiltCard } from "@/components/motion/TiltCard";
 
 /**
- * Section 4.2 #8 — Work Preview:
+ * Section 4.2 #8 - Work Preview:
  * Three concept project cards clearly labelled "Concept project" with device mockups.
  */
 export function WorkPreviewSection() {
@@ -21,7 +21,7 @@ export function WorkPreviewSection() {
     <Section className="border-t border-border/60 bg-surface/40" id="work">
       <div className="space-y-14 md:space-y-16">
         <SectionHeading
-          eyebrow="Concept Projects · Proof of Capability"
+          eyebrow="Concept Projects"
           title="Interactive demos built to real-world standards"
           description="Explore three working concept projects across healthcare, retail, and real estate."
           action={
@@ -81,7 +81,7 @@ export function WorkPreviewSection() {
                             </div>
                             <div className="flex items-center justify-between rounded-md border border-border bg-surface px-2.5 py-1.5">
                               <div>
-                                <span className="block font-medium text-text">Handloom Kurta · M (x2)</span>
+                                <span className="block font-medium text-text">Handloom Kurta, M (x2)</span>
                                 <span className="font-mono text-[10px] text-text-muted">12% GST Included</span>
                               </div>
                               <span className="font-mono font-semibold text-text tabular-nums">₹3,358</span>
@@ -99,7 +99,7 @@ export function WorkPreviewSection() {
                             </div>
                             <div className="rounded-md border border-border bg-surface px-2.5 py-1.5 flex items-center justify-between">
                               <div>
-                                <span className="block font-medium text-text">3BHK · Whitefield</span>
+                                <span className="block font-medium text-text">3BHK, Whitefield</span>
                                 <span className="font-mono text-[10px] text-text-muted">Brochure PDF delivered</span>
                               </div>
                               <span className="rounded-xs bg-success/12 px-1.5 py-0.5 font-mono text-[10px] text-success">
@@ -107,7 +107,7 @@ export function WorkPreviewSection() {
                               </span>
                             </div>
                             <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-text-muted">
-                              <span>Sat · 11:00 AM IST</span>
+                              <span>Sat, 11:00 AM IST</span>
                               <span className="text-text">Assigned</span>
                             </div>
                           </div>

@@ -12,7 +12,7 @@ export interface ConceptProjectDemoProps {
 }
 
 export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProps) {
-  const [slot, setSlot] = React.useState("Tomorrow · 6:15 PM");
+  const [slot, setSlot] = React.useState("Tomorrow, 6:15 PM");
   const [booked, setBooked] = React.useState(false);
   const [qty, setQty] = React.useState(2);
   const [orderPlaced, setOrderPlaced] = React.useState(false);
@@ -20,7 +20,7 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
 
   if (demoType === "clinic") {
     return (
-      <DeviceMockup type="browser" url={demoUrl} title="Concept project · Interactive">
+      <DeviceMockup type="browser" url={demoUrl} title="Interactive Demo">
         <div className="space-y-4 p-2">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
             <div>
@@ -30,7 +30,7 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
             <Badge variant="gold" size="sm">Concept project</Badge>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            {["Tomorrow · 11:00 AM", "Tomorrow · 5:30 PM", "Tomorrow · 6:15 PM"].map((s) => (
+            {["Tomorrow, 11:00 AM", "Tomorrow, 5:30 PM", "Tomorrow, 6:15 PM"].map((s) => (
               <button
                 key={s}
                 type="button"
@@ -66,12 +66,12 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
     const total = subtotal + gst;
 
     return (
-      <DeviceMockup type="browser" url={demoUrl} title="Concept project · Interactive">
+      <DeviceMockup type="browser" url={demoUrl} title="Interactive Demo">
         <div className="space-y-4 p-2">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
             <div>
               <p className="font-heading font-semibold text-text">Indigo Handloom Storefront</p>
-              <p className="text-xs text-text-muted">SKU: IHL-KURTA-M · HSN 6205 · 12% GST</p>
+              <p className="text-xs text-text-muted">SKU: IHL-KURTA-M, HSN 6205, 12% GST</p>
             </div>
             <Badge variant="gold" size="sm">Concept project</Badge>
           </div>
@@ -104,7 +104,7 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
             {orderPlaced && (
               <span className="inline-flex items-center gap-1.5 font-mono text-xs text-success">
                 <CheckCircle2 strokeWidth={1.5} className="h-4 w-4" />
-                <span>GST Invoice PDF generated · Stock deducted (-{qty})</span>
+                <span>GST Invoice PDF generated, stock deducted (-{qty})</span>
               </span>
             )}
           </div>
@@ -115,12 +115,12 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
 
   const stages = ["New Enquiry", "Brochure Sent", "Site Visit Scheduled", "Negotiation"];
   return (
-    <DeviceMockup type="browser" url={demoUrl} title="Concept project · Interactive">
+    <DeviceMockup type="browser" url={demoUrl} title="Interactive Demo">
       <div className="space-y-4 p-2">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
           <div>
             <p className="font-heading font-semibold text-text">Skyline Realty Lead CRM</p>
-            <p className="text-xs text-text-muted">Lead #L-104 · 3BHK Whitefield · Budget ₹1.4 Cr</p>
+            <p className="text-xs text-text-muted">Lead #L-104, 3BHK Whitefield, Budget ₹1.4 Cr</p>
           </div>
           <Badge variant="gold" size="sm">Concept project</Badge>
         </div>

@@ -21,7 +21,7 @@ const placementClasses: Record<TooltipPlacement, string> = {
 };
 
 /**
- * Section 6 Primitive — Tooltip
+ * Section 6 Primitive - Tooltip
  * - Accessible hover and keyboard focus tooltip with Escape key dismissal
  */
 export function Tooltip({

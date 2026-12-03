@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${service.title} (${service.startingPrice})`,
     description: service.outcome,
     path: `/services/${service.slug}`,
-    ogTag: `${service.shortTitle} · ${service.startingPrice}`,
+    ogTag: `${service.shortTitle} (${service.startingPrice})`,
   });
 }
 
@@ -136,7 +136,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       <Section>
         <div className="space-y-8">
-          <SectionHeading eyebrow="Sample Deliverables" title="What you will receive." />
+          <SectionHeading eyebrow="Sample Deliverables" title="What you will receive" />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {service.sampleDeliverables.map((d) => (
               <Card key={d.title} variant="default" className="space-y-1.5">

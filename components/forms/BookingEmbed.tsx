@@ -438,7 +438,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-text-muted">Date &amp; Time (IST):</span>
             <span className="font-mono font-semibold text-text">
-              {confirmed.formattedDate} · {confirmed.formattedTimeIst}
+              {confirmed.formattedDate}, {confirmed.formattedTimeIst}
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -598,13 +598,13 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
             </h2>
           </div>
           <p className="text-xs text-text-muted">
-            Live availability from EliavaTech&apos;s Google Calendar · Instant Google Meet link for both sides
+            Live availability from EliavaTech&apos;s Google Calendar with an instant Google Meet link
           </p>
         </div>
 
         <span className="inline-flex self-start sm:self-center shrink-0 items-center gap-1.5 rounded-pill border border-border bg-surface-2 px-3 py-1 font-mono text-xs text-text-muted">
           <Video strokeWidth={1.5} className="h-3.5 w-3.5 text-primary" />
-          <span>30 min · Google Meet · IST</span>
+          <span>30 min Google Meet (IST)</span>
         </span>
       </div>
 
@@ -825,7 +825,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
 
               <div className="flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
                 <span className="font-mono text-text-muted">
-                  Mon – Sat · Past dates disabled
+                  Monday to Saturday, past dates disabled
                 </span>
                 <button
                   type="button"
@@ -848,7 +848,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
           </span>
           {selectedDayObj && (
             <span className="font-mono text-xs text-primary">
-              {selectedDayObj.fullLabel} · {availableSlots.length} free
+              {selectedDayObj.fullLabel} ({availableSlots.length} open)
             </span>
           )}
         </div>
@@ -856,7 +856,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
         {loadingSlots ? (
           <div className="flex items-center justify-center gap-2 rounded-input border border-border bg-surface-2/40 py-8 text-xs text-text-muted">
             <Loader2 strokeWidth={1.5} className="h-4 w-4 animate-spin text-primary" />
-            <span>Checking free slots on EliavaTech&apos;s Google Calendar...</span>
+            <span>Checking free slots on EliavaTech&apos;s Google Calendar</span>
           </div>
         ) : slotsError ? (
           <div className="rounded-input border border-danger/40 bg-danger/10 p-4 text-xs text-danger">
@@ -953,7 +953,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
             <span className="inline-flex items-center gap-1.5 font-mono text-primary">
               <CheckCircle2 strokeWidth={1.5} className="h-3.5 w-3.5 text-success shrink-0" />
               <span>
-                {selectedDayObj.fullLabel} · {selectedSlotObj.label} IST (30 min)
+                {selectedDayObj.fullLabel}, {selectedSlotObj.label} IST (30 min)
               </span>
             </span>
           ) : (
@@ -1003,7 +1003,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
         <Textarea
           label="Agenda or Project Notes (Optional)"
           rows={2}
-          placeholder="Anything specific you would like to cover on the call..."
+          placeholder="Topics or questions you would like to cover on the call"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
         />

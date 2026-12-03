@@ -138,7 +138,7 @@ export async function POST(req: NextRequest) {
             phone: phone ?? null,
             company: null,
             service: data.service,
-            budgetRange: `${meeting.formattedDate} · ${meeting.formattedTimeIst}`,
+            budgetRange: `${meeting.formattedDate}, ${meeting.formattedTimeIst}`,
             message: [
               `Google Calendar Discovery Call: ${meeting.formattedDate} (${meeting.formattedTimeIst})`,
               meeting.meetLink ? `Google Meet: ${meeting.meetLink}` : "",

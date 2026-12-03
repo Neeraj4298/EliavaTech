@@ -62,7 +62,7 @@ export const SERVICE_ITEMS: ServiceNavItem[] = [
     shortTitle: "Custom Software",
     href: "/services/custom-software",
     description:
-      "Tailored CRM pipelines, inventory tracking, and internal dashboards.",
+      "Custom CRM pipelines, inventory tracking, and internal dashboards.",
     startingPrice: "From ₹49,999",
     icon: "Boxes",
   },

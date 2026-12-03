@@ -24,7 +24,7 @@ const INDUSTRY_FILTERS = [
 ] as const;
 
 /**
- * Section 4.5 — Filterable Work Grid by Service and Industry:
+ * Section 4.5 - Filterable Work Grid by Service and Industry:
  * Cards open a concept project page. Every card is clearly labelled "Concept project".
  */
 export function WorkGridClient() {

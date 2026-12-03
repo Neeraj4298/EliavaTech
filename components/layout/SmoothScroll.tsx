@@ -10,7 +10,7 @@ export interface SmoothScrollProps {
 }
 
 /**
- * Section 5.1, 5.5 & 5.8 — SmoothScroll (Lenis):
+ * Section 5.1, 5.5 & 5.8 - SmoothScroll (Lenis):
  * - Provides smooth inertial scrolling on desktop.
  * - Scrolls to top on route navigation.
  * - Automatically disabled when `prefers-reduced-motion: reduce` is active.

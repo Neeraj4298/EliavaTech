@@ -37,7 +37,7 @@ export async function generateMetadata({
     title: post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
-    ogTag: `${post.category} · ${post.readingTime}`,
+    ogTag: `${post.category} (${post.readingTime})`,
     type: "article",
     publishedTime: post.publishedAt,
     modifiedTime: post.updatedAt,

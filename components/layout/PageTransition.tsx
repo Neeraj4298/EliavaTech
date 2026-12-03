@@ -16,7 +16,7 @@ export interface PageTransitionProps {
 let hasHydratedOnce = false;
 
 /**
- * Section 5.5 — Page transitions:
+ * Section 5.5 - Page transitions:
  * - Used by `app/template.tsx` so route changes play an enter animation:
  *   a quick primary-colored wipe panel (~500 ms) followed by content fading up.
  * - On initial SSR load, renders content immediately visible so mobile FCP & LCP

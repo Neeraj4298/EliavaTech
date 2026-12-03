@@ -51,7 +51,7 @@ export const bookingRequestSchema = z.object({
     .max(1000, "Notes must be 1000 characters or fewer.")
     .optional()
     .or(z.literal("")),
-  // Honeypot field — must stay empty for real visitors
+  // Honeypot field - must stay empty for real visitors
   website: z.string().max(0, "Bot detected.").optional().or(z.literal("")),
   // Cloudflare Turnstile token
   turnstileToken: z.string().max(4096).optional().or(z.literal("")),

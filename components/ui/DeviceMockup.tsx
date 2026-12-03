@@ -10,7 +10,7 @@ export interface DeviceMockupProps {
 }
 
 /**
- * Section 2.6 & 6 — DeviceMockup:
+ * Section 2.6 & 6 - DeviceMockup:
  * Browser-frame and phone-frame components that display sample websites,
  * CRM dashboards, and WhatsApp chats without stock photos.
  */

@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { cn } from "@/lib/utils";
 
 /**
- * Section 4.2 #5 — Industries Showcase:
+ * Section 4.2 #5 - Industries Showcase:
  * Tabbed and horizontal scrollable showcase with the solution bundle for each industry.
  */
 export function IndustriesShowcaseSection() {
@@ -60,7 +60,7 @@ export function IndustriesShowcaseSection() {
           })}
         </div>
 
-        {/* Active Industry Detail Card — Spacious 12-col split without nested box-in-box clutter */}
+        {/* Active Industry Detail Card - Spacious 12-col split without nested box-in-box clutter */}
         <Card
           variant="default"
           padding="lg"

@@ -39,7 +39,7 @@ export default function IndustriesPage() {
             </div>
           </Reveal>
           <SplitHeading
-            text="Solution bundles tailored to how your sector operates"
+            text="Solution bundles built for how your sector operates"
             as="h1"
             className="text-h1 block"
           />

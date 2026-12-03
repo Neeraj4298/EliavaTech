@@ -6,15 +6,15 @@ export const SERVICE_OPTIONS = [
   { value: "whatsapp-ai-automation", label: "WhatsApp & AI Automation (from ₹12,999)" },
   { value: "custom-software", label: "Custom Software / CRM (from ₹49,999)" },
   { value: "cloud-support", label: "Cloud & Monthly Care (from ₹1,499/mo)" },
-  { value: "not-sure", label: "Not sure yet — help me decide" },
+  { value: "not-sure", label: "Not sure yet, help me decide" },
 ] as const;
 
 export const BUDGET_OPTIONS = [
   { value: "under-15k", label: "Under ₹15,000" },
-  { value: "15k-35k", label: "₹15,000 – ₹35,000" },
-  { value: "35k-75k", label: "₹35,000 – ₹75,000" },
+  { value: "15k-35k", label: "₹15,000 to ₹35,000" },
+  { value: "35k-75k", label: "₹35,000 to ₹75,000" },
   { value: "75k-plus", label: "₹75,000+" },
-  { value: "monthly-care", label: "Monthly Care Plan (₹1,499 – ₹5,999/mo)" },
+  { value: "monthly-care", label: "Monthly Care Plan (₹1,499 to ₹5,999/mo)" },
 ] as const;
 
 /** Options used by the custom-quote form on the pricing page. */
@@ -26,9 +26,9 @@ export const PRICING_SERVICE_OPTIONS = [
 ] as const;
 
 export const PRICING_BUDGET_OPTIONS = [
-  { value: "10k-25k", label: "₹10,000 – ₹25,000" },
-  { value: "25k-50k", label: "₹25,000 – ₹50,000" },
-  { value: "50k-1L", label: "₹50,000 – ₹1,00,000" },
+  { value: "10k-25k", label: "₹10,000 to ₹25,000" },
+  { value: "25k-50k", label: "₹25,000 to ₹50,000" },
+  { value: "50k-1L", label: "₹50,000 to ₹1,00,000" },
   { value: "1L+", label: "₹1,00,000+" },
 ] as const;
 

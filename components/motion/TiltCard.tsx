@@ -16,7 +16,7 @@ export interface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Section 5.6 — TiltCard:
+ * Section 5.6 - TiltCard:
  * 3D tilt (maximum 6 degrees) with a gradient glow that follows the cursor.
  * Animates only transform and opacity. Disabled on touch devices and prefers-reduced-motion.
  */

@@ -8,7 +8,7 @@ export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 /**
- * Section 2.5 & 6 — Section:
+ * Section 2.5 & 6 - Section:
  * Vertical padding 120px desktop, 72px mobile (.section-spacing).
  */
 export function Section({

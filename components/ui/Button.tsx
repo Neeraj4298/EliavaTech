@@ -36,7 +36,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 /**
- * Section 6 Primitive — Button (primary, secondary, ghost)
+ * Section 6 Primitive - Button (primary, secondary, ghost)
  * - Radius: 999px (rounded-pill) per Section 2.5
  * - Renders a Next.js `<Link>` when `href` is provided so `<button>` is never nested inside `<a>`.
  */

@@ -29,7 +29,7 @@ const paddingClasses: Record<NonNullable<CardProps["padding"]>, string> = {
 };
 
 /**
- * Section 6 Primitive — Card
+ * Section 6 Primitive - Card
  * - Radius: 12px (rounded-card) per Section 2.5
  * - Light mode: soft shadows; Dark mode: 1px border + faint primary glow on hover
  */

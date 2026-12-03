@@ -90,7 +90,7 @@ export function ServicesOverviewSection() {
           })}
         </StaggerGroup>
 
-        {/* Capabilities Strip — Architectural Specification Grid */}
+        {/* Capabilities Strip - Architectural Specification Grid */}
         <div className="rounded-card border border-border bg-surface overflow-hidden">
           <div className="border-b border-border bg-surface-2/60 px-5 py-3 flex items-center justify-between">
             <p className="font-mono text-xs text-text-muted">

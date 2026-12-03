@@ -26,7 +26,7 @@ const iconMap: Record<
 };
 
 /**
- * Section 4.2 #2 — Problem Strip:
+ * Section 4.2 #2 - Problem Strip:
  * Five short cards: not found online, manual orders, lost leads,
  * repeated customer questions, inefficient processes. Each has an icon and a one-line promise.
  */

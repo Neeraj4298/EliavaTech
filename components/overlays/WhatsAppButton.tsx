@@ -55,7 +55,7 @@ export function getWhatsAppHref(customMessage?: string, pathname?: string | null
 }
 
 /**
- * Section 6 & 7 — WhatsAppButton:
+ * Section 6 & 7 - WhatsAppButton:
  * - Click-to-chat link (wa.me) using NEXT_PUBLIC_WHATSAPP_NUMBER with a prefilled
  *   message that mentions the page the visitor is currently on.
  * - Uses only Section 2 CSS variable tokens.

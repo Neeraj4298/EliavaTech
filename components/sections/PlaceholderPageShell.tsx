@@ -37,7 +37,7 @@ export interface PlaceholderPageShellProps {
  * Reusable page shell for sitemap routes that demonstrates:
  * - SplitHeading (word-by-word masked reveal)
  * - Reveal (fade up 24px at 20% visibility)
- * - StaggerGroup + StaggerItem (60–80ms sibling stagger)
+ * - StaggerGroup + StaggerItem (60-80ms sibling stagger)
  * - TiltCard (max 6 deg 3D tilt + cursor radial glow)
  * - MagneticButton (desktop cursor magnetic pull)
  */

@@ -24,7 +24,7 @@ const sizeClasses: Record<ModalSize, string> = {
 };
 
 /**
- * Section 6 Primitive — Modal
+ * Section 6 Primitive - Modal
  * - Accessible WAI-ARIA dialog with focus trap, Escape key, backdrop click, and scroll lock
  */
 export function Modal({

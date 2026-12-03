@@ -36,7 +36,7 @@ function detectShouldAutoLoad3D(): boolean {
 const emptySubscribe = () => () => {};
 
 /**
- * Section 5.2 & 5.8 — HeroSceneLoader:
+ * Section 5.2 & 5.8 - HeroSceneLoader:
  * - Code-splits Three.js (`ssr: false`) and defers mounting until after initial paint.
  * - Shows `SceneFallback` automatically when WebGL is unavailable, on small/low-power phones,
  *   or when `prefers-reduced-motion` is enabled.

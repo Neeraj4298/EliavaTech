@@ -19,7 +19,7 @@ type ViewTransitionDocument = Document & {
 const emptySubscribe = () => () => {};
 
 /**
- * Section 5.6 & 5.7 — ThemeToggle:
+ * Section 5.6 & 5.7 - ThemeToggle:
  * - Uses next-themes (`data-theme` attribute) with no flash of wrong theme.
  * - Circular reveal transition using the View Transitions API, with a fallback fade.
  * - Sun and moon icons morph smoothly.

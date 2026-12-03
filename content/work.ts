@@ -78,12 +78,12 @@ export const WORK_PROJECTS: ConceptProjectDetail[] = [
     summary:
       "Property listings, visual enquiry pipeline, site-visit scheduling, and automated WhatsApp follow-ups.",
     challenge:
-      "Property agencies and builders collect enquiries from portals, website forms, and WhatsApp, but lose high-intent buyers when follow-ups and site-visit reminders live in scattered spreadsheets.",
+      "Property agencies and builders collect enquiries from portals, website forms, and WhatsApp, but lose serious buyers when follow-ups and site-visit reminders live in scattered spreadsheets.",
     solution:
       "A unified property listing portal paired with a Kanban-style lead CRM that automatically assigns incoming enquiries, schedules site visits, and triggers WhatsApp brochure and follow-up messages.",
     features: [
       "Searchable property listings with configuration, floor plan, and locality filters",
-      "4-stage enquiry pipeline (New Enquiry → Brochure Sent → Site Visit Scheduled → Negotiation)",
+      "4-stage enquiry pipeline (New Enquiry, Brochure Sent, Site Visit Scheduled, and Negotiation)",
       "Automated WhatsApp brochure delivery on form submission",
       "Agent follow-up task queue with overdue lead highlights",
     ],

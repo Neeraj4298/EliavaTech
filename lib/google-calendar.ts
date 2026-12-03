@@ -165,7 +165,7 @@ export function buildSlotTimestamps(dateStr: string, slotTime: string) {
     endIso,
     startMs: new Date(startIso).getTime(),
     endMs: new Date(endIso).getTime(),
-    formattedTimeIst: `${startLabel} – ${endLabel} IST`,
+    formattedTimeIst: `${startLabel} to ${endLabel} IST`,
   };
 }
 
@@ -217,7 +217,7 @@ function generateCandidateSlotsForDay(dateStr: string): TimeSlot[] {
   const dt = new Date(`${dateStr}T12:00:00${IST_OFFSET}`);
   if (Number.isNaN(dt.getTime())) return [];
 
-  // Sunday (0) is closed; Monday (1) – Saturday (6) are open
+  // Sunday (0) is closed; Monday (1) to Saturday (6) are open
   const dayOfWeek = dt.getUTCDay();
   if (dayOfWeek === 0) return [];
 
@@ -393,7 +393,7 @@ export async function createGoogleMeetBooking(
     };
   }
 
-  const summary = `EliavaTech Discovery Call — ${input.name}`;
+  const summary = `EliavaTech Discovery Call: ${input.name}`;
   const descriptionLines = [
     `30-Minute Discovery & Architecture Call with ${BUSINESS.name}`,
     ``,

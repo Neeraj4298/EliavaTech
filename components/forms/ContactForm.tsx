@@ -195,7 +195,7 @@ export function ContactForm() {
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-        {/* Honeypot field — hidden from humans */}
+        {/* Honeypot field - hidden from humans */}
         <div className="sr-only" aria-hidden="true">
           <label htmlFor="contact-website-hp">Website</label>
           <input

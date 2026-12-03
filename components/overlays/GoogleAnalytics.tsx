@@ -5,7 +5,7 @@ import Script from "next/script";
 import { trackBookingClick, useCookieConsent } from "@/lib/analytics";
 
 /**
- * Section 7 & 10 — Google Analytics 4 with Google Consent Mode:
+ * Section 7 & 10 - Google Analytics 4 with Google Consent Mode:
  * - Reads `NEXT_PUBLIC_GA_ID`.
  * - Defaults all storage to `'denied'` until the visitor explicitly accepts the CookieBanner.
  * - Loads `googletagmanager.com/gtag/js` ONLY when `consent === "accepted"`.

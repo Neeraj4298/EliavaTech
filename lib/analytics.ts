@@ -92,7 +92,7 @@ export function resetCookieConsent(): void {
 }
 
 /**
- * Section 7 & 10 — GA4 Event Tracker:
+ * Section 7 & 10 - GA4 Event Tracker:
  * Fires events only when the visitor has accepted analytics cookies.
  */
 export function trackEvent(
