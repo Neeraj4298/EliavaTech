@@ -10,9 +10,8 @@ import { Reveal } from "@/components/motion/Reveal";
 
 const AUTOMATION_BENEFITS = [
   "Replies to incoming WhatsApp enquiries in under 2 seconds, 24/7.",
-  "Checks real appointment slots or product availability automatically.",
-  "Sends automated reminders two hours before appointments to reduce no-shows at clinics and salons.",
-  "Saves every lead to your CRM or Google Sheet automatically.",
+  "Checks real appointment slots and sends 2-hour reminders automatically.",
+  "Logs every lead directly into your CRM or Google Sheet.",
 ];
 
 /**
@@ -22,21 +21,21 @@ const AUTOMATION_BENEFITS = [
 export function WhatsAppDemoSection() {
   return (
     <Section className="border-y border-border/60 bg-surface/40">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-5 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="lg:col-span-5 space-y-7">
           <SectionHeading
             eyebrow="See Automation in Action"
             eyebrowVariant="gold"
-            title="Turn WhatsApp messages into booked appointments automatically."
+            title="Turn WhatsApp messages into booked appointments"
             description="Your customers already use WhatsApp every day. We connect your business number to booking flows and your CRM."
           />
 
           <Reveal delay={0.1}>
-            <ul className="space-y-3">
+            <ul className="space-y-3.5">
               {AUTOMATION_BENEFITS.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-2.5 text-small text-text-muted"
+                  className="flex items-start gap-3 text-small text-text-muted"
                 >
                   <CheckCircle2
                     strokeWidth={1.5}
@@ -51,7 +50,7 @@ export function WhatsAppDemoSection() {
           <Reveal delay={0.16}>
             <div className="pt-2">
               <Button href="/services/whatsapp-ai-automation" variant="primary" size="md" withArrow>
-                Explore WhatsApp &amp; AI Automation
+                Explore WhatsApp &amp; AI
               </Button>
             </div>
           </Reveal>

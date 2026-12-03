@@ -3,8 +3,7 @@ import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Card } from "@/components/ui/Card";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { ContactForm } from "@/components/forms/ContactForm";
-import { BookingEmbed } from "@/components/forms/BookingEmbed";
+import { ContactWorkspace } from "@/components/forms/ContactWorkspace";
 import { SocialPlatformIcon } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/overlays/WhatsAppButton";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
@@ -49,10 +48,9 @@ export default function ContactPage() {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 space-y-8">
-            <ContactForm />
-            <BookingEmbed />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-7">
+            <ContactWorkspace />
           </div>
 
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">

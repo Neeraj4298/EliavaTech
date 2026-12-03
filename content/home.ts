@@ -52,31 +52,31 @@ export const PROBLEM_CARDS: ProblemCardData[] = [
   {
     id: "not-found-online",
     title: "Not found online",
-    promise: "Show up clearly on Google and mobile when local customers search for what you offer.",
+    promise: "Rank clearly on Google when local customers search.",
     icon: "SearchX",
   },
   {
     id: "manual-orders",
     title: "Manual orders",
-    promise: "Replace phone-and-notebook orders with an online catalogue and instant checkout.",
+    promise: "Replace notebook orders with online checkout and UPI.",
     icon: "ClipboardList",
   },
   {
     id: "lost-leads",
     title: "Lost leads",
-    promise: "Capture every website and WhatsApp enquiry in one place, automatically.",
+    promise: "Capture every website and WhatsApp lead in one place.",
     icon: "UserMinus",
   },
   {
     id: "repeated-questions",
-    title: "Repeated customer questions",
-    promise: "Let automated WhatsApp replies and 24/7 AI customer support handle timings, pricing and bookings.",
+    title: "Repeated queries",
+    promise: "Automate timings, pricing, and booking replies 24/7.",
     icon: "MessageCircleQuestion",
   },
   {
     id: "inefficient-processes",
-    title: "Inefficient processes",
-    promise: "Connect billing, inventory and team tasks in one custom dashboard built around your workflow.",
+    title: "Scattered operations",
+    promise: "Unify billing, stock, and team tasks in one dashboard.",
     icon: "Workflow",
   },
 ];
@@ -97,29 +97,29 @@ export const PROCESS_STEPS: ProcessStepData[] = [
     step: "01",
     title: "Discover",
     summary:
-      "We map your customer journey, current bottlenecks and revenue goals before recommending any tool.",
-    deliverable: "Clear scope, fixed timeline and written proposal",
+      "We map your customer journey and operational bottlenecks first.",
+    deliverable: "Fixed scope & timeline",
   },
   {
     step: "02",
     title: "Design",
     summary:
-      "We plan your pages, data and WhatsApp flows so customers and staff find them easy to use.",
-    deliverable: "Interactive wireframes and workflow plan",
+      "We structure pages, data models, and WhatsApp flows for clarity.",
+    deliverable: "Interactive wireframes",
   },
   {
     step: "03",
     title: "Build",
     summary:
-      "We build your website, automation or software, add payment links and test everything live.",
-    deliverable: "Ready to launch in about 2 weeks",
+      "We engineer your system, integrate payments, and test live.",
+    deliverable: "Launch in ~2 weeks",
   },
   {
     step: "04",
     title: "Support",
     summary:
-      "We stay on to handle backups, uptime monitoring, security updates and improvements as you grow.",
-    deliverable: "Monthly care and priority support",
+      "We manage backups, uptime monitoring, and ongoing improvements.",
+    deliverable: "Monthly care & backups",
   },
 ];
 
@@ -159,31 +159,31 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
     suffix: " Lines",
     label: "Integrated Service Lines",
     description:
-      "Websites, e-commerce, WhatsApp and AI automation, custom software and cloud support under one roof.",
+      "Websites, e-commerce, WhatsApp AI, custom CRM, and cloud care.",
   },
   {
     id: "response-time",
     value: 24,
     suffix: "h",
-    label: "Guaranteed Response Time",
+    label: "Direct Founder Response",
     description:
-      "A direct reply from our founding team within one business day.",
+      "A guaranteed reply from a co-founder within one business day.",
   },
   {
     id: "typical-launch",
     value: 2,
     suffix: " Weeks",
-    label: "Typical Website & Flow Launch",
+    label: "Typical Launch Cycle",
     description:
-      "Short build cycles with weekly check-ins, so your business starts capturing leads quickly.",
+      "Focused weekly sprints so you start capturing leads fast.",
   },
   {
     id: "transparent-scope",
     value: 100,
     suffix: "%",
-    label: "Transparent Upfront Scope",
+    label: "Transparent Ownership",
     description:
-      "Honest launch pricing, documented deliverables and zero lock-in on your domain or data.",
+      "Fixed upfront pricing and full ownership of your code and data.",
   },
 ];
 

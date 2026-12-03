@@ -62,22 +62,22 @@ export default function AboutPage() {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-7 space-y-5">
             <p className="font-mono text-xs font-medium text-primary">Mission &amp; Direction</p>
             <h2 className="text-h2">{ABOUT_CONTENT.story.heading}</h2>
-            <div className="space-y-4 text-body text-text-muted">
+            <div className="space-y-5 text-body text-text-muted leading-relaxed">
               {ABOUT_CONTENT.story.paragraphs.map((para, idx) => (
                 <p key={idx}>{para}</p>
               ))}
             </div>
           </div>
 
-          <Card variant="elevated" padding="lg" className="lg:col-span-5 space-y-3 border-gold/40">
+          <Card variant="elevated" padding="lg" className="lg:col-span-5 space-y-4 border-gold/40">
             <p className="font-mono text-xs font-medium text-gold">{ABOUT_CONTENT.nameMeaning.badge}</p>
             <h2 className="text-h3">{ABOUT_CONTENT.nameMeaning.heading}</h2>
             <p className="text-small text-text-muted leading-relaxed">{ABOUT_CONTENT.nameMeaning.body}</p>
-            <p className="pt-2 border-t border-border/60 font-mono text-xs text-text-muted">
+            <p className="pt-3 border-t border-border/60 font-mono text-xs text-text-muted">
               Pronounced eh-lee-AH-vah · Building What&apos;s Next.
             </p>
           </Card>
@@ -85,16 +85,16 @@ export default function AboutPage() {
       </Section>
 
       <Section className="border-y border-border/60 bg-surface/40">
-        <div className="space-y-10">
+        <div className="space-y-12 md:space-y-14">
           <SectionHeading
             eyebrow="Core Principles"
-            title="Four values that govern our work."
+            title="Four values that govern our work"
             description="How we write code, price projects, and partner with business owners."
           />
-          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
             {ABOUT_CONTENT.values.map((val, idx) => (
               <StaggerItem key={val.title} className="h-full">
-                <Card variant="default" className="h-full space-y-3">
+                <Card variant="default" className="h-full space-y-3.5 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5">
                   <span className="font-mono text-xs text-primary">0{idx + 1}</span>
                   <h3 className="font-heading text-xl font-semibold text-text">{val.title}</h3>
                   <p className="text-small text-text-muted leading-relaxed">{val.description}</p>
@@ -106,7 +106,7 @@ export default function AboutPage() {
       </Section>
 
       <Section>
-        <div className="space-y-10">
+        <div className="space-y-12 md:space-y-14">
           <SectionHeading
             eyebrow="Founding Team"
             title="Three co-founders across strategy, engineering, and design."

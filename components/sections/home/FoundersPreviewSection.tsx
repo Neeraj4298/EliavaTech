@@ -16,19 +16,19 @@ import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 export function FoundersPreviewSection() {
   return (
     <Section>
-      <div className="space-y-12">
+      <div className="space-y-14 md:space-y-16">
         <SectionHeading
           eyebrow="Founding Team"
-          title="Led directly by three co-founders."
-          description="Every project is planned, designed and built by the founders, not handed off to junior account managers."
+          title="Led directly by three co-founders"
+          description="Every project is planned, designed, and engineered directly by the founders."
           action={
             <Button href="/about" variant="secondary" size="md" withArrow>
-              More About EliavaTech
+              About EliavaTech
             </Button>
           }
         />
 
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
           {FOUNDERS.map((founder, idx) => (
             <StaggerItem key={founder.id} className="h-full">
               <Card

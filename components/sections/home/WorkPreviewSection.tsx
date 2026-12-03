@@ -19,11 +19,11 @@ import { TiltCard } from "@/components/motion/TiltCard";
 export function WorkPreviewSection() {
   return (
     <Section className="border-t border-border/60 bg-surface/40" id="work">
-      <div className="space-y-12">
+      <div className="space-y-14 md:space-y-16">
         <SectionHeading
           eyebrow="Concept Projects · Proof of Capability"
-          title="Interactive demos built to real-world standards."
-          description="Explore three working concept projects: a clinic booking system, a retail e-commerce store and a real estate CRM."
+          title="Interactive demos built to real-world standards"
+          description="Explore three working concept projects across healthcare, retail, and real estate."
           action={
             <Button href="/work" variant="secondary" size="md" withArrow>
               View All Demos
@@ -31,13 +31,13 @@ export function WorkPreviewSection() {
           }
         />
 
-        <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8">
           {CONCEPT_PROJECTS.map((project, index) => (
             <StaggerItem key={project.slug} className="h-full">
               <Link href={project.href} className="block h-full group">
                 <TiltCard cursorLabel="View" className="h-full">
-                  <div className="flex h-full flex-col justify-between gap-6">
-                    <div className="space-y-4">
+                  <div className="flex h-full flex-col justify-between gap-7">
+                    <div className="space-y-5">
                       <div className="flex items-center justify-between gap-2">
                         <Badge variant="gold" size="sm">
                           Concept project

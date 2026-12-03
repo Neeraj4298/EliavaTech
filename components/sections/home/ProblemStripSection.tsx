@@ -33,14 +33,14 @@ const iconMap: Record<
 export function ProblemStripSection() {
   return (
     <Section className="border-b border-border/60 bg-surface/40">
-      <div className="space-y-10">
+      <div className="space-y-12 md:space-y-14">
         <SectionHeading
           eyebrow="Common Business Problems"
-          title="Customer problems first. Technology second."
-          description="Growing businesses lose time and revenue when enquiries, orders and follow-ups depend on manual work."
+          title="Customer problems first. Technology second"
+          description="Growing businesses lose time and revenue when enquiries and follow-ups depend on manual work."
         />
 
-        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-6">
           {PROBLEM_CARDS.map((card, idx) => {
             const Icon = iconMap[card.icon];
             return (
@@ -48,9 +48,9 @@ export function ProblemStripSection() {
                 <Card
                   variant="default"
                   padding="sm"
-                  className="group h-full flex flex-col justify-between gap-4 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5"
+                  className="group h-full flex flex-col justify-between gap-6 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5"
                 >
-                  <div className="space-y-3.5">
+                  <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-input border border-border bg-surface-2 text-primary transition-transform duration-200 group-hover:scale-105">
                         <Icon strokeWidth={1.5} className="h-5 w-5" />
@@ -63,7 +63,7 @@ export function ProblemStripSection() {
                       {card.title}
                     </h3>
                   </div>
-                  <p className="text-xs leading-relaxed text-text-muted">
+                  <p className="text-small leading-relaxed text-text-muted">
                     {card.promise}
                   </p>
                 </Card>

@@ -32,7 +32,7 @@ export const SERVICE_ITEMS: ServiceNavItem[] = [
     shortTitle: "Websites",
     href: "/services/web-development",
     description:
-      "Business websites, landing pages, booking sites and portfolios. Fast, mobile-first and ready for search.",
+      "Fast, search-ready websites and booking portals built on Next.js.",
     startingPrice: "From ₹9,999",
     icon: "Globe",
   },
@@ -42,7 +42,7 @@ export const SERVICE_ITEMS: ServiceNavItem[] = [
     shortTitle: "E-commerce",
     href: "/services/ecommerce",
     description:
-      "Online stores, Razorpay payments, product catalogues, inventory sync, shipping and GST invoicing.",
+      "Direct online storefronts with Razorpay UPI checkout and GST billing.",
     startingPrice: "From ₹34,999",
     icon: "ShoppingBag",
   },
@@ -52,7 +52,7 @@ export const SERVICE_ITEMS: ServiceNavItem[] = [
     shortTitle: "WhatsApp & AI",
     href: "/services/whatsapp-ai-automation",
     description:
-      "WhatsApp Business flows, instant lead capture, 24/7 AI customer support, appointment reminders and automated workflows.",
+      "24/7 automated WhatsApp lead capture, slot booking, and reminders.",
     startingPrice: "From ₹12,999",
     icon: "MessageSquareCode",
   },
@@ -62,7 +62,7 @@ export const SERVICE_ITEMS: ServiceNavItem[] = [
     shortTitle: "Custom Software",
     href: "/services/custom-software",
     description:
-      "Tailored CRM, inventory, billing, ERP modules, operational dashboards and client portals.",
+      "Tailored CRM pipelines, inventory tracking, and internal dashboards.",
     startingPrice: "From ₹49,999",
     icon: "Boxes",
   },
@@ -72,7 +72,7 @@ export const SERVICE_ITEMS: ServiceNavItem[] = [
     shortTitle: "Cloud & Care",
     href: "/services/cloud-support",
     description:
-      "Managed hosting oversight, automated backups, uptime monitoring, security updates and monthly support plans.",
+      "Managed hosting, daily backups, uptime monitoring, and monthly care.",
     startingPrice: "From ₹1,499/mo",
     icon: "CloudCog",
   },
@@ -84,7 +84,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
     title: "Clinics & Healthcare",
     href: "/industries/clinics",
     summary:
-      "Patient booking websites, automated WhatsApp appointment reminders and digital intake records.",
+      "Doctor slot booking websites with automated WhatsApp patient reminders.",
     bundle: ["Website", "Appointment Booking", "WhatsApp Reminders"],
   },
   {
@@ -92,7 +92,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
     title: "Real Estate",
     href: "/industries/real-estate",
     summary:
-      "Clear property listings, site-visit scheduling and an automated lead follow-up CRM.",
+      "Fast property listings paired with instant WhatsApp brochures and lead CRM.",
     bundle: ["Property Listings", "Lead CRM", "WhatsApp Follow-ups"],
   },
   {
@@ -100,7 +100,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
     title: "Restaurants & Cafes",
     href: "/industries/restaurants",
     summary:
-      "Digital menus, direct online ordering, table reservations and instant WhatsApp order alerts.",
+      "QR digital menus, direct UPI ordering, and instant WhatsApp table alerts.",
     bundle: ["Website & Menu", "Online Ordering", "WhatsApp Alerts"],
   },
   {
@@ -108,7 +108,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
     title: "Education & Coaching",
     href: "/industries/education",
     summary:
-      "Admission enquiry portals, course catalogues, fee collection and automated counsellor workflows.",
+      "Course catalogues, admission enquiry pipelines, and demo class reminders.",
     bundle: ["Course Website", "Enquiry Pipeline", "Automated Reminders"],
   },
   {
@@ -116,7 +116,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
     title: "Retail & D2C Stores",
     href: "/industries/retail",
     summary:
-      "E-commerce storefronts with Razorpay checkout, inventory sync, GST billing and repeat-order nudges.",
+      "D2C storefronts with Razorpay UPI checkout, stock sync, and GST invoices.",
     bundle: ["E-commerce Store", "Inventory Sync", "GST Invoicing"],
   },
   {
@@ -124,7 +124,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
     title: "Manufacturing & B2B",
     href: "/industries/manufacturing",
     summary:
-      "Product specification catalogues, dealer enquiry portals, quotation workflows and order tracking.",
+      "Searchable specification catalogues, dealer RFQ portals, and order tracking.",
     bundle: ["B2B Catalogue", "RFQ Portal", "Order Dashboard"],
   },
   {
@@ -132,7 +132,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
     title: "Professional Services",
     href: "/industries/professional-services",
     summary:
-      "Credible authority websites, consultation booking, client intake automation and document portals.",
+      "Credible authority websites with Google Meet booking and automated intake.",
     bundle: ["Authority Website", "Consultation Booking", "Client Intake"],
   },
 ];
@@ -145,7 +145,7 @@ export const CONCEPT_PROJECTS: ConceptProjectItem[] = [
     category: "Web + WhatsApp Automation",
     industry: "Clinics & Healthcare",
     summary:
-      "Concept project demonstrating online slot booking, doctor schedule management and automated WhatsApp patient reminders.",
+      "Online doctor slot booking, day-sheet schedule, and automated WhatsApp reminders.",
   },
   {
     slug: "retail-store-ecommerce",
@@ -154,7 +154,7 @@ export const CONCEPT_PROJECTS: ConceptProjectItem[] = [
     category: "E-commerce + Custom Dashboard",
     industry: "Retail & D2C Stores",
     summary:
-      "Concept project featuring a fast product catalogue, Razorpay checkout flow, GST invoice generation and inventory dashboard.",
+      "Product catalogue, Razorpay UPI checkout, GST invoicing, and stock dashboard.",
   },
   {
     slug: "real-estate-lead-crm",
@@ -163,7 +163,7 @@ export const CONCEPT_PROJECTS: ConceptProjectItem[] = [
     category: "Custom Software + Automation",
     industry: "Real Estate",
     summary:
-      "Concept project showcasing property listings, a visual enquiry pipeline and automated WhatsApp site-visit follow-ups.",
+      "Property listings, 4-stage buyer pipeline, and automated WhatsApp brochures.",
   },
 ];
 

@@ -14,12 +14,12 @@ import { Reveal } from "@/components/motion/Reveal";
 export function FAQSection() {
   return (
     <Section className="border-t border-border/60 bg-surface/40" id="faq">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-5">
           <SectionHeading
             eyebrow="Frequently Asked Questions"
-            title="Clear answers before you commit."
-            description="Everything you need to know about timelines, pricing, ownership, and ongoing support."
+            title="Clear answers before you commit"
+            description="Timelines, pricing, code ownership, and ongoing support."
           />
         </div>
 

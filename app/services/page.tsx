@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Globe, ShoppingBag, MessageSquareCode, Boxes, CloudCog, ArrowRight, Check } from "lucide-react";
+import { Globe, ShoppingBag, MessageSquareCode, Boxes, CloudCog, ArrowRight } from "lucide-react";
 import { SERVICES_DATA, SERVICES_COMPARISON_STRIP, type ServiceDetailData } from "@/content/services";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -65,14 +65,14 @@ export default function ServicesPage() {
       </Section>
 
       <Section>
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
           {SERVICES_DATA.map((s) => {
             const Icon = iconMap[s.icon];
             return (
               <StaggerItem key={s.slug} className="h-full">
                 <Link href={`/services/${s.slug}`} className="block h-full group">
                   <TiltCard cursorLabel="View" className="h-full">
-                    <div className="flex h-full flex-col justify-between gap-6">
+                    <div className="flex h-full flex-col justify-between gap-8">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
                           <span className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-primary/12 text-primary transition-transform duration-200 group-hover:scale-105">
@@ -81,15 +81,17 @@ export default function ServicesPage() {
                           <Badge variant="gold" size="sm">{s.startingPrice}</Badge>
                         </div>
                         <h2 className="font-heading text-lg md:text-2xl font-semibold text-text group-hover:text-primary transition-colors">{s.title}</h2>
-                        <p className="text-small text-text-muted">{s.outcome}</p>
-                        <ul className="space-y-1.5 pt-1">
-                          {s.includedChecklist.slice(0, 4).map((item) => (
-                            <li key={item} className="flex items-start gap-2 text-xs text-text-muted">
-                              <Check strokeWidth={1.5} className="h-3.5 w-3.5 text-success shrink-0 mt-0.5" />
-                              <span>{item}</span>
-                            </li>
+                        <p className="text-small text-text-muted leading-relaxed">{s.outcome}</p>
+                        <div className="flex flex-wrap gap-1.5 pt-2">
+                          {s.techUsed.slice(0, 3).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-text-muted"
+                            >
+                              {tech}
+                            </span>
                           ))}
-                        </ul>
+                        </div>
                       </div>
                       <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
                         <span>View {s.shortTitle} Scope</span>
@@ -105,7 +107,7 @@ export default function ServicesPage() {
       </Section>
 
       <Section className="border-y border-border/60 bg-surface/40">
-        <div className="space-y-10">
+        <div className="space-y-12 md:space-y-14">
           <SectionHeading
             eyebrow="Service Comparison"
             title="Compare outcomes, timelines and starting investment"

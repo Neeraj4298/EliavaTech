@@ -89,7 +89,7 @@ export function WorkGridClient() {
       </div>
 
       {/* Grid of Concept Projects */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8">
         {filtered.map((project, idx) => (
           <Link key={project.slug} href={`/work/${project.slug}`} className="block h-full group">
             <TiltCard cursorLabel="View" className="h-full">

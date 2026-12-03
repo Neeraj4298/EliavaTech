@@ -30,11 +30,11 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)] items-center overflow-hidden py-10 md:py-14 border-b border-border/70"
+      className="relative flex min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)] items-center overflow-hidden py-12 md:py-20 border-b border-border/70"
     >
-      <div className="container-max relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="container-max relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         {/* Left Column — Text sits on calm, uncluttered space */}
-        <div className="lg:col-span-6 space-y-5 md:space-y-6">
+        <div className="lg:col-span-6 space-y-6 md:space-y-8">
           <div className="inline-flex items-center gap-2.5">
             <span aria-hidden="true" className="h-px w-6 bg-primary shrink-0" />
             <p className="font-mono text-xs sm:text-small font-medium text-text-muted">
@@ -48,11 +48,11 @@ export function HeroSection() {
             className="text-h1 block"
           />
 
-          <p className="text-body text-text-muted max-w-xl">
+          <p className="text-body text-text-muted max-w-lg leading-relaxed">
             {HERO_CONTENT.subtext}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3.5 pt-2">
+          <div className="flex flex-wrap items-center gap-4 pt-2">
             <MagneticButton cursorLabel="Book">
               <Button href={HERO_CONTENT.primaryCta.href} variant="primary" size="lg" withArrow>
                 {HERO_CONTENT.primaryCta.label}
@@ -66,7 +66,7 @@ export function HeroSection() {
             </MagneticButton>
           </div>
 
-          <div className="pt-5 border-t border-border/70 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="pt-6 border-t border-border/70 grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
               { code: "01", label: "Websites" },
               { code: "02", label: "Automation" },

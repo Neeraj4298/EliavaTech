@@ -69,11 +69,11 @@ export function ProcessTimelineSection() {
 
   return (
     <Section className="border-y border-border/60 bg-surface/40">
-      <div ref={containerRef} className="space-y-12">
+      <div ref={containerRef} className="space-y-12 md:space-y-14">
         <SectionHeading
           eyebrow="How We Work"
-          title="Four clear steps from problem to launch."
-          description="No endless meetings or vague timelines. Every project follows the same four clear stages."
+          title="Four clear steps from problem to launch"
+          description="No endless meetings or vague timelines. Every project follows four predictable stages."
         />
 
         {/* Horizontal Progress Bar (Desktop) */}
@@ -86,7 +86,7 @@ export function ProcessTimelineSection() {
         </div>
 
         {/* 4 Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {PROCESS_STEPS.map((item, idx) => {
             const isActivated = prefersReducedMotion || idx <= activeStep;
             return (
@@ -94,11 +94,11 @@ export function ProcessTimelineSection() {
                 key={item.step}
                 variant={isActivated ? "elevated" : "default"}
                 className={cn(
-                  "flex flex-col justify-between gap-5 transition-all duration-250 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5",
+                  "flex flex-col justify-between gap-8 transition-all duration-250 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5",
                   isActivated && "border-primary/50"
                 )}
               >
-                <div className="space-y-3">
+                <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-medium tabular-nums text-primary">
                       Step {item.step}
@@ -111,7 +111,7 @@ export function ProcessTimelineSection() {
                       )}
                     />
                   </div>
-                  <h3 className="font-heading text-lg font-semibold text-text">
+                  <h3 className="font-heading text-xl font-semibold text-text">
                     {item.title}
                   </h3>
                   <p className="text-small text-text-muted leading-relaxed">
@@ -119,9 +119,9 @@ export function ProcessTimelineSection() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-border/60">
-                  <p className="font-mono text-xs text-text-muted">
-                    Deliverable: <span className="text-text">{item.deliverable}</span>
+                <div className="pt-3.5 border-t border-border/60">
+                  <p className="font-mono text-xs text-primary">
+                    {item.deliverable}
                   </p>
                 </div>
               </Card>

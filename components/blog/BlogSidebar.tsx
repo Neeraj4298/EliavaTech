@@ -11,6 +11,13 @@ export interface BlogAuthorCardProps {
 }
 
 export function BlogAuthorCard({ author, authorRole }: BlogAuthorCardProps) {
+  const initials = author
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
     <Card
       variant="elevated"
@@ -18,19 +25,12 @@ export function BlogAuthorCard({ author, authorRole }: BlogAuthorCardProps) {
       className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-primary/35"
     >
       <div className="flex items-start gap-4">
-        <svg
-          viewBox="0 0 56 56"
-          className="h-14 w-14 shrink-0 rounded-full border border-border bg-surface p-1"
-          role="img"
-          aria-label={`Illustrated avatar for ${author}`}
+        <div
+          aria-label={`${author} monogram`}
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-input border border-border bg-surface font-mono text-small font-semibold text-primary"
         >
-          <circle cx="28" cy="20" r="9" fill="var(--primary)" opacity="0.85" />
-          <path
-            d="M12 46c2.5-8.5 9.5-13 16-13s13.5 4.5 16 13"
-            fill="var(--text-muted)"
-            opacity="0.45"
-          />
-        </svg>
+          {initials}
+        </div>
         <div className="space-y-1">
           <p className="font-mono text-xs text-text-muted">
             Written by
@@ -39,10 +39,6 @@ export function BlogAuthorCard({ author, authorRole }: BlogAuthorCardProps) {
             {author}
           </h3>
           <p className="font-mono text-xs text-primary">{authorRole}</p>
-          <p className="text-xs text-text-muted pt-1">
-            Co-founder at EliavaTech. Helping growing Indian businesses launch
-            websites, automate operations, and build custom software.
-          </p>
         </div>
       </div>
       <Button href="/contact" variant="primary" size="sm" withArrow className="shrink-0">

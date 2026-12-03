@@ -88,7 +88,7 @@ export function BlogListingClient({ posts, categories }: BlogListingClientProps)
           <p className="text-small text-text-muted">Try selecting &ldquo;All&rdquo; categories or clearing your search query.</p>
         </div>
       ) : (
-        <StaggerGroup key={`${selectedCategory}-${query}`} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <StaggerGroup key={`${selectedCategory}-${query}`} className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
           {filteredPosts.map((post) => (
             <StaggerItem key={post.slug} className="h-full">
               <Link href={`/blog/${post.slug}`} className="block h-full group">

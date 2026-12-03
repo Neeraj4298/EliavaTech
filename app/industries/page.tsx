@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { INDUSTRIES_DATA } from "@/content/industries";
 import { Section } from "@/components/layout/Section";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -52,31 +52,32 @@ export default function IndustriesPage() {
       </Section>
 
       <Section>
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
           {INDUSTRIES_DATA.map((industry, idx) => (
             <StaggerItem key={industry.slug} className="h-full">
               <Link href={`/industries/${industry.slug}`} className="block h-full group">
                 <TiltCard cursorLabel="View" className="h-full">
-                  <div className="flex h-full flex-col justify-between gap-6">
-                    <div className="space-y-3">
+                  <div className="flex h-full flex-col justify-between gap-8">
+                    <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <p className="font-mono text-xs text-text-muted">Industry Bundle</p>
                         <span className="font-mono text-xs text-text-muted tabular-nums">0{idx + 1}</span>
                       </div>
-                      <h2 className="font-heading text-lg md:text-xl font-semibold text-text group-hover:text-primary transition-colors">
+                      <h2 className="font-heading text-lg md:text-2xl font-semibold text-text group-hover:text-primary transition-colors">
                         {industry.title}
                       </h2>
                       <p className="text-small text-text-muted leading-relaxed">
                         {industry.summary}
                       </p>
 
-                      <div className="pt-2 space-y-2">
-                        <p className="font-mono text-xs text-text-muted">Included Bundle:</p>
+                      <div className="flex flex-wrap gap-1.5 pt-2">
                         {industry.bundle.map((b) => (
-                          <div key={b.item} className="flex items-center gap-2 text-xs text-text">
-                            <Check strokeWidth={1.5} className="h-3.5 w-3.5 text-success shrink-0" />
-                            <span>{b.item}</span>
-                          </div>
+                          <span
+                            key={b.item}
+                            className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-text-muted"
+                          >
+                            {b.item}
+                          </span>
                         ))}
                       </div>
                     </div>
