@@ -5,7 +5,6 @@ import { CheckCircle2 } from "lucide-react";
 import { PROCESS_STEPS } from "@/content/home";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -78,7 +77,7 @@ export function ProcessTimelineSection() {
         />
 
         {/* Horizontal Progress Bar (Desktop) */}
-        <div className="relative hidden lg:block h-1 w-full rounded-pill bg-border overflow-hidden">
+        <div className="relative hidden lg:block h-[2px] w-full bg-border overflow-hidden">
           <div
             ref={lineRef}
             style={{ transformOrigin: "left" }}
@@ -93,17 +92,17 @@ export function ProcessTimelineSection() {
             return (
               <Card
                 key={item.step}
-                variant={isActivated ? "elevated" : "default"}
+                variant="default"
                 className={cn(
-                  "flex flex-col justify-between gap-5 transition-all duration-250",
-                  isActivated && "border-primary/50"
+                  "flex flex-col justify-between gap-5 transition-colors duration-200",
+                  isActivated && "border-text-muted/40"
                 )}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <Badge variant={isActivated ? "primary" : "default"} size="sm">
+                    <span className="font-mono text-xs font-medium tabular-nums text-primary">
                       Step {item.step}
-                    </Badge>
+                    </span>
                     <CheckCircle2
                       strokeWidth={1.5}
                       className={cn(
@@ -112,7 +111,7 @@ export function ProcessTimelineSection() {
                       )}
                     />
                   </div>
-                  <h3 className="font-heading text-xl font-semibold text-text">
+                  <h3 className="font-heading text-lg font-semibold text-text">
                     {item.title}
                   </h3>
                   <p className="text-small text-text-muted leading-relaxed">
@@ -121,8 +120,8 @@ export function ProcessTimelineSection() {
                 </div>
 
                 <div className="pt-3 border-t border-border/60">
-                  <p className="font-mono text-xs text-primary">
-                    Deliverable: {item.deliverable}
+                  <p className="font-mono text-xs text-text-muted">
+                    Deliverable: <span className="text-text">{item.deliverable}</span>
                   </p>
                 </div>
               </Card>

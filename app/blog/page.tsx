@@ -58,8 +58,9 @@ export default function BlogPage() {
 
       <Section className="border-b border-border/60">
         <div className="max-w-3xl space-y-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="font-mono text-xs font-medium text-primary">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
+            <p className="font-mono text-xs font-medium text-text-muted">
               Insights and Practical Guides
             </p>
             {posts.some((p) => p.draft) && (
@@ -69,7 +70,7 @@ export default function BlogPage() {
             )}
           </div>
           <SplitHeading
-            text="Clear answers on websites, automation and software."
+            text="Clear answers on websites, automation and software"
             as="h1"
             className="text-h1 block"
           />

@@ -35,9 +35,12 @@ export default function PricingPage() {
       <JsonLd data={schemas} />
       <Section className="border-b border-border/60">
         <div className="max-w-3xl space-y-5">
-          <p className="font-mono text-xs font-medium text-primary">
-            {PRICING_HEADER.badge}
-          </p>
+          <div className="inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
+            <p className="font-mono text-xs font-medium text-text-muted">
+              {PRICING_HEADER.badge}
+            </p>
+          </div>
           <SplitHeading
             text={PRICING_HEADER.title}
             as="h1"

@@ -42,10 +42,10 @@ export function WorkGridClient() {
   return (
     <div className="space-y-8">
       {/* Filter Controls */}
-      <div className="rounded-card border border-border bg-surface p-5 space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="rounded-card border border-border bg-surface p-4 md:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span className="font-mono text-xs text-text-muted mr-2">
-            Filter by Service:
+            Service:
           </span>
           {SERVICE_FILTERS.map((f) => (
             <button
@@ -54,10 +54,10 @@ export function WorkGridClient() {
               aria-pressed={serviceFilter === f}
               onClick={() => setServiceFilter(f)}
               className={cn(
-                "rounded-pill border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                "rounded-input border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 serviceFilter === f
-                  ? "border-primary bg-primary text-white"
-                  : "border-border bg-surface-2 text-text-muted hover:text-text"
+                  ? "border-border bg-surface-2 text-text font-semibold"
+                  : "border-transparent bg-transparent text-text-muted hover:text-text"
               )}
             >
               {f}
@@ -65,9 +65,9 @@ export function WorkGridClient() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-border/60">
+        <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-border/60">
           <span className="font-mono text-xs text-text-muted mr-2">
-            Filter by Industry:
+            Industry:
           </span>
           {INDUSTRY_FILTERS.map((f) => (
             <button
@@ -76,10 +76,10 @@ export function WorkGridClient() {
               aria-pressed={industryFilter === f}
               onClick={() => setIndustryFilter(f)}
               className={cn(
-                "rounded-pill border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                "rounded-input border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 industryFilter === f
-                  ? "border-primary bg-primary text-white"
-                  : "border-border bg-surface-2 text-text-muted hover:text-text"
+                  ? "border-border bg-surface-2 text-text font-semibold"
+                  : "border-transparent bg-transparent text-text-muted hover:text-text"
               )}
             >
               {f}
@@ -130,7 +130,7 @@ export function WorkGridClient() {
                     </div>
                   </DeviceMockup>
 
-                  <h2 className="font-heading text-2xl font-semibold text-text group-hover:text-primary transition-colors">
+                  <h2 className="font-heading text-lg md:text-xl font-semibold text-text group-hover:text-primary transition-colors">
                     {project.title}
                   </h2>
                   <p className="text-small text-text-muted leading-relaxed">
@@ -138,11 +138,11 @@ export function WorkGridClient() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
+                <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-text group-hover:text-primary transition-colors">
                   <span>Open Interactive Concept Demo</span>
                   <ArrowRight
                     strokeWidth={1.5}
-                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                    className="h-4 w-4 text-text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary"
                   />
                 </div>
               </div>

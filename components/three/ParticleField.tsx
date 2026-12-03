@@ -52,7 +52,7 @@ function createParticles(count: number): Particle3D[] {
  * Renders the 3D rotating square dots across the entire Hero section background.
  */
 export function ParticleField({
-  count = 180,
+  count = 64,
   isDark: isDarkProp,
   className,
 }: ParticleFieldProps) {
@@ -111,23 +111,20 @@ export function ParticleField({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const rotY = elapsed * 0.045;
-      const rotX = Math.sin(elapsed * 0.2) * 0.06;
+      const rotY = elapsed * 0.035;
+      const rotX = Math.sin(elapsed * 0.16) * 0.04;
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
       const cosX = Math.cos(rotX);
       const sinX = Math.sin(rotX);
 
-      ctx.fillStyle = isDark ? "#9A8DFF" : "#4B3FE0";
-      ctx.shadowColor = isDark
-        ? "rgba(124, 108, 255, 0.95)"
-        : "rgba(75, 63, 224, 0.65)";
-      ctx.shadowBlur = isDark ? 14 : 9;
+      ctx.fillStyle = isDark ? "#64748B" : "#94A3B8";
+      ctx.shadowBlur = 0;
 
       const halfW = width * 0.5;
       const halfH = height * 0.5;
       const projScale = halfH * focalFactor;
-      const baseAlpha = isDark ? 0.65 : 0.42;
+      const baseAlpha = isDark ? 0.35 : 0.28;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -143,7 +140,7 @@ export function ParticleField({
 
         const screenX = halfW + (x1 / depth) * projScale;
         const screenY = halfH - (y2 / depth) * projScale;
-        const pointSize = Math.min(4.2, Math.max(1.8, (11.5 * p.scale) / depth));
+        const pointSize = Math.min(2.5, Math.max(1.25, (7.5 * p.scale) / depth));
 
         if (
           screenX >= -pointSize &&
@@ -151,8 +148,7 @@ export function ParticleField({
           screenY >= -pointSize &&
           screenY <= height + pointSize
         ) {
-          const shimmer = 0.72 + 0.28 * Math.sin(elapsed * 1.3 + p.phase);
-          ctx.globalAlpha = baseAlpha * shimmer;
+          ctx.globalAlpha = baseAlpha;
           ctx.fillRect(
             screenX - pointSize * 0.5,
             screenY - pointSize * 0.5,

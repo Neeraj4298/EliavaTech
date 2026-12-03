@@ -46,7 +46,7 @@ export function BlogListingClient({ posts, categories }: BlogListingClientProps)
   return (
     <div className="space-y-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-6">
-        <div role="tablist" aria-label="Blog categories" className="flex flex-wrap items-center gap-2">
+        <div role="tablist" aria-label="Blog categories" className="inline-flex flex-wrap items-center gap-1.5 rounded-card border border-border bg-surface-2/60 p-1.5">
           {categories.map((cat) => {
             const active = cat === selectedCategory;
             return (
@@ -57,10 +57,10 @@ export function BlogListingClient({ posts, categories }: BlogListingClientProps)
                 aria-selected={active}
                 onClick={() => setSelectedCategory(cat)}
                 className={cn(
-                  "rounded-pill border px-4 py-2 text-small font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                  "rounded-input border px-3.5 py-1.5 text-small font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                   active
-                    ? "border-primary bg-primary text-on-primary shadow-xs"
-                    : "border-border bg-surface text-text-muted hover:bg-surface-2 hover:text-text"
+                    ? "border-border bg-surface text-text shadow-xs"
+                    : "border-transparent bg-transparent text-text-muted hover:text-text"
                 )}
               >
                 {cat}
@@ -75,9 +75,9 @@ export function BlogListingClient({ posts, categories }: BlogListingClientProps)
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search guides..."
+            placeholder="Search guides"
             aria-label="Search blog articles"
-            className="w-full rounded-pill border border-border bg-surface pl-10 pr-4 py-2 text-small text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
+            className="w-full rounded-input border border-border bg-surface pl-10 pr-4 py-2 text-small text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
           />
         </div>
       </div>

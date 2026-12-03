@@ -18,7 +18,7 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
   {
     slug: "clinics",
     title: "Clinics & Healthcare",
-    headline: "Patient booking websites and automated WhatsApp reminders for clinics.",
+    headline: "Patient booking websites and automated WhatsApp reminders for clinics",
     summary:
       "Reduce front-desk phone calls and appointment no-shows with a fast clinic website, doctor slot picker, and automated WhatsApp patient reminders.",
     typicalProblems: [
@@ -42,7 +42,7 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
   {
     slug: "real-estate",
     title: "Real Estate",
-    headline: "Clear property listings and an automated lead follow-up CRM.",
+    headline: "Clear property listings and an automated lead follow-up CRM",
     summary:
       "Capture every buyer enquiry from your website and ad campaigns, send project brochures on WhatsApp automatically, and track every site visit in a clean CRM.",
     typicalProblems: [
@@ -66,7 +66,7 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
   {
     slug: "restaurants",
     title: "Restaurants & Cafes",
-    headline: "Digital menus, direct online ordering, and WhatsApp table and order alerts.",
+    headline: "Digital menus, direct online ordering, and WhatsApp table and order alerts",
     summary:
       "Let regular customers browse your live menu, reserve tables, and place direct pickup or delivery orders without paying 30% commissions to delivery apps.",
     typicalProblems: [
@@ -90,7 +90,7 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
   {
     slug: "education",
     title: "Education & Coaching",
-    headline: "Admission enquiry portals, course catalogues, and counsellor automation.",
+    headline: "Admission enquiry portals, course catalogues, and counsellor automation",
     summary:
       "Help students and parents explore courses, download syllabi, book counselling sessions, and pay fees online with automated WhatsApp reminders.",
     typicalProblems: [
@@ -114,7 +114,7 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
   {
     slug: "retail",
     title: "Retail & D2C Stores",
-    headline: "Online storefronts with Razorpay checkout, inventory sync, and GST billing.",
+    headline: "Online storefronts with Razorpay checkout, inventory sync, and GST billing",
     summary:
       "Bring your physical retail catalogue online with variant-level stock sync, UPI checkout, automated GST invoices, and WhatsApp dispatch alerts.",
     typicalProblems: [
@@ -138,7 +138,7 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
   {
     slug: "manufacturing",
     title: "Manufacturing & B2B",
-    headline: "Product specification catalogues, dealer RFQ portals, and order tracking.",
+    headline: "Product specification catalogues, dealer RFQ portals, and order tracking",
     summary:
       "Make it effortless for B2B buyers and distributors to search product specifications, submit bulk RFQ enquiries, and track order production status.",
     typicalProblems: [
@@ -162,7 +162,7 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
   {
     slug: "professional-services",
     title: "Professional Services",
-    headline: "Credible authority websites, consultation booking, and client intake automation.",
+    headline: "Credible authority websites, consultation booking, and client intake automation",
     summary:
       "Designed for CA firms, legal practices, consultants, and agencies that need a high-trust web presence, structured appointment booking, and automated client intake.",
     typicalProblems: [

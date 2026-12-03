@@ -7,8 +7,8 @@ export interface ValueItem {
 
 export const ABOUT_CONTENT = {
   hero: {
-    eyebrow: "About EliavaTech · Building What's Next.",
-    title: "A steady foundation with forward motion.",
+    eyebrow: "About EliavaTech · Building What's Next",
+    title: "A steady foundation with forward motion",
     subtext:
       "We help growing businesses across India replace fragmented manual work with dependable websites, WhatsApp automation, and custom software.",
   },

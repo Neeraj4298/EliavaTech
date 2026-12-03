@@ -33,7 +33,10 @@ export default function AboutPage() {
       <JsonLd data={breadcrumb} />
       <Section className="border-b border-border/60">
         <div className="max-w-3xl space-y-5">
-          <p className="font-mono text-xs font-medium text-primary">{ABOUT_CONTENT.hero.eyebrow}</p>
+          <div className="inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
+            <p className="font-mono text-xs font-medium text-text-muted">{ABOUT_CONTENT.hero.eyebrow}</p>
+          </div>
           <SplitHeading text={ABOUT_CONTENT.hero.title} as="h1" className="text-h1 block" />
           <p className="text-body text-text-muted">{ABOUT_CONTENT.hero.subtext}</p>
           {socialLinks.length > 0 && (
@@ -110,24 +113,24 @@ export default function AboutPage() {
             description="Every project is scoped, designed, and engineered directly by our founding team."
           />
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {ABOUT_CONTENT.founders.map((founder) => (
+            {ABOUT_CONTENT.founders.map((founder, idx) => (
               <StaggerItem key={founder.id} className="h-full">
                 <Card variant="default" className="h-full space-y-4">
                   <div className="flex items-center justify-between">
-                    <svg
-                      viewBox="0 0 56 56"
-                      className="h-14 w-14 rounded-full border border-border bg-surface-2 p-1"
-                      role="img"
-                      aria-label={`Illustrated avatar for ${founder.role}`}
+                    <div
+                      aria-label={`${founder.name} monogram`}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-input border border-border bg-surface-2 font-mono text-small font-semibold text-text"
                     >
-                      <circle cx="28" cy="20" r="9" fill="var(--primary)" opacity="0.85" />
-                      <path d="M12 46c2.5-8.5 9.5-13 16-13s13.5 4.5 16 13" fill="var(--text-muted)" opacity="0.45" />
-                    </svg>
-                    <Badge variant={founder.accent} size="sm">{founder.focus}</Badge>
+                      {founder.initials}
+                    </div>
+                    <Badge variant="default" size="sm">{founder.focus}</Badge>
                   </div>
                   <div>
-                    <h3 className="font-heading text-xl font-semibold text-text">{founder.name}</h3>
-                    <p className="font-mono text-xs text-primary mt-0.5">{founder.role}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-heading text-lg font-semibold text-text">{founder.name}</h3>
+                      <span className="font-mono text-xs text-text-muted tabular-nums">0{idx + 1}</span>
+                    </div>
+                    <p className="font-mono text-xs text-text-muted mt-0.5">{founder.role}</p>
                   </div>
                   <p className="text-small text-text-muted leading-relaxed">{founder.bio}</p>
                 </Card>

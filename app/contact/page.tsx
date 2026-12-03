@@ -31,11 +31,14 @@ export default function ContactPage() {
       <JsonLd data={breadcrumb} />
       <Section className="border-b border-border/60">
         <div className="max-w-3xl space-y-5">
-          <p className="font-mono text-xs font-medium text-primary">
-            We reply within one business day
-          </p>
+          <div className="inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
+            <p className="font-mono text-xs font-medium text-text-muted">
+              We reply within one business day
+            </p>
+          </div>
           <SplitHeading
-            text="Tell us about the business problem you want to solve."
+            text="Tell us about the business problem you want to solve"
             as="h1"
             className="text-h1 block"
           />

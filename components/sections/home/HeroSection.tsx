@@ -30,27 +30,17 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)] items-center overflow-hidden py-8 md:py-12 border-b border-border/60"
+      className="relative flex min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)] items-center overflow-hidden py-10 md:py-14 border-b border-border/70"
     >
-      {/* Subtle architectural background radial glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 20% 25%, var(--primary) 0%, transparent 45%)",
-        }}
-      />
-
-      {/* Full-Hero Floating Particle Field Background */}
-      <ParticleField />
-
-      <div className="container-max relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
-        {/* Left Column */}
-        <div className="lg:col-span-6 space-y-4 md:space-y-6">
-          <p className="font-mono text-xs sm:text-small font-medium text-primary">
-            {HERO_CONTENT.label}
-          </p>
+      <div className="container-max relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Left Column — Text sits on calm, uncluttered space */}
+        <div className="lg:col-span-6 space-y-5 md:space-y-6">
+          <div className="inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-px w-6 bg-primary shrink-0" />
+            <p className="font-mono text-xs sm:text-small font-medium text-text-muted">
+              {HERO_CONTENT.label}
+            </p>
+          </div>
 
           <SplitHeading
             text={HERO_CONTENT.title}
@@ -62,7 +52,7 @@ export function HeroSection() {
             {HERO_CONTENT.subtext}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <MagneticButton cursorLabel="Book">
               <Button href={HERO_CONTENT.primaryCta.href} variant="primary" size="lg" withArrow>
                 {HERO_CONTENT.primaryCta.label}
@@ -76,22 +66,35 @@ export function HeroSection() {
             </MagneticButton>
           </div>
 
-          <div className="pt-4 border-t border-border/60">
-            <p className="font-mono text-xs sm:text-small text-text-muted">
-              {HERO_CONTENT.trustLine}
-            </p>
+          <div className="pt-5 border-t border-border/70 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {[
+              { code: "01", label: "Websites" },
+              { code: "02", label: "Automation" },
+              { code: "03", label: "Software" },
+              { code: "04", label: "Cloud Care" },
+            ].map((item) => (
+              <div key={item.code} className="flex items-center gap-2">
+                <span className="font-mono text-xs text-primary tabular-nums">
+                  {item.code}
+                </span>
+                <span className="font-mono text-xs text-text-muted">
+                  {item.label}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Right Column: Interactive 3D Scene */}
+        {/* Right Column: Interactive 3D Scene (The single crafted visual focal point) */}
         <motion.div
           style={
             prefersReducedMotion
               ? undefined
               : { opacity: sceneOpacity }
           }
-          className="lg:col-span-6 will-change-[opacity]"
+          className="relative lg:col-span-6 will-change-[opacity]"
         >
+          <ParticleField />
           <HeroSceneLoader />
         </motion.div>
       </div>

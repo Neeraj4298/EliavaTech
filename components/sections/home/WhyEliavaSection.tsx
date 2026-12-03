@@ -24,17 +24,25 @@ export function WhyEliavaSection() {
         />
 
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {WHY_ELIAVA_STATS.map((stat) => (
+          {WHY_ELIAVA_STATS.map((stat, idx) => (
             <StaggerItem key={stat.id} className="h-full">
               <Card
                 variant="default"
-                className="h-full flex flex-col justify-between gap-4 hover:border-primary/40"
+                className="h-full flex flex-col justify-between gap-4 hover:border-text-muted/40"
               >
-                <div className="space-y-2">
-                  <div className="font-mono text-4xl md:text-5xl font-semibold text-primary">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
+                    <span className="font-mono text-xs text-text-muted">
+                      Commitment
+                    </span>
+                    <span className="font-mono text-xs text-text-muted tabular-nums">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <div className="font-mono text-3xl md:text-4xl font-semibold tabular-nums text-text pt-1">
                     <StatCounter value={stat.value} suffix={stat.suffix} />
                   </div>
-                  <h3 className="font-heading text-lg font-semibold text-text">
+                  <h3 className="font-heading text-base font-semibold text-text">
                     {stat.label}
                   </h3>
                 </div>

@@ -52,29 +52,69 @@ export function WorkPreviewSection() {
                         url={`demo.eliavatech.com/${project.slug}`}
                         title={`0${index + 1}`}
                       >
-                        <div className="space-y-2.5 py-2">
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-[11px] text-primary">
-                              {project.category}
-                            </span>
-                            <span className="h-2 w-12 rounded-pill bg-success/40" />
+                        {project.slug === "clinic-booking-system" ? (
+                          <div className="space-y-2 text-xs">
+                            <div className="flex items-center justify-between border-b border-border/70 pb-1.5">
+                              <span className="font-heading font-semibold text-text">CarePlus Dental Clinic</span>
+                              <span className="font-mono text-[11px] text-success">Slot Open</span>
+                            </div>
+                            <div className="grid grid-cols-2 gap-1.5">
+                              <div className="rounded-md border border-border bg-surface px-2.5 py-1.5">
+                                <span className="block font-mono text-[10px] text-text-muted">Doctor</span>
+                                <span className="font-medium text-text">Dr. A. Rao</span>
+                              </div>
+                              <div className="rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1.5">
+                                <span className="block font-mono text-[10px] text-primary">Selected</span>
+                                <span className="font-mono font-medium text-text tabular-nums">18:15 IST</span>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-text-muted">
+                              <span>WhatsApp reminder (-2h)</span>
+                              <span className="text-success">Active</span>
+                            </div>
                           </div>
-                          <div className="h-2.5 w-3/4 rounded-pill bg-text/20" />
-                          <div className="grid grid-cols-3 gap-2 pt-1">
-                            <div className="h-12 rounded-input border border-border bg-surface-2 p-2">
-                              <div className="h-1.5 w-8 rounded-pill bg-primary/50" />
+                        ) : project.slug === "retail-store-ecommerce" ? (
+                          <div className="space-y-2 text-xs">
+                            <div className="flex items-center justify-between border-b border-border/70 pb-1.5">
+                              <span className="font-heading font-semibold text-text">Indigo Handloom Store</span>
+                              <span className="font-mono text-[11px] text-text-muted tabular-nums">HSN 6205</span>
                             </div>
-                            <div className="h-12 rounded-input border border-border bg-surface-2 p-2">
-                              <div className="h-1.5 w-10 rounded-pill bg-gold/60" />
+                            <div className="flex items-center justify-between rounded-md border border-border bg-surface px-2.5 py-1.5">
+                              <div>
+                                <span className="block font-medium text-text">Handloom Kurta · M (x2)</span>
+                                <span className="font-mono text-[10px] text-text-muted">12% GST Included</span>
+                              </div>
+                              <span className="font-mono font-semibold text-text tabular-nums">₹3,358</span>
                             </div>
-                            <div className="h-12 rounded-input border border-border bg-surface-2 p-2">
-                              <div className="h-1.5 w-7 rounded-pill bg-success/60" />
+                            <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-text-muted">
+                              <span>Razorpay UPI Verified</span>
+                              <span className="text-success">Invoice PDF</span>
                             </div>
                           </div>
-                        </div>
+                        ) : (
+                          <div className="space-y-2 text-xs">
+                            <div className="flex items-center justify-between border-b border-border/70 pb-1.5">
+                              <span className="font-heading font-semibold text-text">Skyline Realty CRM</span>
+                              <span className="font-mono text-[11px] text-primary tabular-nums">#L-104</span>
+                            </div>
+                            <div className="rounded-md border border-border bg-surface px-2.5 py-1.5 flex items-center justify-between">
+                              <div>
+                                <span className="block font-medium text-text">3BHK · Whitefield</span>
+                                <span className="font-mono text-[10px] text-text-muted">Brochure PDF delivered</span>
+                              </div>
+                              <span className="rounded-xs bg-success/12 px-1.5 py-0.5 font-mono text-[10px] text-success">
+                                Site Visit
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-text-muted">
+                              <span>Sat · 11:00 AM IST</span>
+                              <span className="text-text">Assigned</span>
+                            </div>
+                          </div>
+                        )}
                       </DeviceMockup>
 
-                      <h3 className="font-heading text-xl font-semibold text-text group-hover:text-primary transition-colors">
+                      <h3 className="font-heading text-lg md:text-xl font-semibold text-text group-hover:text-primary transition-colors">
                         {project.title}
                       </h3>
                       <p className="text-small text-text-muted leading-relaxed">
@@ -82,11 +122,11 @@ export function WorkPreviewSection() {
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
+                    <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-text group-hover:text-primary transition-colors">
                       <span>Inspect Concept Project</span>
                       <ArrowRight
                         strokeWidth={1.5}
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5"
+                        className="h-4 w-4 text-text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
                       />
                     </div>
                   </div>

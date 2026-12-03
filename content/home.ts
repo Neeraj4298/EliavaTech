@@ -133,7 +133,7 @@ export const WHATSAPP_DEMO_MESSAGES: WhatsAppChatMessage[] = [
   {
     id: "m2",
     sender: "bot",
-    text: "Hello! Welcome to CarePlus Clinic. Dr. Rao has two slots open tomorrow: 5:30 PM and 6:15 PM. Which works best for you?",
+    text: "Welcome to CarePlus Clinic. Dr. Rao has two slots open tomorrow: 5:30 PM and 6:15 PM. Which time works best for you?",
     time: "10:14 AM",
     meta: "Automated via WhatsApp Flow",
   },
@@ -146,7 +146,7 @@ export const WHATSAPP_DEMO_MESSAGES: WhatsAppChatMessage[] = [
   {
     id: "m4",
     sender: "bot",
-    text: "Confirmed, Priya! Your appointment with Dr. Rao is booked for tomorrow at 6:15 PM. Location pin and a reminder scheduled for two hours before.",
+    text: "Confirmed, Priya. Your appointment with Dr. Rao is booked for tomorrow at 6:15 PM. Location pin and a reminder are scheduled for two hours before.",
     time: "10:15 AM",
     meta: "Synced to Clinic CRM + Google Calendar",
   },
@@ -221,7 +221,7 @@ export const HOME_FAQS: FAQItemData[] = [
 ];
 
 export const FINAL_CTA_CONTENT = {
-  heading: "Have a business problem? Let's work out how technology can solve it.",
+  heading: "Have a business problem? Let's work out how technology can solve it",
   subtext:
     "Tell us what is slowing your team down. We will reply within one business day with a practical recommendation and clear pricing.",
   primaryCta: { label: "Book a Free Consultation", href: "/contact" },

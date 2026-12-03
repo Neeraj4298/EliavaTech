@@ -18,11 +18,11 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default: "bg-surface-2 text-text border-border",
-  primary: "bg-primary/12 text-primary border-primary/25",
-  gold: "bg-gold/15 text-[var(--gold-text)] border-gold/35",
-  success: "bg-success/12 text-[var(--success-text)] border-success/30",
-  danger: "bg-danger/12 text-danger border-danger/25",
+  default: "bg-surface-2 text-text-muted border-border",
+  primary: "bg-primary/10 text-primary border-primary/25",
+  gold: "bg-gold/12 text-[var(--gold-text)] border-gold/30",
+  success: "bg-success/10 text-[var(--success-text)] border-success/25",
+  danger: "bg-danger/10 text-danger border-danger/25",
   outline: "bg-transparent text-text-muted border-border",
 };
 
@@ -36,13 +36,13 @@ const dotClasses: Record<BadgeVariant, string> = {
 };
 
 const sizeClasses: Record<BadgeSize, string> = {
-  sm: "px-2 py-0.5 text-[11px] gap-1 md:px-2.5 md:py-0.5 md:text-xs md:gap-1.5",
-  md: "px-2.5 py-0.5 text-xs gap-1.5 md:px-3 md:py-1 md:text-small md:gap-2",
+  sm: "px-2 py-1 text-[11px] gap-1.5 md:px-2.5 md:py-1 md:text-xs",
+  md: "px-2.5 py-1 text-xs gap-1.5 md:px-3 md:py-1.5 md:text-xs",
 };
 
 /**
  * Section 6 Primitive — Badge
- * - Radius: 999px (rounded-pill) per Section 2.5
+ * - Structured 6px architectural tag radius with tabular numbers
  */
 export function Badge({
   variant = "default",
@@ -55,7 +55,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center rounded-pill border font-medium leading-none select-none",
+        "inline-flex items-center justify-center rounded-md border font-mono font-medium leading-none tabular-nums select-none",
         variantClasses[variant],
         sizeClasses[size],
         className

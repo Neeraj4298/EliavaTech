@@ -55,7 +55,7 @@ export function WhatsAppDemo() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Play chat animation" : "Pause chat animation"}
-            className="inline-flex items-center gap-1 rounded-pill border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text"
+            className="inline-flex items-center gap-1.5 rounded-input border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text transition-colors hover:bg-surface-2"
           >
             {paused ? <Play strokeWidth={1.5} className="h-3 w-3 text-primary" /> : <Pause strokeWidth={1.5} className="h-3 w-3 text-text-muted" />}
             <span>{paused ? "Play" : "Pause"}</span>
@@ -67,7 +67,7 @@ export function WhatsAppDemo() {
               setCount(1);
             }}
             aria-label="Restart chat demo"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-pill border border-border bg-surface text-text-muted"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-input border border-border bg-surface text-text-muted transition-colors hover:bg-surface-2 hover:text-text"
           >
             <RotateCcw strokeWidth={1.5} className="h-3.5 w-3.5" />
           </button>
@@ -113,16 +113,16 @@ export function WhatsAppDemo() {
             })}
           </AnimatePresence>
           {typing && !reduced && (
-            <div className="inline-flex self-start items-center gap-1.5 rounded-pill border border-border bg-surface px-3.5 py-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce" />
-              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce [animation-delay:120ms]" />
-              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce [animation-delay:240ms]" />
+            <div className="inline-flex self-start items-center gap-1.5 rounded-input border border-border bg-surface px-3.5 py-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-text-muted animate-pulse" />
+              <span className="h-1.5 w-1.5 rounded-full bg-text-muted animate-pulse [animation-delay:150ms]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-text-muted animate-pulse [animation-delay:300ms]" />
             </div>
           )}
         </div>
         <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs text-text-muted">
           <span>Instant CRM entry</span>
-          <span className="font-mono text-primary">Step {messages.length}/{WHATSAPP_DEMO_MESSAGES.length}</span>
+          <span className="font-mono tabular-nums text-text-muted">Step {messages.length}/{WHATSAPP_DEMO_MESSAGES.length}</span>
         </div>
       </div>
     </div>

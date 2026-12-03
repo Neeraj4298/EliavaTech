@@ -58,7 +58,7 @@ export function DashboardPreview({
     <DeviceMockup type="browser" url={url} title={title} className={className}>
       <div className="space-y-3 p-1">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Dashboard module">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-input border border-border bg-surface-2/80 p-1" role="tablist" aria-label="Dashboard module">
             {(
               [
                 { id: "leads", label: "Lead CRM" },
@@ -73,8 +73,10 @@ export function DashboardPreview({
                 aria-selected={tab === t.id}
                 onClick={() => setTab(t.id)}
                 className={cn(
-                  "rounded-pill px-3 py-1 text-xs font-medium transition-colors",
-                  tab === t.id ? "bg-primary text-white" : "bg-surface-2 text-text-muted hover:text-text"
+                  "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
+                  tab === t.id
+                    ? "border-border/80 bg-surface text-text shadow-xs"
+                    : "border-transparent bg-transparent text-text-muted hover:text-text"
                 )}
               >
                 {t.label}

@@ -5,57 +5,57 @@
 /* Section 2.3 — Color Tokens (Light Default on :root & [data-theme='light']) */
 :root,
 [data-theme="light"] {
-  --bg: #F7F8FB;
+  --bg: #F6F7FA;
   --surface: #FFFFFF;
-  --surface-2: #EEF0F6;
-  --border: #DDE1EC;
+  --surface-2: #EEF0F5;
+  --border: #DCE0EB;
   --text: #0B1020;
-  --text-muted: #55607A;
-  --primary: #4B3FE0;
-  --primary-text: #4B3FE0;
-  --primary-hover: #3A2FC4;
-  --gold: #C98A12;
-  --gold-text: #855808;
+  --text-muted: #525D76;
+  --primary: #4338CA;
+  --primary-text: #4338CA;
+  --primary-hover: #3730A3;
+  --gold: #B87D10;
+  --gold-text: #7C5308;
   --success: #0A6E4B;
   --success-text: #0A6E4B;
   --danger: #B83232;
-  --on-primary: var(--surface);
+  --on-primary: #FFFFFF;
 
-  --shadow-card: 0 4px 20px -2px rgba(11, 16, 32, 0.05), 0 2px 6px -1px rgba(11, 16, 32, 0.03);
-  --shadow-card-hover: 0 12px 32px -4px rgba(75, 63, 224, 0.10), 0 4px 12px -2px rgba(11, 16, 32, 0.05);
-  --glow-primary: 0 8px 24px -4px rgba(75, 63, 224, 0.18);
-  --gradient-primary: linear-gradient(135deg, #4B3FE0 0%, #6355F5 100%);
-  --glass-bg: rgba(255, 255, 255, 0.78);
-  --glass-border: rgba(221, 225, 236, 0.85);
+  --shadow-card: 0 1px 2px 0 rgba(11, 16, 32, 0.04);
+  --shadow-card-hover: 0 8px 24px -6px rgba(11, 16, 32, 0.08), 0 2px 6px -1px rgba(11, 16, 32, 0.04);
+  --glow-primary: 0 1px 2px 0 rgba(11, 16, 32, 0.06);
+  --gradient-primary: linear-gradient(180deg, #4338CA 0%, #4338CA 100%);
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(220, 224, 235, 0.9);
   color-scheme: light;
 }
 
 /* Section 2.3 — Color Tokens (Dark Theme on [data-theme='dark']) */
 [data-theme="dark"] {
-  --bg: #060912;
-  --surface: #0D1322;
-  --surface-2: #141C31;
-  --border: #222C47;
-  --text: #EEF1F8;
-  --text-muted: #9AA6C3;
+  --bg: #080B12;
+  --surface: #0E131F;
+  --surface-2: #151C2C;
+  --border: #212A3E;
+  --text: #EDEFF7;
+  --text-muted: #94A0B8;
   /* Fill colour is darker so white labels reach AA contrast; text colour is lighter so
-     violet text reaches AA on dark panels. */
-  --primary: #6A5AF9;
-  --primary-text: #9185FF;
-  --primary-hover: #7466FB;
-  --gold: #F2B84B;
-  --gold-text: #F2B84B;
+     indigo text reaches AA on dark panels. */
+  --primary: #635BFF;
+  --primary-text: #8E88FF;
+  --primary-hover: #756EFF;
+  --gold: #E5AD40;
+  --gold-text: #E5AD40;
   --success: #34D399;
   --success-text: #34D399;
   --danger: #F87171;
   --on-primary: #FFFFFF;
 
-  --shadow-card: 0 0 0 1px rgba(34, 44, 71, 0.6);
-  --shadow-card-hover: 0 0 28px -4px rgba(124, 108, 255, 0.25);
-  --glow-primary: 0 0 28px -4px rgba(124, 108, 255, 0.32);
-  --gradient-primary: linear-gradient(135deg, #6A5AF9 0%, #5468E0 100%);
-  --glass-bg: rgba(13, 19, 34, 0.76);
-  --glass-border: rgba(34, 44, 71, 0.85);
+  --shadow-card: none;
+  --shadow-card-hover: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+  --glow-primary: none;
+  --gradient-primary: linear-gradient(180deg, #635BFF 0%, #635BFF 100%);
+  --glass-bg: rgba(14, 19, 31, 0.86);
+  --glass-border: rgba(33, 42, 62, 0.9);
   color-scheme: dark;
 }
 
@@ -73,18 +73,18 @@
   --space-12: 6rem;
   --space-15: 7.5rem;
 
-  --section-py-mobile: 3rem;
-  --section-py-desktop: 4.5rem;
+  --section-py-mobile: 3.5rem;
+  --section-py-desktop: 5.5rem;
   --container-max: 75rem;
 
   --radius-card: 0.75rem;
-  --radius-input: 0.75rem;
-  --radius-pill: 999px;
+  --radius-input: 0.5rem;
+  --radius-pill: 0.5rem;
 
   --duration-fast: 150ms;
-  --duration-base: 250ms;
-  --duration-slow: 400ms;
-  --duration-hero: 800ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+  --duration-hero: 750ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -148,32 +148,33 @@ h1, h2, h3, h4, h5, h6 {
   outline-offset: 2px;
 }
 
-code, pre, kbd, samp {
+code, pre, kbd, samp, .font-mono {
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .text-h1 {
   font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(2.5rem, 1.6429rem + 3.6571vw, 4rem);
-  line-height: clamp(2.75rem, 1.9786rem + 3.2914vw, 4.25rem);
+  font-size: clamp(2.375rem, 1.6rem + 3.4vw, 3.75rem);
+  line-height: 1.08;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .text-h2 {
   font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.875rem, 1.375rem + 2.1333vw, 2.75rem);
-  line-height: clamp(2.25rem, 1.75rem + 2.1333vw, 3.125rem);
+  font-size: clamp(1.75rem, 1.35rem + 1.9vw, 2.5rem);
+  line-height: 1.15;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
 }
 
 .text-h3 {
   font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.375rem, 1.1607rem + 0.9143vw, 1.75rem);
-  line-height: clamp(1.875rem, 1.6607rem + 0.9143vw, 2.25rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  line-height: 1.28;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .text-body {

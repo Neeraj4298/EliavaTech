@@ -41,19 +41,24 @@ export function ProblemStripSection() {
         />
 
         <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {PROBLEM_CARDS.map((card) => {
+          {PROBLEM_CARDS.map((card, idx) => {
             const Icon = iconMap[card.icon];
             return (
               <StaggerItem key={card.id} className="h-full">
                 <Card
                   variant="default"
                   padding="sm"
-                  className="h-full flex flex-col justify-between gap-4 hover:border-primary/40"
+                  className="h-full flex flex-col justify-between gap-4 hover:border-text-muted/40"
                 >
-                  <div className="space-y-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-input border border-border bg-surface-2 text-primary">
-                      <Icon strokeWidth={1.5} className="h-5 w-5" />
-                    </span>
+                  <div className="space-y-3.5">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-input border border-border bg-surface-2 text-text-muted">
+                        <Icon strokeWidth={1.5} className="h-4 w-4" />
+                      </span>
+                      <span className="font-mono text-xs text-text-muted tabular-nums">
+                        0{idx + 1}
+                      </span>
+                    </div>
                     <h3 className="font-heading text-base font-semibold text-text">
                       {card.title}
                     </h3>

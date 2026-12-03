@@ -48,11 +48,14 @@ export default function ServicesPage() {
       <Section className="border-b border-border/60">
         <div className="max-w-3xl space-y-5">
           <Reveal>
-            <p className="font-mono text-xs font-medium text-primary">
-              Five Integrated Service Lines
-            </p>
+            <div className="inline-flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
+              <p className="font-mono text-xs font-medium text-text-muted">
+                Five Integrated Service Lines
+              </p>
+            </div>
           </Reveal>
-          <SplitHeading text="Websites, automation and custom software built around your business." as="h1" className="text-h1 block" />
+          <SplitHeading text="Websites, automation and custom software built around your business" as="h1" className="text-h1 block" />
           <Reveal delay={0.1}>
             <p className="text-body text-text-muted">
               Start with a search-ready website or WhatsApp booking flow, and connect e-commerce or custom CRM modules as your operations expand.
@@ -72,12 +75,12 @@ export default function ServicesPage() {
                     <div className="flex h-full flex-col justify-between gap-6">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-primary/12 text-primary">
-                            <Icon strokeWidth={1.5} className="h-5 w-5" />
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-input border border-border bg-surface-2 text-text-muted transition-colors group-hover:border-primary/30 group-hover:text-primary">
+                            <Icon strokeWidth={1.5} className="h-4 w-4" />
                           </span>
-                          <Badge variant="gold" size="sm">{s.startingPrice}</Badge>
+                          <Badge variant="default" size="sm">{s.startingPrice}</Badge>
                         </div>
-                        <h2 className="font-heading text-lg md:text-2xl font-semibold text-text group-hover:text-primary transition-colors">{s.title}</h2>
+                        <h2 className="font-heading text-lg md:text-xl font-semibold text-text group-hover:text-primary transition-colors">{s.title}</h2>
                         <p className="text-small text-text-muted">{s.outcome}</p>
                         <ul className="space-y-1.5 pt-1">
                           {s.includedChecklist.slice(0, 4).map((item) => (
@@ -88,9 +91,9 @@ export default function ServicesPage() {
                           ))}
                         </ul>
                       </div>
-                      <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
+                      <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-text group-hover:text-primary transition-colors">
                         <span>View {s.shortTitle} Scope</span>
-                        <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        <ArrowRight strokeWidth={1.5} className="h-4 w-4 text-text-muted transition-transform group-hover:translate-x-1 group-hover:text-primary" />
                       </div>
                     </div>
                   </TiltCard>
@@ -105,7 +108,7 @@ export default function ServicesPage() {
         <div className="space-y-10">
           <SectionHeading
             eyebrow="Service Comparison"
-            title="Compare outcomes, timelines and starting investment."
+            title="Compare outcomes, timelines and starting investment"
           />
           <div
             tabIndex={0}
@@ -115,24 +118,24 @@ export default function ServicesPage() {
           >
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-border bg-surface-2 text-xs font-mono text-text-muted">
-                  <th className="p-4">Dimension</th>
-                  <th className="p-4">Web Dev</th>
-                  <th className="p-4">E-commerce</th>
-                  <th className="p-4">WhatsApp &amp; AI</th>
-                  <th className="p-4">Custom Software</th>
-                  <th className="p-4">Cloud &amp; Support</th>
+                <tr className="border-b border-border bg-surface-2/80 text-xs font-mono text-text-muted">
+                  <th scope="col" className="p-4 font-medium">Dimension</th>
+                  <th scope="col" className="p-4 font-medium">Web Dev</th>
+                  <th scope="col" className="p-4 font-medium">E-commerce</th>
+                  <th scope="col" className="p-4 font-medium">WhatsApp &amp; AI</th>
+                  <th scope="col" className="p-4 font-medium">Custom Software</th>
+                  <th scope="col" className="p-4 font-medium">Cloud &amp; Support</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border text-small">
                 {SERVICES_COMPARISON_STRIP.map((row) => (
-                  <tr key={row.feature}>
-                    <td className="p-4 font-heading font-semibold text-text">{row.feature}</td>
-                    <td className="p-4 text-text-muted">{row.web}</td>
-                    <td className="p-4 text-text-muted">{row.ecommerce}</td>
-                    <td className="p-4 text-text-muted">{row.automation}</td>
-                    <td className="p-4 text-text-muted">{row.software}</td>
-                    <td className="p-4 text-text-muted">{row.cloud}</td>
+                  <tr key={row.feature} className="transition-colors hover:bg-surface-2/40">
+                    <th scope="row" className="p-4 font-heading font-semibold text-text">{row.feature}</th>
+                    <td className="p-4 text-text-muted tabular-nums">{row.web}</td>
+                    <td className="p-4 text-text-muted tabular-nums">{row.ecommerce}</td>
+                    <td className="p-4 text-text-muted tabular-nums">{row.automation}</td>
+                    <td className="p-4 text-text-muted tabular-nums">{row.software}</td>
+                    <td className="p-4 text-text-muted tabular-nums">{row.cloud}</td>
                   </tr>
                 ))}
               </tbody>

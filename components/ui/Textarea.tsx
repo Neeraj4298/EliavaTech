@@ -104,7 +104,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             aria-describedby={feedbackMessage ? messageId : undefined}
             className={cn(
               "peer w-full rounded-input border bg-surface text-text text-small resize-y",
-              "transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "transition-[border-color,box-shadow,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
               "placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-offset-0",
               "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-surface-2",
               floatingLabel ? "pt-6 pb-2.5 px-4" : "p-3.5",

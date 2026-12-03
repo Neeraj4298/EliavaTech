@@ -58,16 +58,16 @@ export function ServicesOverviewSection() {
                 <Link href={service.href} className="block h-full group">
                   <TiltCard cursorLabel="View" className="h-full">
                     <div className="flex h-full flex-col justify-between gap-6">
-                      <div className="space-y-3">
+                      <div className="space-y-3.5">
                         <div className="flex items-center justify-between">
-                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-primary/12 text-primary">
-                            <Icon strokeWidth={1.5} className="h-5 w-5" />
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-input border border-border bg-surface-2 text-text-muted transition-colors group-hover:border-primary/30 group-hover:text-primary">
+                            <Icon strokeWidth={1.5} className="h-4 w-4" />
                           </span>
                           <Badge variant="default" size="sm">
                             {service.startingPrice}
                           </Badge>
                         </div>
-                        <h3 className="font-heading text-lg md:text-2xl font-semibold text-text group-hover:text-primary transition-colors">
+                        <h3 className="font-heading text-lg md:text-xl font-semibold text-text group-hover:text-primary transition-colors">
                           {service.title}
                         </h3>
                         <p className="text-small text-text-muted leading-relaxed">
@@ -75,11 +75,11 @@ export function ServicesOverviewSection() {
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
+                      <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-text group-hover:text-primary transition-colors">
                         <span>Explore {service.shortTitle}</span>
                         <ArrowRight
                           strokeWidth={1.5}
-                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5"
+                          className="h-4 w-4 text-text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
                         />
                       </div>
                     </div>
@@ -90,22 +90,27 @@ export function ServicesOverviewSection() {
           })}
         </StaggerGroup>
 
-        {/* Capabilities Strip per Section 5.4 */}
-        <div className="rounded-card border border-border bg-surface p-5">
-          <p className="mb-3 font-mono text-xs text-text-muted font-normal">
-            Core Technology and Automation Tools
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
+        {/* Capabilities Strip — Architectural Specification Grid */}
+        <div className="rounded-card border border-border bg-surface overflow-hidden">
+          <div className="border-b border-border bg-surface-2/60 px-5 py-3 flex items-center justify-between">
+            <p className="font-mono text-xs text-text-muted">
+              Core Technology &amp; Automation Stack
+            </p>
+            <span className="font-mono text-xs text-text-muted tabular-nums">
+              08 Systems
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y divide-border">
             {TECH_CAPABILITIES.map((tech) => (
               <div
                 key={tech.name}
-                className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface-2 px-4 py-2 text-small"
+                className="px-5 py-3.5 flex flex-col justify-between gap-1 bg-surface"
               >
-                <span className="font-heading font-semibold text-text">
+                <span className="font-heading text-small font-semibold text-text">
                   {tech.name}
                 </span>
                 <span className="font-mono text-xs text-text-muted">
-                  · {tech.category}
+                  {tech.category}
                 </span>
               </div>
             ))}

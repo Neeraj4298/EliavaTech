@@ -18,7 +18,6 @@ import {
   STAGGER_SIBLINGS,
   usePrefersReducedMotion,
 } from "@/lib/motion";
-import { Badge } from "@/components/ui/Badge";
 
 const iconMap: Record<
   ServiceNavItem["icon"],
@@ -95,19 +94,19 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
                       <Link
                         href={service.href}
                         onClick={onClose}
-                        className="group flex h-full flex-col justify-between gap-4 rounded-card border border-border/70 bg-surface-2/50 p-4 transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="group flex h-full flex-col justify-between gap-4 rounded-input border border-border/80 bg-surface-2/40 p-4 transition-colors duration-200 hover:border-text-muted/40 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between">
-                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-input bg-primary/12 text-primary">
+                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface text-text-muted transition-colors group-hover:border-primary/30 group-hover:text-primary">
                               <Icon strokeWidth={1.5} className="h-4 w-4" />
                             </span>
                             <ArrowRight
                               strokeWidth={1.5}
-                              className="h-4 w-4 text-text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                              className="h-4 w-4 text-text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary"
                             />
                           </div>
-                          <h3 className="font-heading text-base font-semibold text-text group-hover:text-primary transition-colors">
+                          <h3 className="font-heading text-small font-semibold text-text group-hover:text-primary transition-colors">
                             {service.title}
                           </h3>
                           <p className="text-xs leading-relaxed text-text-muted">
@@ -115,13 +114,13 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
                           </p>
                         </div>
 
-                        <div className="pt-2 border-t border-border/60 flex items-center justify-between">
-                          <span className="font-mono text-[11px] text-text-muted">
+                        <div className="pt-2.5 border-t border-border/60 flex items-center justify-between">
+                          <span className="font-mono text-[11px] tabular-nums text-text-muted">
                             {service.startingPrice}
                           </span>
-                          <Badge variant="primary" size="sm">
-                            Explore
-                          </Badge>
+                          <span className="font-mono text-[11px] font-medium text-primary">
+                            Scope
+                          </span>
                         </div>
                       </Link>
                     </motion.div>

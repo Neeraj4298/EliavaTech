@@ -48,7 +48,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     title: "Web Development",
     shortTitle: "Websites",
     icon: "Globe",
-    headline: "Fast, search-ready websites that turn local searches into enquiries.",
+    headline: "Fast, search-ready websites that turn local searches into enquiries",
     outcome:
       "Give your business a trusted online presence that loads quickly on mobile, appears on Google, and sends leads straight to your inbox or WhatsApp.",
     startingPrice: "From ₹9,999",
@@ -97,7 +97,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     title: "E-commerce",
     shortTitle: "E-commerce",
     icon: "ShoppingBag",
-    headline: "Online stores built for Indian checkout, UPI, and GST invoicing.",
+    headline: "Online stores built for Indian checkout, UPI, and GST invoicing",
     outcome:
       "Sell directly to customers across India without marketplace commissions. Includes product variants, Razorpay checkout, inventory sync and WhatsApp order updates.",
     startingPrice: "From ₹34,999",
@@ -146,7 +146,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     title: "WhatsApp & AI Automation",
     shortTitle: "WhatsApp & AI",
     icon: "MessageSquareCode",
-    headline: "Instant lead capture, appointment reminders, and 24/7 AI customer support.",
+    headline: "Instant lead capture, appointment reminders, and 24/7 AI customer support",
     outcome:
       "Reply to every customer message in seconds, qualify leads automatically, send appointment reminders and sync chats to your CRM or Google Sheet.",
     startingPrice: "From ₹12,999",
@@ -195,7 +195,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     title: "Custom Software",
     shortTitle: "Custom Software",
     icon: "Boxes",
-    headline: "Tailored CRM, billing, inventory, and internal dashboards built around your team.",
+    headline: "Tailored CRM, billing, inventory, and internal dashboards built around your team",
     outcome:
       "Replace messy spreadsheets and rigid ready-made software with a fast web application built around your team's roles, stages and reports.",
     startingPrice: "From ₹49,999",
@@ -244,7 +244,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     title: "Cloud & Support",
     shortTitle: "Cloud & Care",
     icon: "CloudCog",
-    headline: "Hosting oversight, backups, monitoring, and monthly technical care.",
+    headline: "Hosting oversight, backups, monitoring, and monthly technical care",
     outcome:
       "Keep your website, database, and automation workflows fast, secure, and backed up every day without hiring an in-house IT engineer.",
     startingPrice: "From ₹1,499/mo",

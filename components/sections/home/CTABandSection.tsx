@@ -15,49 +15,43 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
 export function CTABandSection() {
   return (
     <Section className="border-t border-border/60">
-      <div className="relative overflow-hidden rounded-card border border-primary/40 bg-surface-2 p-8 sm:p-12 md:p-16 text-center shadow-[var(--shadow-card-hover)]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-25"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 50% 0%, var(--primary) 0%, transparent 65%)",
-          }}
-        />
+      <div className="relative overflow-hidden rounded-card border border-border bg-surface p-8 sm:p-12 md:p-14 shadow-[var(--shadow-card)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-4">
+            <Reveal>
+              <div className="inline-flex items-center gap-2.5">
+                <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
+                <p className="font-mono text-xs font-medium text-text-muted">
+                  Direct Founder Response · Within 1 Business Day
+                </p>
+              </div>
+            </Reveal>
 
-        <div className="relative z-10 mx-auto max-w-3xl space-y-5">
-          <Reveal>
-            <p className="font-mono text-xs font-medium text-primary">
-              We reply within one business day
-            </p>
-          </Reveal>
+            <SplitHeading
+              text={FINAL_CTA_CONTENT.heading}
+              as="h2"
+              className="text-h2 block"
+            />
 
-          <SplitHeading
-            text={FINAL_CTA_CONTENT.heading}
-            as="h2"
-            className="text-h2 block"
-          />
+            <Reveal delay={0.08}>
+              <p className="text-body text-text-muted max-w-2xl">
+                {FINAL_CTA_CONTENT.subtext}
+              </p>
+            </Reveal>
+          </div>
 
-          <Reveal delay={0.1}>
-            <p className="text-body text-text-muted max-w-2xl mx-auto">
-              {FINAL_CTA_CONTENT.subtext}
-            </p>
-          </Reveal>
+          <Reveal delay={0.14} className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <MagneticButton cursorLabel="Book" className="w-full sm:w-auto lg:w-full">
+              <Button href={FINAL_CTA_CONTENT.primaryCta.href} variant="primary" size="lg" fullWidth withArrow>
+                {FINAL_CTA_CONTENT.primaryCta.label}
+              </Button>
+            </MagneticButton>
 
-          <Reveal delay={0.18}>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <MagneticButton cursorLabel="Book">
-                <Button href={FINAL_CTA_CONTENT.primaryCta.href} variant="primary" size="lg" withArrow>
-                  {FINAL_CTA_CONTENT.primaryCta.label}
-                </Button>
-              </MagneticButton>
-
-              <MagneticButton>
-                <Button href={FINAL_CTA_CONTENT.secondaryCta.href} variant="secondary" size="lg">
-                  {FINAL_CTA_CONTENT.secondaryCta.label}
-                </Button>
-              </MagneticButton>
-            </div>
+            <MagneticButton className="w-full sm:w-auto lg:w-full">
+              <Button href={FINAL_CTA_CONTENT.secondaryCta.href} variant="secondary" size="lg" fullWidth>
+                {FINAL_CTA_CONTENT.secondaryCta.label}
+              </Button>
+            </MagneticButton>
           </Reveal>
         </div>
       </div>

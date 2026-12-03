@@ -25,11 +25,14 @@ export default function WorkPage() {
       <JsonLd data={breadcrumb} />
       <Section className="border-b border-border/60">
         <div className="max-w-3xl space-y-5">
-          <p className="font-mono text-xs font-medium text-primary">
-            Concept Projects · Proof of Capability
-          </p>
+          <div className="inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
+            <p className="font-mono text-xs font-medium text-text-muted">
+              Concept Projects · Proof of Capability
+            </p>
+          </div>
           <SplitHeading
-            text="Working demos built to real-world standards."
+            text="Working demos built to real-world standards"
             as="h1"
             className="text-h1 block"
           />

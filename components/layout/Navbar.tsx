@@ -48,7 +48,7 @@ export function Navbar() {
       <header
         onMouseLeave={scheduleCloseMegaMenu}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
           scrolled || megaMenuOpen
             ? "glass-surface border-b shadow-[var(--shadow-card)] py-3"
             : "bg-transparent border-b border-transparent py-4"
@@ -83,13 +83,13 @@ export function Navbar() {
                     className={cn(
                       "group relative inline-flex items-center gap-1 px-3.5 py-2 text-small font-medium transition-colors",
                       isActive || (link.hasMegaMenu && megaMenuOpen)
-                        ? "text-primary"
-                        : "text-text hover:text-primary"
+                        ? "text-text"
+                        : "text-text-muted hover:text-text"
                     )}
                   >
                     <span
                       className={cn(
-                        "relative after:absolute after:left-0 after:-bottom-0.5 after:h-[1.5px] after:w-full after:origin-left after:bg-primary after:transition-transform after:duration-250",
+                        "relative after:absolute after:left-0 after:-bottom-1 after:h-[1.5px] after:w-full after:origin-left after:bg-primary after:transition-transform after:duration-200",
                         isActive
                           ? "after:scale-x-100"
                           : "after:scale-x-0 group-hover:after:scale-x-100"
@@ -113,7 +113,7 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2.5">
             <ThemeToggle />
             <MagneticButton strength={0.22}>
               <Button href="/contact" variant="primary" size="md" withArrow>
@@ -129,7 +129,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(true)}
               aria-expanded={mobileMenuOpen}
               aria-label="Open navigation menu"
-              className="inline-flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-pill border border-border bg-surface text-text hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-input border border-border bg-surface text-text hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Menu strokeWidth={1.5} className="h-4 w-4 md:h-5 md:w-5" />
             </button>

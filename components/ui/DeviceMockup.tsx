@@ -45,22 +45,22 @@ export function DeviceMockup({
       )}
     >
       {/* Browser chrome bar */}
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-2 px-4 py-2.5">
+      <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-2/80 px-3.5 py-2">
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-danger/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-gold/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
+          <span className="h-2 w-2 rounded-full bg-border" />
+          <span className="h-2 w-2 rounded-full bg-border" />
+          <span className="h-2 w-2 rounded-full bg-border" />
         </div>
-        <div className="flex-1 max-w-xs truncate rounded-pill border border-border bg-surface px-3 py-0.5 text-center font-mono text-[11px] text-text-muted">
+        <div className="flex-1 max-w-xs truncate rounded-md border border-border/80 bg-surface px-2.5 py-0.5 text-center font-mono text-[11px] text-text-muted">
           {url}
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-text-muted">
+        <span className="font-mono text-[11px] text-text-muted tabular-nums">
           {title}
         </span>
       </div>
 
       {/* Viewport */}
-      <div className="bg-bg p-4">{children}</div>
+      <div className="bg-bg p-3.5">{children}</div>
     </div>
   );
 }

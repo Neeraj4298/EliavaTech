@@ -46,14 +46,14 @@ export function FAQAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-4 text-left font-heading text-lg font-semibold text-text transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+                className="flex w-full items-center justify-between gap-4 text-left font-heading text-base md:text-lg font-semibold text-text transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
               >
                 <span>{item.question}</span>
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-pill border border-border bg-surface-2 text-text-muted">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-input border border-border bg-surface-2 text-text-muted">
                   {isOpen ? (
-                    <Minus strokeWidth={1.5} className="h-4 w-4 text-primary" />
+                    <Minus strokeWidth={1.5} className="h-3.5 w-3.5 text-primary" />
                   ) : (
-                    <Plus strokeWidth={1.5} className="h-4 w-4" />
+                    <Plus strokeWidth={1.5} className="h-3.5 w-3.5" />
                   )}
                 </span>
               </button>

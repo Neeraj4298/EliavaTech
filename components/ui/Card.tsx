@@ -14,24 +14,24 @@ const variantClasses: Record<CardVariant, string> = {
   default:
     "bg-surface border border-border shadow-[var(--shadow-card)]",
   elevated:
-    "bg-surface-2 border border-border shadow-[var(--shadow-card)]",
+    "bg-surface-2/70 border border-border shadow-[var(--shadow-card)]",
   interactive:
-    "bg-surface border border-border shadow-[var(--shadow-card)] hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 cursor-pointer",
+    "bg-surface border border-border shadow-[var(--shadow-card)] hover:border-text-muted/40 hover:shadow-[var(--shadow-card-hover)] cursor-pointer",
   outline:
     "bg-transparent border border-border",
 };
 
 const paddingClasses: Record<NonNullable<CardProps["padding"]>, string> = {
   none: "p-0",
-  sm: "p-3.5 md:p-4",
-  md: "p-4 md:p-6",
-  lg: "p-5 md:p-8",
+  sm: "p-4 md:p-5",
+  md: "p-5 md:p-6",
+  lg: "p-6 md:p-8",
 };
 
 /**
  * Section 6 Primitive — Card
  * - Radius: 12px (rounded-card) per Section 2.5
- * - Light mode: soft shadows; Dark mode: 1px border + faint primary glow on hover
+ * - Light mode: soft neutral shadows; Dark mode: 1px hairline border + surface steps
  */
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   (
@@ -48,7 +48,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-card transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "rounded-card transition-[background-color,border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
           variantClasses[variant],
           paddingClasses[padding],
           className

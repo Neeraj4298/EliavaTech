@@ -13,7 +13,7 @@ export interface PricingTier {
 
 export const PRICING_HEADER = {
   badge: "Founding client pricing · Available to the first 10 clients",
-  title: "Honest, transparent launch pricing.",
+  title: "Honest, transparent launch pricing",
   description:
     "Founding client launch rates designed to help growing Indian businesses get online and automate operations without big-agency costs.",
   disclaimer:
@@ -97,7 +97,6 @@ export const PRICING_TIERS: PricingTier[] = [
       "Captures visitor name, email, and requirement for quotes",
       "Automatic fallback to WhatsApp and booking calendar",
     ],
-    badge: "AI Powered",
   },
   {
     id: "software-crm-dashboard",

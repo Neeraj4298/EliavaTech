@@ -108,7 +108,7 @@ export function PricingPageClient() {
         <div
           role="tablist"
           aria-label="Billing view toggle"
-          className="inline-flex items-center rounded-pill border border-border bg-surface-2 p-1 self-start sm:self-center"
+          className="inline-flex items-center rounded-input border border-border bg-surface-2/80 p-1 self-start sm:self-center"
         >
           <button
             type="button"
@@ -116,8 +116,10 @@ export function PricingPageClient() {
             aria-selected={billingMode === "one-time"}
             onClick={() => setBillingMode("one-time")}
             className={cn(
-              "rounded-pill px-4 py-2 text-xs font-medium transition-colors",
-              billingMode === "one-time" ? "bg-primary text-white" : "text-text-muted hover:text-text"
+              "rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors",
+              billingMode === "one-time"
+                ? "bg-surface text-text shadow-xs border border-border/80"
+                : "text-text-muted hover:text-text border border-transparent"
             )}
           >
             One-time Setup
@@ -128,8 +130,10 @@ export function PricingPageClient() {
             aria-selected={billingMode === "monthly"}
             onClick={() => setBillingMode("monthly")}
             className={cn(
-              "rounded-pill px-4 py-2 text-xs font-medium transition-colors",
-              billingMode === "monthly" ? "bg-primary text-white" : "text-text-muted hover:text-text"
+              "rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors",
+              billingMode === "monthly"
+                ? "bg-surface text-text shadow-xs border border-border/80"
+                : "text-text-muted hover:text-text border border-transparent"
             )}
           >
             Monthly Care Plans
@@ -141,18 +145,18 @@ export function PricingPageClient() {
         {visibleTiers.map((tier) => (
           <Card
             key={tier.id}
-            variant={tier.highlighted ? "elevated" : "default"}
+            variant="default"
             className={cn("flex flex-col justify-between gap-6", tier.highlighted && "border-primary/60")}
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <Badge variant="default" size="sm">{tier.category}</Badge>
-                {tier.badge && <Badge variant="gold" size="sm">{tier.badge}</Badge>}
+                {tier.badge && <Badge variant="primary" size="sm">{tier.badge}</Badge>}
               </div>
               <div>
-                <h2 className="font-heading text-lg md:text-2xl font-semibold text-text">{tier.name}</h2>
-                <div className="mt-1.5 md:mt-2 flex items-baseline gap-1.5">
-                  <span className="font-mono text-2xl md:text-3xl font-semibold text-primary">{tier.price}</span>
+                <h2 className="font-heading text-lg md:text-xl font-semibold text-text">{tier.name}</h2>
+                <div className="mt-2 flex items-baseline gap-1.5">
+                  <span className="font-mono text-2xl md:text-3xl font-semibold tabular-nums text-text">{tier.price}</span>
                   <span className="font-mono text-xs text-text-muted">{tier.unit}</span>
                 </div>
               </div>

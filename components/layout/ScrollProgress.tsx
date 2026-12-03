@@ -22,13 +22,13 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-transparent"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent"
     >
       <motion.div
         style={{
           scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress,
         }}
-        className="h-full w-full origin-left bg-primary shadow-[var(--glow-primary)] will-change-transform"
+        className="h-full w-full origin-left bg-primary will-change-transform"
       />
     </div>
   );

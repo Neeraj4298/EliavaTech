@@ -107,12 +107,11 @@ export function ChatMessageList({
               )}
 
               <div
-                style={!isAssistant ? { backgroundImage: "var(--gradient-primary)" } : undefined}
                 className={cn(
                   "rounded-card px-4 py-3",
                   isAssistant
                     ? "border border-border bg-surface-2 text-text"
-                    : "text-[15px] leading-[1.6] text-on-primary shadow-xs"
+                    : "bg-primary text-[15px] leading-[1.6] text-on-primary shadow-xs"
                 )}
               >
                 {isAssistant ? (
@@ -161,9 +160,9 @@ export function ChatMessageList({
             <Logo variant="monogram" size="sm" className="scale-[0.58]" />
           </span>
           <div className="inline-flex items-center gap-1.5 rounded-card border border-border bg-surface-2 px-4 py-3.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce" />
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce [animation-delay:120ms]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce [animation-delay:240ms]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-text-muted animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-text-muted animate-pulse [animation-delay:150ms]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-text-muted animate-pulse [animation-delay:300ms]" />
           </div>
         </motion.div>
       )}

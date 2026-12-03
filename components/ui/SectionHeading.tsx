@@ -29,6 +29,10 @@ export function SectionHeading({
   action,
 }: SectionHeadingProps) {
   const isCenter = align === "center";
+  const cleanTitle =
+    title.endsWith(".") && title !== "Building What's Next."
+      ? title.slice(0, -1)
+      : title;
 
   return (
     <div
@@ -40,23 +44,34 @@ export function SectionHeading({
         className
       )}
     >
-      <div className={cn("space-y-2.5", !isCenter && "max-w-2xl")}>
+      <div className={cn("space-y-3", !isCenter && "max-w-2xl")}>
         {eyebrow && (
           <Reveal>
-            <p className="font-mono text-xs font-medium text-primary">
-              {eyebrow}
-            </p>
+            <div
+              className={cn(
+                "inline-flex items-center gap-2.5",
+                isCenter && "justify-center"
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className="h-px w-5 bg-primary/70 shrink-0"
+              />
+              <p className="font-mono text-xs font-medium text-text-muted">
+                {eyebrow}
+              </p>
+            </div>
           </Reveal>
         )}
-        <SplitHeading text={title} as="h2" className="text-h2 block" />
+        <SplitHeading text={cleanTitle} as="h2" className="text-h2 block" />
         {description && (
-          <Reveal delay={0.08}>
+          <Reveal delay={0.06}>
             <p className="text-body text-text-muted">{description}</p>
           </Reveal>
         )}
       </div>
 
-      {action && <Reveal delay={0.12}>{action}</Reveal>}
+      {action && <Reveal delay={0.1}>{action}</Reveal>}
     </div>
   );
 }
