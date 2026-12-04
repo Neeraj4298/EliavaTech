@@ -44,7 +44,7 @@ export function SectionHeading({
         className
       )}
     >
-      <div className={cn("space-y-3", !isCenter && "max-w-2xl")}>
+      <div className={cn("space-y-3", !isCenter && "max-w-3xl")}>
         {eyebrow && (
           <Reveal>
             <div

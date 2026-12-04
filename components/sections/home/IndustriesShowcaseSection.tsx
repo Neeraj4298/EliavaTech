@@ -95,14 +95,14 @@ export function IndustriesShowcaseSection() {
           }
         />
 
-        {/* Equal-height 12-Column Master-Detail Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
-          {/* Left Column: Hairline-divided rows with left active accent bar (No outer box clutter) */}
+        {/* 12-Column Master-Detail Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* Left Column: Compact, informative two-line rows with sticky position on desktop */}
           <div
             role="tablist"
             aria-label="Industry sectors"
             aria-orientation="vertical"
-            className="lg:col-span-5 flex lg:flex-col justify-between overflow-x-auto lg:overflow-visible border-b lg:border-b-0 lg:divide-y divide-border"
+            className="lg:col-span-5 flex lg:flex-col lg:sticky lg:top-28 overflow-x-auto lg:overflow-visible border-b lg:border-b-0 lg:divide-y divide-border"
           >
             {INDUSTRY_ITEMS.map((item, idx) => {
               const isSelected = item.slug === selectedSlug;
@@ -123,23 +123,31 @@ export function IndustriesShowcaseSection() {
                   onClick={() => setSelectedSlug(item.slug)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
                   className={cn(
-                    "group flex flex-1 shrink-0 lg:w-full items-center justify-between gap-3.5 px-4 py-3.5 text-left transition-colors duration-150 border-b-2 lg:border-b-0 lg:border-l-2",
+                    "group flex shrink-0 min-w-[220px] lg:min-w-0 lg:w-full items-center gap-3.5 px-4 py-3.5 text-left transition-colors duration-150 border-b-2 lg:border-b-0 lg:border-l-2",
                     isSelected
-                      ? "border-primary bg-surface text-text font-medium"
-                      : "border-transparent bg-transparent text-text-muted hover:bg-surface/50 hover:text-text"
+                      ? "border-primary bg-surface"
+                      : "border-transparent hover:bg-surface/60"
                   )}
                 >
-                  <span className="flex items-center gap-3 min-w-0">
-                    <IconComp
+                  <span className="flex items-center gap-3.5 min-w-0">
+                    <span
                       className={cn(
-                        "h-4 w-4 shrink-0 transition-colors",
+                        "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-input border transition-colors",
                         isSelected
-                          ? "text-primary"
-                          : "text-text-muted group-hover:text-text"
+                          ? "border-primary/40 bg-primary/10 text-primary"
+                          : "border-border bg-surface-2 text-text-muted group-hover:text-text"
                       )}
-                      strokeWidth={1.6}
-                    />
-                    <span className="truncate text-small">{item.title}</span>
+                    >
+                      <IconComp className="h-4 w-4" strokeWidth={1.6} />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-small font-medium text-text">
+                        {item.title}
+                      </span>
+                      <span className="block truncate font-mono text-[11px] text-text-muted">
+                        {item.bundle.join(" · ")}
+                      </span>
+                    </span>
                   </span>
                 </button>
               );
@@ -167,8 +175,8 @@ export function IndustriesShowcaseSection() {
               </p>
             </div>
 
-            {/* 2. Centered 2D Product Blueprint (No wrapper box or redundant header/footer chrome) */}
-            <div className="flex items-center justify-center border-y border-border py-4">
+            {/* 2. Centered 2D Product Blueprint */}
+            <div className="flex items-center justify-center border-y border-border py-2">
               <IndustrySystemDiagram slug={activeIndustry.slug} />
             </div>
 

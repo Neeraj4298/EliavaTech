@@ -21,9 +21,9 @@
   --danger: #B83232;
   --on-primary: #FFFFFF;
 
-  --shadow-card: 0 4px 20px -2px rgba(11, 16, 32, 0.05), 0 2px 6px -1px rgba(11, 16, 32, 0.03);
-  --shadow-card-hover: 0 12px 32px -4px rgba(75, 63, 224, 0.12), 0 4px 12px -2px rgba(11, 16, 32, 0.05);
-  --glow-primary: 0 8px 24px -4px rgba(75, 63, 224, 0.18);
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --glow-primary: none;
   --gradient-primary: linear-gradient(135deg, #4B3FE0 0%, #6355F5 100%);
   --glass-bg: rgba(255, 255, 255, 0.82);
   --glass-border: rgba(220, 224, 235, 0.88);
@@ -50,9 +50,9 @@
   --danger: #F87171;
   --on-primary: #FFFFFF;
 
-  --shadow-card: 0 0 0 1px rgba(34, 44, 71, 0.6);
-  --shadow-card-hover: 0 0 28px -4px rgba(124, 108, 255, 0.25);
-  --glow-primary: 0 0 28px -4px rgba(124, 108, 255, 0.32);
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --glow-primary: none;
   --gradient-primary: linear-gradient(135deg, #6A5AF9 0%, #5468E0 100%);
   --glass-bg: rgba(13, 19, 34, 0.78);
   --glass-border: rgba(34, 44, 71, 0.85);
@@ -326,6 +326,58 @@ code, pre, kbd, samp, .font-mono {
     black calc(100% - 24px),
     transparent 100%
   );
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.stack-marquee {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.stack-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.stack-marquee:hover .stack-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .stack-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    row-gap: 0.75rem;
+  }
+  .stack-track > [aria-hidden="true"] {
+    display: none;
+  }
 }
 
 ::view-transition-old(root),

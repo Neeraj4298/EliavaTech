@@ -34,7 +34,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
         };
 
   return (
-    <div className="mx-auto flex w-full max-w-[440px] items-center justify-center py-2">
+    <div className="mx-auto flex w-full max-w-[480px] items-center justify-center py-2">
         {slug === "clinics" && (
           <svg viewBox="0 0 280 160" fill="none" className="h-auto w-full" aria-hidden="true">
             <rect x="8" y="14" width="136" height="132" rx="10" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />

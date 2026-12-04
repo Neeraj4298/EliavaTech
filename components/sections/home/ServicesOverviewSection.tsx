@@ -89,30 +89,35 @@ export function ServicesOverviewSection() {
           })}
         </StaggerGroup>
 
-        {/* Capabilities Strip - Architectural Specification Grid */}
-        <div className="rounded-card border border-border bg-surface overflow-hidden">
-          <div className="border-b border-border bg-surface-2/60 px-5 py-3 flex items-center justify-between">
-            <p className="text-xs font-medium text-text-muted">
-              Core Technology &amp; Automation Stack
+        {/* Core stack */}
+        <div className="border-t border-border/60 pt-8 space-y-5">
+          <div className="inline-flex items-center gap-2.5">
+            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-text-muted">
+              Core stack
             </p>
-            <span className="text-xs text-text-muted tabular-nums">
-              08 Systems
-            </span>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y divide-border">
-            {TECH_CAPABILITIES.map((tech) => (
-              <div
-                key={tech.name}
-                className="px-5 py-3.5 flex flex-col justify-between gap-1 bg-surface"
-              >
-                <span className="font-heading text-small font-semibold text-text">
-                  {tech.name}
-                </span>
-                <span className="text-xs text-text-muted">
-                  {tech.category}
-                </span>
-              </div>
-            ))}
+
+          <div
+            className="stack-marquee overflow-hidden"
+            aria-label="Core technology stack"
+          >
+            <ul className="stack-track">
+              {[...TECH_CAPABILITIES, ...TECH_CAPABILITIES].map((tech, i) => (
+                <li
+                  key={`${tech.name}-${i}`}
+                  aria-hidden={i >= TECH_CAPABILITIES.length ? "true" : undefined}
+                  className="flex shrink-0 items-baseline gap-2.5 border-r border-border/60 px-8 opacity-70 transition-opacity duration-200 hover:opacity-100"
+                >
+                  <span className="font-heading text-base font-semibold text-text">
+                    {tech.name}
+                  </span>
+                  <span className="font-mono text-[11px] text-text-muted">
+                    {tech.category}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
