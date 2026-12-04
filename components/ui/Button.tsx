@@ -22,9 +22,9 @@ export interface ButtonProps
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-on-primary border border-transparent hover:bg-primary-hover shadow-[var(--glow-primary)] hover:shadow-[0_10px_28px_-4px_var(--primary)]",
+    "bg-primary text-on-primary border border-transparent hover:bg-primary-hover",
   secondary:
-    "bg-surface text-text border border-border hover:bg-surface-2 hover:border-primary/40 shadow-[var(--shadow-card)]",
+    "bg-surface text-text border border-border hover:bg-surface-2 hover:border-text-muted/40",
   ghost:
     "bg-transparent text-text border border-transparent hover:bg-surface-2 hover:text-primary",
 };
@@ -61,8 +61,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || isLoading;
 
     const sharedClassName = cn(
-      "group relative inline-flex items-center justify-center rounded-pill font-medium select-none",
-      "transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+      "group relative inline-flex items-center justify-center rounded-input font-medium select-none",
+      "transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
       "active:scale-[0.98]",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
       "disabled:pointer-events-none disabled:opacity-50",

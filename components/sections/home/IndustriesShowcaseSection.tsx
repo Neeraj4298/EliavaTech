@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   Check,
-  ChevronRight,
+  ArrowRight,
   Stethoscope,
   Building2,
   UtensilsCrossed,
@@ -46,7 +47,6 @@ export function IndustriesShowcaseSection() {
   const activeDetail =
     INDUSTRIES_DATA.find((d) => d.slug === activeIndustry.slug) ??
     INDUSTRIES_DATA[0];
-  const ActiveIcon = INDUSTRY_ICONS[activeIndustry.slug] ?? Briefcase;
 
   const handleKeyDown = (
     e: React.KeyboardEvent<HTMLButtonElement>,
@@ -80,21 +80,29 @@ export function IndustriesShowcaseSection() {
         <SectionHeading
           eyebrow="Industry Solution Bundles"
           title="Built for how Indian small businesses work"
-          description="Select your sector on the left to see the website, booking, and automation bundle we deploy."
+          description="Select your sector to see the website, booking, and automation bundle we deploy."
           action={
-            <Button href="/industries" variant="secondary" size="md" withArrow>
-              All 7 Industries
-            </Button>
+            <Link
+              href="/industries"
+              className="group inline-flex items-center gap-1.5 text-small font-medium text-primary hover:underline"
+            >
+              <span>View all industries</span>
+              <ArrowRight
+                strokeWidth={1.75}
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </Link>
           }
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Column: Industry Selector List */}
+        {/* Equal-height 12-Column Master-Detail Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+          {/* Left Column: Hairline-divided rows with left active accent bar (No outer box clutter) */}
           <div
             role="tablist"
             aria-label="Industry sectors"
             aria-orientation="vertical"
-            className="lg:col-span-5 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 rounded-card border border-border bg-surface-2/40 p-2"
+            className="lg:col-span-5 flex lg:flex-col justify-between overflow-x-auto lg:overflow-visible border-b lg:border-b-0 lg:divide-y divide-border"
           >
             {INDUSTRY_ITEMS.map((item, idx) => {
               const isSelected = item.slug === selectedSlug;
@@ -115,53 +123,30 @@ export function IndustriesShowcaseSection() {
                   onClick={() => setSelectedSlug(item.slug)}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
                   className={cn(
-                    "group flex shrink-0 lg:w-full items-center justify-between gap-3 rounded-input border px-3.5 py-3 text-left transition-all duration-200",
+                    "group flex flex-1 shrink-0 lg:w-full items-center justify-between gap-3.5 px-4 py-3.5 text-left transition-colors duration-150 border-b-2 lg:border-b-0 lg:border-l-2",
                     isSelected
-                      ? "border-primary/40 bg-surface text-text shadow-xs"
-                      : "border-transparent bg-transparent text-text-muted hover:bg-surface/60 hover:text-text"
+                      ? "border-primary bg-surface text-text font-medium"
+                      : "border-transparent bg-transparent text-text-muted hover:bg-surface/50 hover:text-text"
                   )}
                 >
                   <span className="flex items-center gap-3 min-w-0">
-                    <span
+                    <IconComp
                       className={cn(
-                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-input border transition-colors duration-200",
+                        "h-4 w-4 shrink-0 transition-colors",
                         isSelected
-                          ? "border-primary/30 bg-primary/15 text-primary"
-                          : "border-border bg-surface-2/70 text-text-muted group-hover:text-text"
-                      )}
-                    >
-                      <IconComp className="h-4 w-4" strokeWidth={1.6} />
-                    </span>
-                    <span className="truncate text-small font-medium">
-                      {item.title}
-                    </span>
-                  </span>
-
-                  <span className="hidden lg:flex items-center gap-2 shrink-0">
-                    <span
-                      className={cn(
-                        "font-mono text-xs tabular-nums",
-                        isSelected ? "text-primary" : "text-text-muted/60"
-                      )}
-                    >
-                      0{idx + 1}
-                    </span>
-                    <ChevronRight
-                      className={cn(
-                        "h-4 w-4 transition-transform duration-200",
-                        isSelected
-                          ? "translate-x-0.5 text-primary"
-                          : "text-text-muted/40 group-hover:translate-x-0.5 group-hover:text-text-muted"
+                          ? "text-primary"
+                          : "text-text-muted group-hover:text-text"
                       )}
                       strokeWidth={1.6}
                     />
+                    <span className="truncate text-small">{item.title}</span>
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Right Column: Centered 2D Diagram + Compact Header & 3-Pill Module Row */}
+          {/* Right Column: Clean Single-Container Detail Card */}
           <Card
             key={activeIndustry.slug}
             id={`industry-panel-${activeIndustry.slug}`}
@@ -169,54 +154,47 @@ export function IndustriesShowcaseSection() {
             aria-labelledby={`industry-tab-${activeIndustry.slug}`}
             variant="default"
             padding="lg"
-            className="lg:col-span-7 flex flex-col justify-between space-y-5 hover:border-primary/40"
+            className="lg:col-span-7 flex flex-col justify-between space-y-6 hover:border-text-muted/40"
           >
-            {/* 1. Compact Header */}
+            {/* 1. Header */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between gap-3">
-                <p className="inline-flex items-center gap-2 font-mono text-xs font-medium text-primary">
-                  <ActiveIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>Recommended Sector Bundle</span>
-                </p>
-                <span className="font-mono text-xs text-text-muted tabular-nums">
-                  0{selectedIndex + 1} / 0{INDUSTRY_ITEMS.length}
-                </span>
-              </div>
-
+              <p className="text-xs font-medium text-primary">
+                Recommended Sector Bundle
+              </p>
               <h3 className="text-h3">{activeIndustry.title}</h3>
               <p className="text-small text-text-muted leading-relaxed">
                 {activeIndustry.summary}
               </p>
             </div>
 
-            {/* 2. Centered Larger 2D Industry Product Diagram */}
-            <div className="flex justify-center">
+            {/* 2. Centered 2D Product Blueprint (No wrapper box or redundant header/footer chrome) */}
+            <div className="flex items-center justify-center border-y border-border py-4">
               <IndustrySystemDiagram slug={activeIndustry.slug} />
             </div>
 
-            {/* 3. Compact 3-Column Module Pills + Action Buttons */}
-            <div className="space-y-4">
-              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {activeDetail.bundle.map((mod, idx) => (
+            {/* 3. Plain 3-Item Checklist (Full text, one per line, zero truncation) + Actions */}
+            <div className="space-y-5">
+              <ul className="space-y-2.5">
+                {activeDetail.bundle.map((mod) => (
                   <li
                     key={mod.item}
-                    className="flex items-center justify-between gap-2 rounded-input border border-border bg-surface-2/35 px-3.5 py-2.5 text-xs font-medium text-text"
+                    className="flex items-start gap-2.5 text-small text-text"
                   >
-                    <span className="flex items-center gap-2 min-w-0">
-                      <Check
-                        strokeWidth={2}
-                        className="h-3.5 w-3.5 text-success shrink-0"
-                      />
-                      <span className="truncate">{mod.item}</span>
-                    </span>
-                    <span className="font-mono text-[11px] text-text-muted tabular-nums shrink-0">
-                      0{idx + 1}
+                    <Check
+                      strokeWidth={2}
+                      className="mt-1 h-4 w-4 text-success shrink-0"
+                    />
+                    <span>
+                      <strong className="font-medium text-text">
+                        {mod.item}:
+                      </strong>{" "}
+                      <span className="text-text-muted">{mod.description}</span>
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Button
                   href={activeIndustry.href}
                   variant="primary"

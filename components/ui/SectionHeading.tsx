@@ -57,7 +57,7 @@ export function SectionHeading({
                 aria-hidden="true"
                 className="h-px w-5 bg-primary/70 shrink-0"
               />
-              <p className="font-mono text-xs font-medium text-text-muted">
+              <p className="text-xs font-medium text-text-muted">
                 {eyebrow}
               </p>
             </div>

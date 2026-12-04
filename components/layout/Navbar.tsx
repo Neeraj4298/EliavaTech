@@ -8,7 +8,6 @@ import { MAIN_NAV_LINKS } from "@/content/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/brand/ThemeToggle";
 import { Button } from "@/components/ui/Button";
-import { MagneticButton } from "@/components/motion/MagneticButton";
 import { MegaMenu } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
 import { cn } from "@/lib/utils";
@@ -115,11 +114,9 @@ export function Navbar() {
 
           <div className="hidden lg:flex items-center gap-2.5">
             <ThemeToggle />
-            <MagneticButton strength={0.22}>
-              <Button href="/contact" variant="primary" size="md" withArrow>
-                Book a Free Consultation
-              </Button>
-            </MagneticButton>
+            <Button href="/contact" variant="primary" size="md">
+              Book a call
+            </Button>
           </div>
 
           <div className="flex lg:hidden items-center gap-1.5 md:gap-2">

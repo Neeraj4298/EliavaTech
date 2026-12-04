@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Sora, Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/brand/ThemeProvider";
-import { Cursor } from "@/components/brand/Cursor";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
@@ -82,7 +81,6 @@ export default function RootLayout({
             Skip to content
           </a>
           <ScrollProgress />
-          <Cursor />
           <Navbar />
           <SmoothScroll>
             <main id="main-content" className="flex-1 flex flex-col pt-16 md:pt-20">

@@ -34,16 +34,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
         };
 
   return (
-    <div className="relative flex w-full flex-col items-center justify-center overflow-hidden rounded-input border border-border bg-surface-2/40 px-4 py-5 sm:px-6">
-      <div className="mb-2 flex w-full items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-text-muted">
-          <span className="h-2 w-2 rounded-full bg-primary" />
-          <span>System Architecture Preview</span>
-        </span>
-        <span className="font-mono text-xs font-medium text-primary">2D Blueprint</span>
-      </div>
-
-      <div className="mx-auto flex w-full max-w-[460px] items-center justify-center py-1">
+    <div className="mx-auto flex w-full max-w-[440px] items-center justify-center py-2">
         {slug === "clinics" && (
           <svg viewBox="0 0 280 160" fill="none" className="h-auto w-full" aria-hidden="true">
             <rect x="8" y="14" width="136" height="132" rx="10" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
@@ -221,12 +212,6 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <text x="186" y="98" fill="var(--success)" fontSize="8.5" fontFamily="monospace" fontWeight="600">✓ Docs Verified</text>
           </svg>
         )}
-      </div>
-
-      <div className="mt-2 flex w-full items-center justify-between border-t border-border/70 pt-2.5 font-mono text-xs text-text-muted">
-        <span>Next.js + WhatsApp + Razorpay</span>
-        <span className="font-medium text-success">100% Owned Code</span>
-      </div>
     </div>
   );
 }
