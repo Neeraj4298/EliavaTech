@@ -59,7 +59,7 @@ export function ServicesOverviewSection() {
                     <div className="flex h-full flex-col justify-between gap-8">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/12 text-primary">
+                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/12 text-primary transition-transform duration-200 group-hover:scale-105">
                             <Icon strokeWidth={1.5} className="h-5 w-5" />
                           </span>
                           <span className="inline-flex items-center rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs font-medium text-text-muted tabular-nums">
@@ -78,7 +78,7 @@ export function ServicesOverviewSection() {
                         <span>Explore {service.shortTitle}</span>
                         <ArrowRight
                           strokeWidth={1.5}
-                          className="h-4 w-4 shrink-0"
+                          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1.5"
                         />
                       </div>
                     </div>

@@ -33,13 +33,13 @@ export function FoundersPreviewSection() {
             <StaggerItem key={founder.id} className="h-full">
               <Card
                 variant="default"
-                className="group h-full flex flex-col justify-between gap-5 hover:border-text-muted/40"
+                className="group h-full flex flex-col justify-between gap-5 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div
                       aria-label={`${founder.name} monogram`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface-2 text-small font-semibold text-primary"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface-2 text-small font-semibold text-primary transition-transform duration-200 group-hover:scale-105"
                     >
                       {founder.initials}
                     </div>

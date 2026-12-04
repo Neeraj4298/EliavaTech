@@ -48,11 +48,11 @@ export function ProblemStripSection() {
                 <Card
                   variant="default"
                   padding="sm"
-                  className="group h-full flex flex-col justify-between gap-6 hover:border-text-muted/40"
+                  className="group h-full flex flex-col justify-between gap-6 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface-2 text-primary">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface-2 text-primary transition-transform duration-200 group-hover:scale-105">
                         <Icon strokeWidth={1.5} className="h-5 w-5" />
                       </span>
                       <span className="text-xs text-text-muted tabular-nums">

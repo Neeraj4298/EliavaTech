@@ -146,7 +146,7 @@ export function WorkPreviewSection() {
 
                   <div className="mt-6 border-t border-border/60 pt-4 flex items-center justify-between text-small font-medium text-primary group-hover:text-primary-hover transition-colors">
                     <span>View concept demo</span>
-                    <ArrowRight strokeWidth={1.5} className="h-4 w-4 shrink-0" />
+                    <ArrowRight strokeWidth={1.5} className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1.5" />
                   </div>
                 </TiltCard>
               </Link>
