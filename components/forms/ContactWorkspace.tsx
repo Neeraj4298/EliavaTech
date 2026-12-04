@@ -10,11 +10,11 @@ export function ContactWorkspace() {
   const [mode, setMode] = React.useState<"brief" | "call">("brief");
 
   return (
-    <div className="space-y-6">
+    <div className="w-full">
       <div
         role="tablist"
         aria-label="Contact method"
-        className="inline-flex flex-wrap items-center gap-1.5 rounded-card border border-border bg-surface-2/70 p-1.5"
+        className="grid grid-cols-1 sm:grid-cols-2 rounded-t-card border border-border bg-surface-2/60 overflow-hidden"
       >
         <button
           type="button"
@@ -22,13 +22,19 @@ export function ContactWorkspace() {
           aria-selected={mode === "brief"}
           onClick={() => setMode("brief")}
           className={cn(
-            "inline-flex items-center gap-2 rounded-input border px-4 py-2 text-small font-medium transition-colors",
+            "inline-flex h-12 w-full items-center justify-center gap-2 border-b-2 px-4 text-small font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
             mode === "brief"
-              ? "border-border bg-surface text-text shadow-xs"
-              : "border-transparent bg-transparent text-text-muted hover:text-text"
+              ? "border-primary bg-surface text-text"
+              : "border-transparent bg-transparent text-text-muted hover:bg-surface/60 hover:text-text"
           )}
         >
-          <FileText strokeWidth={1.5} className="h-4 w-4 text-primary" />
+          <FileText
+            strokeWidth={1.5}
+            className={cn(
+              "h-4 w-4 shrink-0",
+              mode === "brief" ? "text-primary" : "text-text-muted"
+            )}
+          />
           <span>Send a Project Brief</span>
         </button>
 
@@ -38,18 +44,28 @@ export function ContactWorkspace() {
           aria-selected={mode === "call"}
           onClick={() => setMode("call")}
           className={cn(
-            "inline-flex items-center gap-2 rounded-input border px-4 py-2 text-small font-medium transition-colors",
+            "inline-flex h-12 w-full items-center justify-center gap-2 border-t border-border sm:border-t-0 sm:border-l border-b-2 px-4 text-small font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
             mode === "call"
-              ? "border-border bg-surface text-text shadow-xs"
-              : "border-transparent bg-transparent text-text-muted hover:text-text"
+              ? "border-b-primary bg-surface text-text"
+              : "border-b-transparent bg-transparent text-text-muted hover:bg-surface/60 hover:text-text"
           )}
         >
-          <Calendar strokeWidth={1.5} className="h-4 w-4 text-primary" />
+          <Calendar
+            strokeWidth={1.5}
+            className={cn(
+              "h-4 w-4 shrink-0",
+              mode === "call" ? "text-primary" : "text-text-muted"
+            )}
+          />
           <span>Schedule a 30-Min Discovery Call</span>
         </button>
       </div>
 
-      {mode === "brief" ? <ContactForm /> : <BookingEmbed />}
+      {mode === "brief" ? (
+        <ContactForm className="rounded-t-none border-t-0" />
+      ) : (
+        <BookingEmbed className="rounded-t-none border-t-0" />
+      )}
     </div>
   );
 }

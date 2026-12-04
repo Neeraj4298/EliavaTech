@@ -38,7 +38,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       value,
       defaultValue,
       onChange,
-      rows = 4,
+      rows = 5,
       ...props
     },
     ref
@@ -48,8 +48,8 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const messageId = `${textareaId}-description`;
     const hasError = Boolean(error);
     const hasSuccess = Boolean(success) && !hasError;
-    const feedbackMessage =
-      error || (typeof success === "string" ? success : helperText);
+    const bottomFeedbackMessage =
+      error || (typeof success === "string" ? success : undefined);
 
     const [charCount, setCharCount] = React.useState(() =>
       String(value ?? defaultValue ?? "").length
@@ -69,22 +69,32 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className={cn("w-full flex flex-col gap-1.5", containerClassName)}>
         {label && !floatingLabel && (
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor={textareaId}
-              className="text-small font-medium text-text select-none"
-            >
-              {label}
-              {props.required && (
-                <span className="ml-1 text-danger" aria-hidden="true">
-                  *
+          <div className="flex flex-col gap-0.5">
+            <div className="flex items-center justify-between">
+              <label
+                htmlFor={textareaId}
+                className="text-small font-medium text-text select-none"
+              >
+                {label}
+                {props.required && (
+                  <span className="ml-1 text-danger" aria-hidden="true">
+                    *
+                  </span>
+                )}
+              </label>
+              {showCount && maxLength && (
+                <span className="font-mono text-xs text-text-muted">
+                  {charCount}/{maxLength}
                 </span>
               )}
-            </label>
-            {showCount && maxLength && (
-              <span className="font-mono text-xs text-text-muted">
-                {charCount}/{maxLength}
-              </span>
+            </div>
+            {helperText && (
+              <p
+                id={!bottomFeedbackMessage ? messageId : undefined}
+                className="text-xs text-text-muted leading-relaxed"
+              >
+                {helperText}
+              </p>
             )}
           </div>
         )}
@@ -101,11 +111,13 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             onChange={handleChange}
             placeholder={floatingLabel ? " " : placeholder}
             aria-invalid={hasError}
-            aria-describedby={feedbackMessage ? messageId : undefined}
+            aria-describedby={
+              bottomFeedbackMessage || helperText ? messageId : undefined
+            }
             className={cn(
-              "peer w-full rounded-input border bg-surface text-text text-small resize-y",
-              "transition-[border-color,box-shadow,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-              "placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-offset-0",
+              "peer w-full rounded-lg border bg-surface text-text text-small resize-y",
+              "transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-offset-0",
               "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-surface-2",
               floatingLabel ? "pt-6 pb-2.5 px-4" : "p-3.5",
               (hasError || hasSuccess) && "pr-10",
@@ -163,20 +175,16 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           )}
         </div>
 
-        {feedbackMessage && (
+        {bottomFeedbackMessage && (
           <p
             id={messageId}
             role={hasError ? "alert" : undefined}
             className={cn(
               "text-xs leading-relaxed",
-              hasError
-                ? "text-danger"
-                : hasSuccess
-                ? "text-success"
-                : "text-text-muted"
+              hasError ? "text-danger" : "text-success"
             )}
           >
-            {feedbackMessage}
+            {bottomFeedbackMessage}
           </p>
         )}
       </div>

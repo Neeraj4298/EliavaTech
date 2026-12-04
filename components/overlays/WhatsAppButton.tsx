@@ -100,7 +100,7 @@ export function WhatsAppButton({
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-pill border border-success/40 bg-success/12 px-5 py-2.5 text-small font-medium text-success transition-all duration-200 hover:bg-success hover:text-bg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+          "inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-success/40 bg-transparent px-4 text-small font-medium text-success transition-colors duration-150 hover:border-success hover:bg-success/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
           className
         )}
       >

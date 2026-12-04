@@ -30,9 +30,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs gap-1 md:h-9 md:px-4 md:text-small md:gap-1.5",
-  md: "h-9 px-4 text-xs gap-1.5 md:h-11 md:px-6 md:text-small md:gap-2",
-  lg: "h-10 px-4.5 text-[13px] gap-1.5 md:h-13 md:px-7 md:text-body md:gap-2.5",
+  sm: "h-9 px-3.5 text-xs gap-1.5 md:h-9 md:px-4 md:text-small",
+  md: "h-11 px-4 text-small gap-2 md:px-5",
+  lg: "h-11 px-5 text-small gap-2 md:h-12 md:px-6",
 };
 
 /**
@@ -61,7 +61,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || isLoading;
 
     const sharedClassName = cn(
-      "group relative inline-flex items-center justify-center rounded-input font-medium select-none",
+      "group relative inline-flex items-center justify-center rounded-lg font-medium select-none",
       "transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
       "active:scale-[0.98]",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg",

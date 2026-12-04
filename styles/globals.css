@@ -21,7 +21,7 @@
   --danger: #B83232;
   --on-primary: #FFFFFF;
 
-  --shadow-card: 0 1px 3px 0 rgba(11, 16, 32, 0.04), 0 1px 2px -1px rgba(11, 16, 32, 0.03);
+  --shadow-card: none;
   --shadow-card-hover: none;
   --glow-primary: none;
   --gradient-primary: linear-gradient(135deg, #4B3FE0 0%, #6355F5 100%);
@@ -78,7 +78,7 @@
   --container-max: 76rem;
 
   --radius-card: 0.75rem;
-  --radius-input: 0.75rem;
+  --radius-input: 0.5rem;
   --radius-pill: 999px;
 
   --duration-fast: 150ms;

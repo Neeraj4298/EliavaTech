@@ -46,9 +46,13 @@ export interface ChatWidgetProps {
 export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
   const reduced = usePrefersReducedMotion();
   const [open, setOpen] = React.useState(mode === "full");
-  const [sessionId] = React.useState(
-    () => `chat_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
-  );
+  const sessionIdRef = React.useRef<string>("");
+  const getSessionId = () => {
+    if (!sessionIdRef.current) {
+      sessionIdRef.current = `chat_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+    return sessionIdRef.current;
+  };
   const [messages, setMessages] = React.useState<TimedChatMessage[]>(() => [
     { id: "greeting", role: "assistant", content: GREETING_TEXT, time: "Now" },
   ]);
@@ -187,7 +191,7 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          sessionId,
+          sessionId: getSessionId(),
           messages: historyForApi,
         }),
       });

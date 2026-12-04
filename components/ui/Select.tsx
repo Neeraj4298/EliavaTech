@@ -76,9 +76,9 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             aria-invalid={hasError}
             aria-describedby={feedbackMessage ? messageId : undefined}
             className={cn(
-              "w-full appearance-none rounded-input border bg-surface text-text text-small",
-              "h-11 pl-4 pr-10 py-2.5",
-              "transition-[border-color,box-shadow,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "w-full appearance-none rounded-lg border bg-surface text-text text-small",
+              "h-11 pl-3.5 pr-10 py-2.5",
+              "transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]",
               "focus:outline-none focus:ring-2 focus:ring-offset-0",
               "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-surface-2",
               hasError

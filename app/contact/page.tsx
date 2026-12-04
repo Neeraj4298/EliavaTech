@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Card } from "@/components/ui/Card";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -32,7 +32,7 @@ export default function ContactPage() {
         <div className="max-w-3xl space-y-5">
           <div className="inline-flex items-center gap-2.5">
             <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
-            <p className="font-mono text-xs font-medium text-text-muted">
+            <p className="text-xs font-medium uppercase tracking-wide text-text-muted">
               We reply within one business day
             </p>
           </div>
@@ -48,122 +48,106 @@ export default function ContactPage() {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <ContactWorkspace />
           </div>
 
-          <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-            <Card variant="elevated" padding="lg" className="space-y-6">
-              <div className="space-y-2 border-b border-border pb-4">
-                <div className="flex items-center gap-2 text-success font-mono text-xs">
-                  <Clock strokeWidth={1.5} className="h-4 w-4" />
-                  <span>Response Time: Within 1 Business Day</span>
-                </div>
-                <h2 className="text-h3">Direct Contact Channels</h2>
+          <div className="lg:col-span-5 lg:sticky lg:top-24 self-start space-y-5">
+            <Card variant="default" padding="lg" className="space-y-0">
+              <div className="space-y-1.5 pb-4">
+                <h3 className="font-heading text-lg font-semibold text-text">
+                  Direct Contact Channels
+                </h3>
                 <p className="text-small text-text-muted">
                   Speak directly with the founding engineering and design team.
                 </p>
               </div>
 
-              <div className="space-y-3">
-                <div className="flex items-start gap-3.5 rounded-input border border-border bg-surface p-4">
+              <div>
+                <div className="flex items-start gap-3.5 border-t border-border/60 py-4">
                   <Mail strokeWidth={1.5} className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-mono text-xs text-text-muted">
+                  <div className="space-y-0.5">
+                    <p className="text-xs text-text-muted">
                       Business Email
                     </p>
                     <a
                       href={`mailto:${BUSINESS.email}`}
-                      className="font-heading text-base font-semibold text-text hover:text-primary"
+                      className="block text-base font-medium text-text hover:text-primary transition-colors"
                     >
                       {BUSINESS.email}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 rounded-input border border-border bg-surface p-4">
+                <div className="flex items-start gap-3.5 border-t border-border/60 py-4">
                   <Phone strokeWidth={1.5} className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-mono text-xs text-text-muted">
+                  <div className="space-y-0.5">
+                    <p className="text-xs text-text-muted">
                       Phone &amp; WhatsApp
                     </p>
                     <a
                       href={`tel:${BUSINESS.phoneE164}`}
-                      className="font-heading text-base font-semibold text-text hover:text-primary"
+                      className="block text-base font-medium text-text hover:text-primary transition-colors"
                     >
                       {BUSINESS.phoneDisplay}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 rounded-input border border-border bg-surface p-4">
+                <div className="flex items-start gap-3.5 border-t border-border/60 py-4">
                   <MapPin strokeWidth={1.5} className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-mono text-xs text-text-muted">
+                  <div className="space-y-0.5">
+                    <p className="text-xs text-text-muted">
                       {BUSINESS.serviceAreaTitle}
                     </p>
-                    <p className="font-heading text-base font-semibold text-text">
+                    <p className="text-base font-normal text-text">
                       {BUSINESS.serviceAreaLine}
                     </p>
-                    <p className="text-xs text-text-muted mt-0.5">
+                    <p className="text-small text-text-muted pt-0.5">
                       {BUSINESS.serviceAreaNote}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-border space-y-3">
-                <p className="text-xs text-text-muted">
-                  Prefer instant messaging? Start a prefilled WhatsApp chat:
-                </p>
-                <WhatsAppButton
-                  variant="inline"
-                  label="Chat on WhatsApp Now"
-                  className="w-full"
-                />
-              </div>
-            </Card>
-
-            {socialLinks.length > 0 && (
-              <Card variant="default" padding="md" className="space-y-3">
-                <p className="font-mono text-xs text-text-muted font-normal">
-                  Connect on Social
-                </p>
+              <div className="pt-4 border-t border-border/60 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <WhatsAppButton
+                    variant="inline"
+                    label="Chat on WhatsApp"
+                    className="w-full"
+                  />
+                  <a
+                    href={`tel:${BUSINESS.phoneE164}`}
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 text-small font-medium text-text transition-colors duration-150 hover:border-text-muted/50 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <Phone strokeWidth={1.5} className="h-4 w-4 shrink-0" />
+                    <span>Call now</span>
+                  </a>
+                </div>
+              </div>
+
+              {socialLinks.length > 0 && (
+                <div className="pt-4 mt-4 border-t border-border/60 flex items-center gap-6">
                   {socialLinks.map((social) => (
                     <a
                       key={social.name}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-2 rounded-input border border-border bg-surface-2 px-3.5 py-3 text-small font-medium text-text transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
+                      className="inline-flex items-center gap-2 text-small font-medium text-text-muted transition-colors hover:text-text"
                     >
-                      <span className="flex items-center gap-2.5 min-w-0">
-                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-input border border-border bg-surface text-primary group-hover:border-primary/40">
-                          <SocialPlatformIcon
-                            platform={social.id}
-                            className="h-4 w-4"
-                          />
-                        </span>
-                        <span className="truncate">
-                          <span className="block font-heading text-small font-semibold leading-tight">
-                            {social.name}
-                          </span>
-                          <span className="block font-mono text-[11px] text-text-muted truncate">
-                            {social.handle}
-                          </span>
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        strokeWidth={1.5}
-                        className="h-4 w-4 shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                      <SocialPlatformIcon
+                        platform={social.id}
+                        className="h-4 w-4 text-text-muted"
                       />
+                      <span>{social.name}</span>
                     </a>
                   ))}
                 </div>
-              </Card>
-            )}
+              )}
+            </Card>
           </div>
         </div>
       </Section>

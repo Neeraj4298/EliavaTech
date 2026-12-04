@@ -23,10 +23,15 @@ import {
   TurnstileWidget,
   resetTurnstileWidget,
 } from "./TurnstileWidget";
+import { cn } from "@/lib/utils";
 
 const TURNSTILE_ID = "contact-turnstile";
 
-export function ContactForm() {
+export interface ContactFormProps {
+  className?: string;
+}
+
+export function ContactForm({ className }: ContactFormProps) {
   const [serverError, setServerError] = React.useState<string | null>(null);
   const [submittedData, setSubmittedData] = React.useState<{
     name: string;
@@ -105,7 +110,11 @@ export function ContactForm() {
 
   if (submittedData) {
     return (
-      <Card variant="elevated" padding="lg" className="border-success/50 space-y-5">
+      <Card
+        variant="default"
+        padding="lg"
+        className={cn("border-success/50 space-y-5", className)}
+      >
         <div className="flex items-center gap-3">
           <motion.span
             initial={{ scale: 0.5, opacity: 0 }}
@@ -116,7 +125,7 @@ export function ContactForm() {
             <CheckCircle2 strokeWidth={1.5} className="h-6 w-6" />
           </motion.span>
           <div>
-            <p className="font-mono text-xs font-medium text-success">
+            <p className="text-xs font-medium uppercase tracking-wide text-success">
               Enquiry Received
             </p>
             <h2 className="font-heading text-2xl font-semibold text-text mt-0.5">
@@ -161,28 +170,23 @@ export function ContactForm() {
   }
 
   return (
-    <Card variant="default" padding="lg" className="space-y-6">
+    <Card variant="default" padding="lg" className={cn("space-y-6", className)}>
       <div className="space-y-1.5 border-b border-border pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs font-medium text-primary">
-            Consultation Request Form
-          </span>
-          <span className="font-mono text-xs text-success">
-            We reply within one business day
-          </span>
-        </div>
+        <p className="text-xs font-medium uppercase tracking-wide text-text-muted">
+          Consultation Request Form
+        </p>
         <h2 className="font-heading text-2xl font-semibold text-text">
           Share your project brief
         </h2>
         <p className="text-small text-text-muted">
-          Tell us about the business problem you want to solve. All fields marked * are required.
+          Tell us about the business problem you want to solve.
         </p>
       </div>
 
       {serverError && (
         <div
           role="alert"
-          className="rounded-input border border-danger/50 bg-danger/10 p-4 space-y-3"
+          className="rounded-lg border border-danger/50 bg-danger/10 p-4 space-y-3"
         >
           <div className="flex items-start gap-2.5 text-small text-danger font-medium">
             <AlertCircle strokeWidth={1.5} className="h-5 w-5 shrink-0 mt-0.5" />
@@ -210,7 +214,7 @@ export function ContactForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
             label="Your Name"
-            floatingLabel
+            placeholder="Aarav Sharma"
             required
             error={errors.name?.message}
             {...register("name")}
@@ -218,7 +222,7 @@ export function ContactForm() {
           <Input
             label="Business Email"
             type="email"
-            floatingLabel
+            placeholder="aarav@company.in"
             required
             error={errors.email?.message}
             {...register("email")}
@@ -229,13 +233,13 @@ export function ContactForm() {
           <Input
             label="Phone / WhatsApp Number"
             type="tel"
-            floatingLabel
+            placeholder="+91 98765 43210"
             error={errors.phone?.message}
             {...register("phone")}
           />
           <Input
             label="Company / Business Name"
-            floatingLabel
+            placeholder="Company name"
             error={errors.company?.message}
             {...register("company")}
           />
@@ -260,11 +264,11 @@ export function ContactForm() {
 
         <Textarea
           label="How can we help your business?"
-          floatingLabel
           required
-          rows={4}
+          rows={5}
           maxLength={2000}
           showCount
+          placeholder="Describe your project goals, current workflow, or desired timeline..."
           error={errors.message?.message}
           helperText="Share your current bottleneck, timeline, or any reference links."
           {...register("message")}
@@ -278,7 +282,7 @@ export function ContactForm() {
           }
         />
 
-        <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-xs text-text-muted">
             We use your details only to reply to your enquiry. See our Privacy Policy.
           </p>
@@ -288,9 +292,9 @@ export function ContactForm() {
             size="lg"
             isLoading={isSubmitting}
             withArrow
-            style={{ lineHeight: 1.15 }}
+            className="shrink-0 whitespace-nowrap"
           >
-            Send Consultation Request
+            Send request
           </Button>
         </div>
       </form>
