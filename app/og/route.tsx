@@ -3,8 +3,8 @@ import { NextRequest } from "next/server";
 
 /**
  * Section 9 - Dynamic Open Graph Image Route (`/og?title=...&subtitle=...&tag=...`)
- * Built with `next/og` matching EliavaTech's deep ink (#060912), indigo (#7C6CFF),
- * and gold (#F2B84B) brand tokens and 3-bar stepped E monogram.
+ * Built with `next/og` matching EliavaTech's deep teal (#05171A), bright teal (#2ED4C7),
+ * and champagne gold (#D1A450) brand tokens and 3-bar stepped E monogram.
  */
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -25,12 +25,12 @@ export async function GET(req: NextRequest) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#060912",
-          color: "#EEF1F8",
+          backgroundColor: "#05171A",
+          color: "#EAF8F6",
           padding: "64px 72px",
           fontFamily: "sans-serif",
           backgroundImage:
-            "radial-gradient(circle at 85% 18%, rgba(124, 108, 255, 0.28) 0%, transparent 55%), radial-gradient(circle at 15% 88%, rgba(242, 184, 75, 0.14) 0%, transparent 45%)",
+            "radial-gradient(circle at 85% 18%, rgba(46, 212, 199, 0.24) 0%, transparent 55%), radial-gradient(circle at 15% 88%, rgba(209, 164, 80, 0.14) 0%, transparent 45%)",
         }}
       >
         {/* Top Row: Monogram + Wordmark + Tag Pill */}
@@ -50,8 +50,8 @@ export async function GET(req: NextRequest) {
                 gap: "6px",
                 padding: "12px",
                 borderRadius: "12px",
-                backgroundColor: "#0D1322",
-                border: "1px solid #222C47",
+                backgroundColor: "#0A2326",
+                border: "1px solid #1B4448",
               }}
             >
               <div
@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
                   width: "32px",
                   height: "7px",
                   borderRadius: "2px",
-                  backgroundColor: "#F2B84B",
+                  backgroundColor: "#D1A450",
                 }}
               />
               <div
@@ -67,7 +67,7 @@ export async function GET(req: NextRequest) {
                   width: "22px",
                   height: "7px",
                   borderRadius: "2px",
-                  backgroundColor: "#EEF1F8",
+                  backgroundColor: "#EAF8F6",
                 }}
               />
               <div
@@ -75,14 +75,14 @@ export async function GET(req: NextRequest) {
                   width: "32px",
                   height: "7px",
                   borderRadius: "2px",
-                  backgroundColor: "#EEF1F8",
+                  backgroundColor: "#EAF8F6",
                 }}
               />
             </div>
 
             <div style={{ display: "flex", fontSize: "30px", letterSpacing: "0.02em" }}>
-              <span style={{ fontWeight: 700, color: "#EEF1F8" }}>Eliava</span>
-              <span style={{ fontWeight: 300, color: "#9AA6C3" }}>Tech</span>
+              <span style={{ fontWeight: 700, color: "#EAF8F6" }}>Eliava</span>
+              <span style={{ fontWeight: 300, color: "#8DB5B3" }}>Tech</span>
             </div>
           </div>
 
@@ -93,9 +93,9 @@ export async function GET(req: NextRequest) {
               gap: "8px",
               padding: "8px 18px",
               borderRadius: "999px",
-              backgroundColor: "rgba(124, 108, 255, 0.14)",
-              border: "1px solid rgba(124, 108, 255, 0.4)",
-              color: "#9A8DFF",
+              backgroundColor: "rgba(46, 212, 199, 0.14)",
+              border: "1px solid rgba(46, 212, 199, 0.4)",
+              color: "#82ECE4",
               fontSize: "18px",
               fontWeight: 600,
             }}
@@ -119,7 +119,7 @@ export async function GET(req: NextRequest) {
               fontWeight: 700,
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
-              color: "#EEF1F8",
+              color: "#EAF8F6",
             }}
           >
             {title.slice(0, 95)}
@@ -128,7 +128,7 @@ export async function GET(req: NextRequest) {
             style={{
               fontSize: "24px",
               lineHeight: 1.45,
-              color: "#9AA6C3",
+              color: "#8DB5B3",
               maxWidth: "880px",
             }}
           >
@@ -142,14 +142,14 @@ export async function GET(req: NextRequest) {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #222C47",
+            borderTop: "1px solid #1B4448",
             paddingTop: "24px",
             fontSize: "18px",
-            color: "#9AA6C3",
+            color: "#8DB5B3",
           }}
         >
           <span>Websites. Automation. Software. Support.</span>
-          <span style={{ color: "#F2B84B", fontWeight: 600 }}>
+          <span style={{ color: "#D1A450", fontWeight: 600 }}>
             Building What&apos;s Next.
           </span>
         </div>

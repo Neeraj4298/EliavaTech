@@ -45,7 +45,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="20" y="60" width="52" height="24" rx="5" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
             <text x="31" y="75" fill="var(--text-muted)" fontSize="9.5" fontFamily="monospace">10:00</text>
             <motion.rect x="80" y="60" width="52" height="24" rx="5" fill="var(--primary)" {...pulseProps(0.2)} />
-            <text x="91" y="75" fill="#FFFFFF" fontSize="9.5" fontFamily="monospace" fontWeight="600">10:30</text>
+            <text x="91" y="75" fill="var(--on-primary)" fontSize="9.5" fontFamily="monospace" fontWeight="600">10:30</text>
             <rect x="20" y="92" width="52" height="24" rx="5" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
             <text x="31" y="107" fill="var(--text-muted)" fontSize="9.5" fontFamily="monospace">11:00</text>
             <rect x="80" y="92" width="52" height="24" rx="5" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
@@ -74,7 +74,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="53" y="58" width="6" height="6" rx="1" fill="var(--primary)" fillOpacity="0.4" />
             <rect x="62" y="58" width="6" height="6" rx="1" fill="var(--primary)" fillOpacity="0.4" />
             <rect x="22" y="96" width="46" height="18" rx="4" fill="var(--primary)" />
-            <text x="30" y="108" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="600">3 BHK</text>
+            <text x="30" y="108" fill="var(--on-primary)" fontSize="9" fontFamily="monospace" fontWeight="600">3 BHK</text>
             <rect x="74" y="96" width="48" height="18" rx="4" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
             <text x="80" y="108" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Brochure</text>
             <text x="22" y="130" fill="var(--text-muted)" fontSize="8.5" fontFamily="monospace">Floor Plans & Maps</text>
@@ -111,7 +111,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <circle cx="35" cy="102" r="4" fill="var(--primary)" />
             <text x="45" y="105" fill="var(--text)" fontSize="8.5" fontFamily="monospace">1x Beverage</text>
             <motion.rect x="24" y="118" width="92" height="20" rx="5" fill="var(--primary)" {...pulseProps(0.15)} />
-            <text x="42" y="131" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="600">UPI Order →</text>
+            <text x="42" y="131" fill="var(--on-primary)" fontSize="9" fontFamily="monospace" fontWeight="600">UPI Order →</text>
             <line x1="128" y1="80" x2="162" y2="80" stroke="var(--border)" strokeWidth="1.5" strokeDasharray="3 3" />
             <motion.path d="M128 80H162" stroke="var(--primary)" strokeWidth="2" {...drawProps} />
             <circle cx="162" cy="80" r="3.5" fill="var(--primary)" />
@@ -132,7 +132,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="22" y="64" width="106" height="24" rx="5" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
             <text x="30" y="79" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Batch A · Syllabus</text>
             <motion.rect x="22" y="96" width="106" height="24" rx="5" fill="var(--primary)" {...pulseProps(0.2)} />
-            <text x="34" y="111" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="600">Book Demo Class</text>
+            <text x="34" y="111" fill="var(--on-primary)" fontSize="9" fontFamily="monospace" fontWeight="600">Book Demo Class</text>
             <line x1="140" y1="80" x2="168" y2="80" stroke="var(--border)" strokeWidth="1.5" strokeDasharray="3 3" />
             <motion.path d="M140 80H168" stroke="var(--primary)" strokeWidth="2" {...drawProps} />
             <circle cx="168" cy="80" r="3.5" fill="var(--primary)" />
@@ -155,7 +155,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="88" y="34" width="34" height="22" rx="4" fill="var(--primary)" fillOpacity="0.2" />
             <text x="89" y="71" fill="var(--text)" fontSize="8.5" fontFamily="monospace">SKU-02</text>
             <motion.rect x="22" y="90" width="108" height="24" rx="5" fill="var(--primary)" {...pulseProps(0.2)} />
-            <text x="36" y="105" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="600">Razorpay UPI Pay</text>
+            <text x="36" y="105" fill="var(--on-primary)" fontSize="9" fontFamily="monospace" fontWeight="600">Razorpay UPI Pay</text>
             <text x="24" y="131" fill="var(--success)" fontSize="8.5" fontFamily="monospace">✓ Live Stock Sync</text>
             <line x1="142" y1="80" x2="168" y2="80" stroke="var(--border)" strokeWidth="1.5" strokeDasharray="3 3" />
             <motion.path d="M142 80H168" stroke="var(--primary)" strokeWidth="2" {...drawProps} />
@@ -178,7 +178,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="22" y="70" width="108" height="20" rx="4" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
             <text x="30" y="83" fill="var(--text)" fontSize="8.5" fontFamily="monospace">MOQ & Bulk Quote Cart</text>
             <motion.rect x="22" y="98" width="108" height="24" rx="5" fill="var(--primary)" {...pulseProps(0.2)} />
-            <text x="36" y="113" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="600">Submit Bulk RFQ</text>
+            <text x="36" y="113" fill="var(--on-primary)" fontSize="9" fontFamily="monospace" fontWeight="600">Submit Bulk RFQ</text>
             <line x1="142" y1="80" x2="168" y2="80" stroke="var(--border)" strokeWidth="1.5" strokeDasharray="3 3" />
             <motion.path d="M142 80H168" stroke="var(--primary)" strokeWidth="2" {...drawProps} />
             <circle cx="168" cy="80" r="3.5" fill="var(--primary)" />
@@ -200,7 +200,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="22" y="70" width="108" height="20" rx="4" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
             <text x="30" y="83" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Google Calendar Sync</text>
             <motion.rect x="22" y="98" width="108" height="24" rx="5" fill="var(--primary)" {...pulseProps(0.2)} />
-            <text x="34" y="113" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="600">Book Google Meet</text>
+            <text x="34" y="113" fill="var(--on-primary)" fontSize="9" fontFamily="monospace" fontWeight="600">Book Google Meet</text>
             <line x1="142" y1="80" x2="168" y2="80" stroke="var(--border)" strokeWidth="1.5" strokeDasharray="3 3" />
             <motion.path d="M142 80H168" stroke="var(--primary)" strokeWidth="2" {...drawProps} />
             <circle cx="168" cy="80" r="3.5" fill="var(--primary)" />

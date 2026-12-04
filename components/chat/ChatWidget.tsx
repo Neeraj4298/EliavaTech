@@ -420,7 +420,7 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
               className={cn(
                 "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 canSend
-                  ? "bg-primary text-white hover:bg-primary-hover"
+                  ? "bg-primary text-on-primary hover:bg-primary-hover"
                   : "border border-primary/35 bg-primary/15 text-primary cursor-not-allowed"
               )}
             >

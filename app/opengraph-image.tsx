@@ -14,12 +14,12 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#060912",
-          color: "#EEF1F8",
+          backgroundColor: "#05171A",
+          color: "#EAF8F6",
           padding: "64px 72px",
           fontFamily: "sans-serif",
           backgroundImage:
-            "radial-gradient(circle at 82% 20%, rgba(124, 108, 255, 0.30) 0%, transparent 55%), radial-gradient(circle at 18% 85%, rgba(242, 184, 75, 0.15) 0%, transparent 45%)",
+            "radial-gradient(circle at 82% 20%, rgba(46, 212, 199, 0.25) 0%, transparent 55%), radial-gradient(circle at 18% 85%, rgba(209, 164, 80, 0.15) 0%, transparent 45%)",
         }}
       >
         <div
@@ -37,17 +37,17 @@ export default function OpenGraphImage() {
                 gap: "6px",
                 padding: "12px",
                 borderRadius: "12px",
-                backgroundColor: "#0D1322",
-                border: "1px solid #222C47",
+                backgroundColor: "#0A2326",
+                border: "1px solid #1B4448",
               }}
             >
-              <div style={{ width: "32px", height: "7px", borderRadius: "2px", backgroundColor: "#F2B84B" }} />
-              <div style={{ width: "22px", height: "7px", borderRadius: "2px", backgroundColor: "#EEF1F8" }} />
-              <div style={{ width: "32px", height: "7px", borderRadius: "2px", backgroundColor: "#EEF1F8" }} />
+              <div style={{ width: "32px", height: "7px", borderRadius: "2px", backgroundColor: "#D1A450" }} />
+              <div style={{ width: "22px", height: "7px", borderRadius: "2px", backgroundColor: "#EAF8F6" }} />
+              <div style={{ width: "32px", height: "7px", borderRadius: "2px", backgroundColor: "#EAF8F6" }} />
             </div>
             <div style={{ display: "flex", fontSize: "30px" }}>
-              <span style={{ fontWeight: 700, color: "#EEF1F8" }}>Eliava</span>
-              <span style={{ fontWeight: 300, color: "#9AA6C3" }}>Tech</span>
+              <span style={{ fontWeight: 700, color: "#EAF8F6" }}>Eliava</span>
+              <span style={{ fontWeight: 300, color: "#8DB5B3" }}>Tech</span>
             </div>
           </div>
 
@@ -55,9 +55,9 @@ export default function OpenGraphImage() {
             style={{
               padding: "8px 18px",
               borderRadius: "999px",
-              backgroundColor: "rgba(124, 108, 255, 0.14)",
-              border: "1px solid rgba(124, 108, 255, 0.4)",
-              color: "#9A8DFF",
+              backgroundColor: "rgba(46, 212, 199, 0.14)",
+              border: "1px solid rgba(46, 212, 199, 0.4)",
+              color: "#82ECE4",
               fontSize: "18px",
               fontWeight: 600,
             }}
@@ -70,7 +70,7 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: "64px", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
             Building What&apos;s Next.
           </div>
-          <div style={{ fontSize: "26px", lineHeight: 1.45, color: "#9AA6C3" }}>
+          <div style={{ fontSize: "26px", lineHeight: 1.45, color: "#8DB5B3" }}>
             Websites, software and AI automation that help growing businesses operate smarter.
           </div>
         </div>
@@ -80,14 +80,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #222C47",
+            borderTop: "1px solid #1B4448",
             paddingTop: "24px",
             fontSize: "18px",
-            color: "#9AA6C3",
+            color: "#8DB5B3",
           }}
         >
           <span>Websites. Automation. Software. Support.</span>
-          <span style={{ color: "#F2B84B", fontWeight: 600 }}>eliavatech.com</span>
+          <span style={{ color: "#D1A450", fontWeight: 600 }}>eliavatech.com</span>
         </div>
       </div>
     ),

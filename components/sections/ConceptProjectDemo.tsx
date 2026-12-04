@@ -86,7 +86,7 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
                   aria-label={`Quantity ${n}`}
                   onClick={() => { setQty(n); setOrderPlaced(false); }}
                   className={`h-8 w-8 rounded-pill border text-xs tabular-nums ${
-                    qty === n ? "border-primary bg-primary text-white" : "border-border bg-surface-2 text-text"
+                    qty === n ? "border-primary bg-primary text-on-primary" : "border-border bg-surface-2 text-text"
                   }`}
                 >
                   {n}
@@ -132,7 +132,7 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
               aria-pressed={crmStage === st}
               onClick={() => setCrmStage(st)}
               className={`rounded-input border p-2.5 text-left text-xs font-medium ${
-                crmStage === st ? "border-primary bg-primary text-white" : "border-border bg-surface text-text-muted"
+                crmStage === st ? "border-primary bg-primary text-on-primary" : "border-border bg-surface text-text-muted"
               }`}
             >
               {st}

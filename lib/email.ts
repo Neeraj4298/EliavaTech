@@ -131,18 +131,18 @@ function buildTeamEmailContent(payload: LeadEmailPayload, serviceLabel: string, 
       `Project Scope & Goals:`,
       payload.message,
     ].join("\n"),
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #0b0d14; color: #f3f4f6; border-radius: 12px; border: 1px solid #1f2437;">
+    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #05171A; color: #EAF8F6; border-radius: 12px; border: 1px solid #1B4448;">
       <h2 style="margin: 0 0 16px; font-size: 20px; color: #ffffff;">New Request from ${safeName}</h2>
       <p style="margin: 0 0 6px; font-size: 14px;"><strong>Name:</strong> ${safeName}</p>
-      <p style="margin: 0 0 6px; font-size: 14px;"><strong>Business Email:</strong> <a href="mailto:${safeEmail}" style="color: #8b7ffc;">${safeEmail}</a></p>
+      <p style="margin: 0 0 6px; font-size: 14px;"><strong>Business Email:</strong> <a href="mailto:${safeEmail}" style="color: #2ED4C7;">${safeEmail}</a></p>
       <p style="margin: 0 0 6px; font-size: 14px;"><strong>Phone / WhatsApp:</strong> ${safePhone}</p>
       <p style="margin: 0 0 6px; font-size: 14px;"><strong>Company:</strong> ${safeCompany}</p>
-      <p style="margin: 0 0 6px; font-size: 14px;"><strong>Package / Service:</strong> <span style="color: #f2b84b;">${safeService}</span></p>
+      <p style="margin: 0 0 6px; font-size: 14px;"><strong>Package / Service:</strong> <span style="color: #D1A450;">${safeService}</span></p>
       <p style="margin: 0 0 6px; font-size: 14px;"><strong>Estimated Budget Range:</strong> ${safeBudget}</p>
       <p style="margin: 0 0 16px; font-size: 14px;"><strong>Reference ID:</strong> ${safeLeadId}</p>
-      <div style="padding: 14px; border-radius: 8px; background-color: #121624; border: 1px solid #1f2437;">
-        <p style="margin: 0 0 6px; font-size: 12px; color: #9ca3af;">Project Scope &amp; Goals</p>
-        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #f3f4f6;">${safeMessage}</p>
+      <div style="padding: 14px; border-radius: 8px; background-color: #0A2326; border: 1px solid #1B4448;">
+        <p style="margin: 0 0 6px; font-size: 12px; color: #8DB5B3;">Project Scope &amp; Goals</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #EAF8F6;">${safeMessage}</p>
       </div>
     </div>`,
   };
@@ -177,19 +177,19 @@ function buildUserEmailContent(payload: LeadEmailPayload, serviceLabel: string, 
       `Warm regards,`,
       `The EliavaTech Team`,
     ].join("\n"),
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #0b0d14; color: #f3f4f6; border-radius: 12px; border: 1px solid #1f2437;">
+    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #05171A; color: #EAF8F6; border-radius: 12px; border: 1px solid #1B4448;">
       <h2 style="margin: 0 0 12px; font-size: 20px; color: #ffffff;">Hi ${safeName}, we&rsquo;ve received your request.</h2>
       <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #d1d5db;">
         Thank you for contacting <strong>EliavaTech</strong>. A co-founder is reviewing your project requirements and will reply within <strong>one business day</strong> with a clear scope, timeline, and investment breakdown.
       </p>
-      <div style="padding: 16px; border-radius: 8px; background-color: #121624; border: 1px solid #1f2437; margin-bottom: 16px;">
-        <p style="margin: 0 0 10px; font-size: 12px; color: #8b7ffc; font-weight: 600;">Your Submitted Details</p>
-        <p style="margin: 0 0 6px; font-size: 14px;"><strong>Package / Service:</strong> <span style="color: #f2b84b;">${safeService}</span></p>
+      <div style="padding: 16px; border-radius: 8px; background-color: #0A2326; border: 1px solid #1B4448; margin-bottom: 16px;">
+        <p style="margin: 0 0 10px; font-size: 12px; color: #2ED4C7; font-weight: 600;">Your Submitted Details</p>
+        <p style="margin: 0 0 6px; font-size: 14px;"><strong>Package / Service:</strong> <span style="color: #D1A450;">${safeService}</span></p>
         <p style="margin: 0 0 6px; font-size: 14px;"><strong>Estimated Budget Range:</strong> ${safeBudget}</p>
         <p style="margin: 0; font-size: 14px; line-height: 1.5;"><strong>Project Scope &amp; Goals:</strong><br />${safeMessage}</p>
       </div>
-      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #9ca3af;">
-        Have additional context to share? Simply reply directly to this email or reach us at <a href="mailto:${BUSINESS.email}" style="color: #8b7ffc;">${BUSINESS.email}</a> / <strong>${BUSINESS.phoneDisplay}</strong>.<br /><br />
+      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #8DB5B3;">
+        Have additional context to share? Simply reply directly to this email or reach us at <a href="mailto:${BUSINESS.email}" style="color: #2ED4C7;">${BUSINESS.email}</a> / <strong>${BUSINESS.phoneDisplay}</strong>.<br /><br />
         Warm regards,<br />
         <strong style="color: #ffffff;">The EliavaTech Team</strong>
       </p>

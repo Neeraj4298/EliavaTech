@@ -904,9 +904,9 @@ export function BookingEmbed({ className, prefill }: BookingEmbedProps) {
                             cell.disabled
                               ? "border-transparent bg-transparent text-text-muted/35 cursor-not-allowed"
                               : isSelected
-                              ? "border-primary bg-primary text-white"
+                              ? "border-primary bg-primary text-on-primary"
                               : cell.isToday
-                              ? "border-primary/60 bg-primary/10 text-primary hover:bg-primary hover:text-white"
+                              ? "border-primary/60 bg-primary/10 text-primary hover:bg-primary hover:text-on-primary"
                               : "border-border/70 bg-surface-2/50 text-text hover:border-primary/40 hover:bg-surface-2"
                           )}
                         >

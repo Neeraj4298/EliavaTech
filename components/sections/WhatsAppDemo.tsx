@@ -93,11 +93,11 @@ export function WhatsAppDemo() {
                   <div
                     className={cn(
                       "rounded-card px-4 py-2.5 text-small",
-                      isBot ? "border border-border bg-surface text-text" : "bg-primary text-white"
+                      isBot ? "border border-border bg-surface text-text" : "bg-primary text-on-primary"
                     )}
                   >
                     <p>{msg.text}</p>
-                    <div className={cn("mt-1 flex items-center justify-end gap-1 text-[11px]", isBot ? "text-text-muted" : "text-white/80")}>
+                    <div className={cn("mt-1 flex items-center justify-end gap-1 text-[11px]", isBot ? "text-text-muted" : "text-on-primary/80")}>
                       <span>{msg.time}</span>
                       <CheckCheck strokeWidth={1.5} className="h-3.5 w-3.5" />
                     </div>
