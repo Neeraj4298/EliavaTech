@@ -411,7 +411,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
               <CheckCircle2 strokeWidth={1.5} className="h-6 w-6" />
             </span>
             <div>
-              <p className="font-mono text-xs font-medium text-success">
+              <p className="text-xs font-medium uppercase tracking-wide text-success">
                 Google Calendar &amp; Google Meet Scheduled
               </p>
               <h2 className="font-heading text-xl font-semibold text-text">
@@ -627,7 +627,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
                 }
                 setCalendarOpen(true);
               }}
-              className="inline-flex h-7 items-center gap-1.5 rounded-input border border-primary/40 bg-primary/10 px-2.5 font-mono text-xs font-medium text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Calendar strokeWidth={1.5} className="h-3.5 w-3.5" />
               <span>Full Calendar</span>
@@ -874,7 +874,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
           >
             {morningSlots.length > 0 && (
               <div className="space-y-2">
-                <p className="font-mono text-[11px] text-text-muted">
+                <p className="text-xs font-medium text-text-muted">
                   Morning (IST)
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -909,7 +909,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
                   morningSlots.length > 0 && "pt-3 border-t border-border/60"
                 )}
               >
-                <p className="font-mono text-[11px] text-text-muted">
+                <p className="text-xs font-medium text-text-muted">
                   Afternoon &amp; Evening (IST)
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1019,7 +1019,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
           </p>
         )}
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4 pt-1">
           <p className="text-xs text-text-muted">
             Both you and EliavaTech will receive the Google Calendar invite &amp; Google Meet link.
           </p>
