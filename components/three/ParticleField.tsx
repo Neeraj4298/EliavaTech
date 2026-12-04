@@ -118,7 +118,7 @@ export function ParticleField({
       const cosX = Math.cos(rotX);
       const sinX = Math.sin(rotX);
 
-      ctx.fillStyle = isDark ? "#4A7C7E" : "#7FA8A9";
+      ctx.fillStyle = isDark ? "#8C7A5B" : "#B0A189";
       ctx.shadowBlur = 0;
 
       const halfW = width * 0.5;

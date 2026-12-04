@@ -32,6 +32,15 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative flex min-h-[calc(100svh-4rem)] md:min-h-[calc(100svh-5rem)] items-center overflow-hidden py-12 md:py-20 border-b border-border/70"
     >
+      {/* Subtle corner lighting: soft claret radial glow + faint gold radial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 12% 18%, rgba(122, 31, 51, 0.16) 0%, transparent 52%), radial-gradient(circle at 88% 82%, rgba(214, 174, 94, 0.12) 0%, transparent 50%)",
+        }}
+      />
       <div className="container-max relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         {/* Left Column - Text sits on calm, uncluttered space */}
         <div className="lg:col-span-6 space-y-6 md:space-y-8">

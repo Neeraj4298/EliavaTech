@@ -43,17 +43,17 @@ export function Logo({
   const themeVariables: React.CSSProperties =
     variant === "light"
       ? ({
-          "--gold": "#A66B2E",
-          "--text": "#062C30",
-          "--text-muted": "#4A6B6D",
-          color: "#062C30",
+          "--gold": "#C9972F",
+          "--text": "#1A1510",
+          "--text-muted": "#6B6355",
+          color: "#1A1510",
         } as React.CSSProperties)
       : variant === "dark"
       ? ({
-          "--gold": "#D1A450",
-          "--text": "#EAF8F6",
-          "--text-muted": "#8DB5B3",
-          color: "#EAF8F6",
+          "--gold": "#F2D7A4",
+          "--text": "#F5EFE3",
+          "--text-muted": "#A59D8D",
+          color: "#F5EFE3",
         } as React.CSSProperties)
       : {
           color: "var(--text)",

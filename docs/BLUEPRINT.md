@@ -65,18 +65,19 @@ Define these as CSS variables on `:root` (light) and `[data-theme='dark']`, and 
 
 | Token | Dark theme | Light theme | Use |
 | --- | --- | --- | --- |
-| `--bg` | #05171A | #F4FAFA | Page background |
-| `--surface` | #0A2326 | #FFFFFF | Cards, panels |
-| `--surface-2` | #0F2F33 | #E8F4F3 | Raised or hover surfaces |
-| `--border` | #1B4448 | #CFE3E2 | Dividers, outlines |
-| `--text` | #EAF8F6 | #062C30 | Primary text |
-| `--text-muted` | #8DB5B3 | #4A6B6D | Secondary text |
-| `--primary` | #2ED4C7 | #0B6B6E | Buttons, links, key accents |
-| `--primary-hover` | #82ECE4 | #084F52 | Hover state |
-| `--gold` | #D1A450 | #A66B2E | Rare highlights only |
-| `--success` | #4ADE80 | #0A6E4B | Success states |
-| `--danger` | #F87171 | #B83232 | Errors |
-| `--on-primary` | #062C30 | #FFFFFF | Text on primary fill |
+| `--bg` | #0C0B09 | #FAF7F0 | Page background (obsidian / ivory) |
+| `--surface` | #141210 | #FFFDF9 | Cards, panels |
+| `--surface-2` | #1C1915 | #F2EDE1 | Raised or hover surfaces |
+| `--border` | #2E2A23 | #E3DBC9 | Dividers, outlines |
+| `--text` | #F5EFE3 | #1A1510 | Primary text |
+| `--text-muted` | #A59D8D | #6B6355 | Secondary text |
+| `--primary` | #D6AE5E | #94651A | Aged gold / bronze buttons, links, key accents |
+| `--primary-hover` | #EBCB8A | #7A5213 | Hover state |
+| `--gold` | #F2D7A4 | #C9972F | Champagne metallic highlights |
+| `--accent` | #B4414F | #7A1F33 | Claret secondary accent |
+| `--success` | #86C77A | #2F6B3A | Success states |
+| `--danger` | #F28B82 | #B3261E | Errors |
+| `--on-primary` | #17120A | #FFFFFF | Text on primary fill |
 
 Rules: gold appears at most once or twice per screen. Gradients are subtle (primary to a slightly cooler violet). Text on backgrounds must meet WCAG AA contrast (4.5:1 for body text).
 

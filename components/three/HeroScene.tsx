@@ -162,16 +162,16 @@ function MonogramRig({
     onUpdateOverlays(tokenPositions, layerPositions, width, height);
   });
 
-  const goldColor = isDark ? "#D1A450" : "#A66B2E";
-  const primaryColor = isDark ? "#2ED4C7" : "#0B6B6E";
-  const baseSlabColor = isDark ? "#0F2F33" : "#CFE3E2";
+  const goldColor = isDark ? "#F2D7A4" : "#C9972F";
+  const primaryColor = isDark ? "#D6AE5E" : "#94651A";
+  const baseSlabColor = isDark ? "#1C1915" : "#E3DBC9";
 
   return (
     <group ref={rootGroup}>
       <RoundedBox ref={topSlab} args={[2.6, 0.46, 0.68]} radius={0.12} smoothness={4} position={[0, 0.85, 0]}>
         <meshStandardMaterial
           color={goldColor}
-          emissive={isDark ? "#D1A450" : "#000000"}
+          emissive={isDark ? "#D6AE5E" : "#000000"}
           emissiveIntensity={isDark ? 0.22 : 0}
           roughness={isDark ? 0.25 : 0.32}
           metalness={0.72}
@@ -182,21 +182,21 @@ function MonogramRig({
       <RoundedBox ref={midSlab} args={[1.95, 0.46, 0.68]} radius={0.12} smoothness={4} position={[-0.325, 0, 0]}>
         <meshPhysicalMaterial
           color={primaryColor}
-          emissive={isDark ? "#2ED4C7" : "#000000"}
-          emissiveIntensity={isDark ? 0.28 : 0}
-          roughness={isDark ? 0.18 : 0.25}
-          metalness={0.35}
-          transmission={isDark ? 0.25 : 0.4}
+          emissive={isDark ? "#A66B2E" : "#000000"}
+          emissiveIntensity={isDark ? 0.24 : 0}
+          roughness={isDark ? 0.2 : 0.26}
+          metalness={0.55}
+          transmission={isDark ? 0.18 : 0.3}
           thickness={0.8}
         />
       </RoundedBox>
 
-      {/* Bottom Slab: Full width foundation */}
+      {/* Bottom Slab: Full width obsidian / warm stone foundation */}
       <RoundedBox ref={botSlab} args={[2.6, 0.46, 0.68]} radius={0.12} smoothness={4} position={[0, -0.85, 0]}>
         <meshPhysicalMaterial
           color={baseSlabColor}
-          emissive={isDark ? "#0FA3A8" : "#000000"}
-          emissiveIntensity={isDark ? 0.14 : 0}
+          emissive={isDark ? "#7A1F33" : "#000000"}
+          emissiveIntensity={isDark ? 0.16 : 0}
           roughness={isDark ? 0.24 : 0.28}
           metalness={0.45}
           transmission={0.2}
@@ -357,7 +357,7 @@ export function HeroScene({ active = true }: HeroSceneProps) {
       >
         <ambientLight intensity={isDark ? 0.65 : 1.1} />
         <directionalLight position={[4, 6, 4]} intensity={isDark ? 1.4 : 1.8} />
-        <pointLight position={[-4, -2, 3]} intensity={isDark ? 1.1 : 0.7} color={isDark ? "#2ED4C7" : "#0B6B6E"} />
+        <pointLight position={[-4, -2, 3]} intensity={isDark ? 1.1 : 0.7} color={isDark ? "#D6AE5E" : "#94651A"} />
 
         <Environment resolution={128}>
           <group rotation={[-Math.PI / 4, -0.3, 0]}>
