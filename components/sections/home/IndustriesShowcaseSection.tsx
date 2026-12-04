@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Check,
   ChevronRight,
@@ -12,7 +11,6 @@ import {
   Store,
   Factory,
   Briefcase,
-  ArrowRight,
 } from "lucide-react";
 import { INDUSTRY_ITEMS } from "@/content/navigation";
 import { INDUSTRIES_DATA } from "@/content/industries";
@@ -20,6 +18,7 @@ import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { IndustrySystemDiagram } from "./IndustrySystemDiagram";
 import { cn } from "@/lib/utils";
 
 const INDUSTRY_ICONS: Record<
@@ -37,10 +36,7 @@ const INDUSTRY_ICONS: Record<
 
 export function IndustriesShowcaseSection() {
   const [selectedSlug, setSelectedSlug] = React.useState(INDUSTRY_ITEMS[0].slug);
-  const [activeStep, setActiveStep] = React.useState(0);
-  const [isDiagramPaused, setIsDiagramPaused] = React.useState(false);
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
-  const prefersReducedMotion = useReducedMotion();
 
   const selectedIndex = Math.max(
     0,
@@ -51,21 +47,6 @@ export function IndustriesShowcaseSection() {
     INDUSTRIES_DATA.find((d) => d.slug === activeIndustry.slug) ??
     INDUSTRIES_DATA[0];
   const ActiveIcon = INDUSTRY_ICONS[activeIndustry.slug] ?? Briefcase;
-
-  const workflows = activeDetail.workflowDiagram;
-  const currentFlow = workflows[activeStep] ?? workflows[0];
-
-  React.useEffect(() => {
-    setActiveStep(0);
-  }, [selectedSlug]);
-
-  React.useEffect(() => {
-    if (prefersReducedMotion || isDiagramPaused) return;
-    const timer = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % workflows.length);
-    }, 2800);
-    return () => clearInterval(timer);
-  }, [prefersReducedMotion, isDiagramPaused, workflows.length, selectedSlug]);
 
   const handleKeyDown = (
     e: React.KeyboardEvent<HTMLButtonElement>,
@@ -180,7 +161,7 @@ export function IndustriesShowcaseSection() {
             })}
           </div>
 
-          {/* Right Column: Active Industry Description, 2D Motion Diagram & Enriched Modules */}
+          {/* Right Column: Compact 2-Column Internal Split (Copy + Modules on Left, Bespoke 2D Industry Diagram on Right) */}
           <Card
             key={activeIndustry.slug}
             id={`industry-panel-${activeIndustry.slug}`}
@@ -188,221 +169,69 @@ export function IndustriesShowcaseSection() {
             aria-labelledby={`industry-tab-${activeIndustry.slug}`}
             variant="default"
             padding="lg"
-            className="lg:col-span-7 flex flex-col justify-between space-y-6 hover:border-primary/40"
+            className="lg:col-span-7 hover:border-primary/40"
           >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-3">
-                <p className="inline-flex items-center gap-2 font-mono text-xs font-medium text-primary">
-                  <ActiveIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>Recommended Sector Bundle</span>
-                </p>
-                <span className="font-mono text-xs text-text-muted tabular-nums">
-                  0{selectedIndex + 1} / 0{INDUSTRY_ITEMS.length}
-                </span>
-              </div>
-
-              <h3 className="text-h3">{activeIndustry.title}</h3>
-              <p className="text-body text-text-muted leading-relaxed">
-                {activeDetail.summary}
-              </p>
-            </div>
-
-            {/* 2D Minimal Motion Flow Schematic (Single surface, exact node alignment, no nested box-in-box) */}
-            <div
-              onMouseEnter={() => setIsDiagramPaused(true)}
-              onMouseLeave={() => setIsDiagramPaused(false)}
-              className="rounded-input border border-border bg-surface-2/35 p-5 space-y-5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-text">
-                  <span className="h-2 w-2 rounded-full bg-primary" />
-                  <span>How the automated workflow runs</span>
-                </span>
-                <span className="font-mono text-xs font-medium text-primary tabular-nums">
-                  Step 0{activeStep + 1} of 0{workflows.length}
-                </span>
-              </div>
-
-              {/* Exact-Aligned 2D Horizontal Stepper Track */}
-              <div className="relative pt-1">
-                {/* 2D Connector Line spanning exact center of col 1 (12.5%) to col 4 (87.5%) */}
-                <div
-                  className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[19px] h-[2px] bg-border"
-                  aria-hidden="true"
-                >
-                  <motion.div
-                    className="h-full w-full origin-left bg-primary"
-                    initial={{ scaleX: 0 }}
-                    animate={{
-                      scaleX:
-                        workflows.length > 1
-                          ? activeStep / (workflows.length - 1)
-                          : 1,
-                    }}
-                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  />
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-7 items-stretch">
+              <div className="md:col-span-6 flex flex-col justify-between space-y-5">
+                <div className="space-y-2.5">
+                  <p className="inline-flex items-center gap-2 font-mono text-xs font-medium text-primary">
+                    <ActiveIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <span>Sector Bundle 0{selectedIndex + 1}</span>
+                  </p>
+                  <h3 className="text-h3">{activeIndustry.title}</h3>
+                  <p className="text-small text-text-muted leading-relaxed">
+                    {activeIndustry.summary}
+                  </p>
                 </div>
 
-                {/* 4 Interactive 2D Stage Nodes */}
-                <div className="relative z-10 grid grid-cols-4 gap-2">
-                  {workflows.map((wf, idx) => {
-                    const isCurrent = idx === activeStep;
-                    const isDone = idx < activeStep;
-                    const stageLabels = ["Trigger", "Automation", "Update", "Result"];
-                    return (
-                      <button
-                        key={wf.step}
-                        type="button"
-                        onClick={() => setActiveStep(idx)}
-                        onFocus={() => {
-                          setIsDiagramPaused(true);
-                          setActiveStep(idx);
-                        }}
-                        onBlur={() => setIsDiagramPaused(false)}
-                        className="group flex flex-col items-center text-center focus:outline-none"
+                <div className="space-y-2 border-t border-border pt-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-medium text-text-muted">
+                      Included Systems
+                    </span>
+                    <span className="font-mono text-xs text-primary tabular-nums">
+                      0{activeDetail.bundle.length} Modules
+                    </span>
+                  </div>
+                  <ul className="space-y-2">
+                    {activeDetail.bundle.map((mod, idx) => (
+                      <li
+                        key={mod.item}
+                        className="flex items-center justify-between gap-2 rounded-input border border-border bg-surface-2/35 px-3.5 py-2.5 text-xs font-medium text-text"
                       >
-                        <span
-                          className={cn(
-                            "relative flex h-9 w-9 items-center justify-center rounded-full border font-mono text-xs font-medium tabular-nums transition-all duration-200",
-                            isCurrent
-                              ? "border-primary bg-primary text-white shadow-xs"
-                              : isDone
-                              ? "border-primary bg-surface text-primary"
-                              : "border-border bg-surface text-text-muted group-hover:border-primary/50 group-hover:text-text"
-                          )}
-                        >
-                          {isCurrent && !prefersReducedMotion && (
-                            <motion.span
-                              layoutId="schematic-active-ring"
-                              transition={{
-                                type: "spring",
-                                stiffness: 320,
-                                damping: 28,
-                              }}
-                              className="absolute -inset-1.5 rounded-full border border-primary/40"
-                              aria-hidden="true"
-                            />
-                          )}
-                          {wf.step}
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <Check
+                            strokeWidth={2}
+                            className="h-3.5 w-3.5 text-success shrink-0"
+                          />
+                          <span>{mod.item}</span>
                         </span>
-                        <span
-                          className={cn(
-                            "mt-2 font-mono text-xs transition-colors duration-200",
-                            isCurrent
-                              ? "font-medium text-primary"
-                              : isDone
-                              ? "text-text"
-                              : "text-text-muted"
-                          )}
-                        >
-                          {stageLabels[idx] ?? `Step ${wf.step}`}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Active Stage Readout separated by a clean hairline (No nested box-in-box) */}
-              <div className="border-t border-border pt-4">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={`${activeIndustry.slug}-step-${currentFlow.step}`}
-                    initial={
-                      prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 4 }
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={
-                      prefersReducedMotion
-                        ? { opacity: 1 }
-                        : { opacity: 0, y: -4 }
-                    }
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="grid grid-cols-1 sm:grid-cols-3 gap-4"
-                  >
-                    <div className="space-y-1">
-                      <span className="block font-mono text-xs text-text-muted">
-                        When this happens
-                      </span>
-                      <span className="block text-small font-medium text-text leading-snug">
-                        {currentFlow.trigger}
-                      </span>
-                    </div>
-                    <div className="space-y-1 sm:border-l sm:border-border sm:pl-4">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-primary">
-                        <span>System action</span>
-                        <ArrowRight className="h-3 w-3" />
-                      </span>
-                      <span className="block text-small font-medium text-text leading-snug">
-                        {currentFlow.action}
-                      </span>
-                    </div>
-                    <div className="space-y-1 sm:border-l sm:border-border sm:pl-4">
-                      <span className="block font-mono text-xs text-success">
-                        Business outcome
-                      </span>
-                      <span className="flex items-start gap-1.5 text-small font-medium text-text leading-snug">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-success"
-                          strokeWidth={2}
-                        />
-                        <span>{currentFlow.outcome}</span>
-                      </span>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* Included Modules: 3-Column Complete Cards (Zero text truncation) */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <p className="font-mono text-xs font-medium text-text">
-                  Included Modules
-                </p>
-                <span className="font-mono text-xs text-text-muted tabular-nums">
-                  0{activeDetail.bundle.length} Systems
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {activeDetail.bundle.map((mod, idx) => (
-                  <div
-                    key={mod.item}
-                    className="flex flex-col justify-between rounded-input border border-border bg-surface-2/35 p-4"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-success/10 text-success">
-                          <Check className="h-3 w-3" strokeWidth={2} />
-                        </span>
-                        <span className="font-mono text-xs text-text-muted tabular-nums">
+                        <span className="font-mono text-[11px] text-text-muted tabular-nums shrink-0">
                           0{idx + 1}
                         </span>
-                      </div>
-                      <p className="mt-3 text-small font-semibold text-text leading-snug">
-                        {mod.item}
-                      </p>
-                      <p className="mt-1.5 text-xs text-text-muted leading-relaxed">
-                        {mod.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-            <div className="pt-1 flex flex-wrap items-center gap-3.5">
-              <Button
-                href={activeIndustry.href}
-                variant="primary"
-                size="md"
-                withArrow
-              >
-                Explore {activeIndustry.title}
-              </Button>
-              <Button href="/contact" variant="secondary" size="md">
-                Custom Scope
-              </Button>
+                <div className="pt-1 flex flex-wrap items-center gap-3">
+                  <Button
+                    href={activeIndustry.href}
+                    variant="primary"
+                    size="sm"
+                    withArrow
+                  >
+                    Explore {activeIndustry.title}
+                  </Button>
+                  <Button href="/contact" variant="secondary" size="sm">
+                    Custom Scope
+                  </Button>
+                </div>
+              </div>
+
+              <div className="md:col-span-6 flex">
+                <IndustrySystemDiagram slug={activeIndustry.slug} />
+              </div>
             </div>
           </Card>
         </div>
