@@ -161,7 +161,7 @@ export function IndustriesShowcaseSection() {
             })}
           </div>
 
-          {/* Right Column: Compact 2-Column Internal Split (Copy + Modules on Left, Bespoke 2D Industry Diagram on Right) */}
+          {/* Right Column: Centered 2D Diagram + Compact Header & 3-Pill Module Row */}
           <Card
             key={activeIndustry.slug}
             id={`industry-panel-${activeIndustry.slug}`}
@@ -169,68 +169,65 @@ export function IndustriesShowcaseSection() {
             aria-labelledby={`industry-tab-${activeIndustry.slug}`}
             variant="default"
             padding="lg"
-            className="lg:col-span-7 hover:border-primary/40"
+            className="lg:col-span-7 flex flex-col justify-between space-y-5 hover:border-primary/40"
           >
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-7 items-stretch">
-              <div className="md:col-span-6 flex flex-col justify-between space-y-5">
-                <div className="space-y-2.5">
-                  <p className="inline-flex items-center gap-2 font-mono text-xs font-medium text-primary">
-                    <ActiveIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span>Sector Bundle 0{selectedIndex + 1}</span>
-                  </p>
-                  <h3 className="text-h3">{activeIndustry.title}</h3>
-                  <p className="text-small text-text-muted leading-relaxed">
-                    {activeIndustry.summary}
-                  </p>
-                </div>
-
-                <div className="space-y-2 border-t border-border pt-4">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-medium text-text-muted">
-                      Included Systems
-                    </span>
-                    <span className="font-mono text-xs text-primary tabular-nums">
-                      0{activeDetail.bundle.length} Modules
-                    </span>
-                  </div>
-                  <ul className="space-y-2">
-                    {activeDetail.bundle.map((mod, idx) => (
-                      <li
-                        key={mod.item}
-                        className="flex items-center justify-between gap-2 rounded-input border border-border bg-surface-2/35 px-3.5 py-2.5 text-xs font-medium text-text"
-                      >
-                        <span className="flex items-center gap-2.5 min-w-0">
-                          <Check
-                            strokeWidth={2}
-                            className="h-3.5 w-3.5 text-success shrink-0"
-                          />
-                          <span>{mod.item}</span>
-                        </span>
-                        <span className="font-mono text-[11px] text-text-muted tabular-nums shrink-0">
-                          0{idx + 1}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-1 flex flex-wrap items-center gap-3">
-                  <Button
-                    href={activeIndustry.href}
-                    variant="primary"
-                    size="sm"
-                    withArrow
-                  >
-                    Explore {activeIndustry.title}
-                  </Button>
-                  <Button href="/contact" variant="secondary" size="sm">
-                    Custom Scope
-                  </Button>
-                </div>
+            {/* 1. Compact Header */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-3">
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-medium text-primary">
+                  <ActiveIcon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>Recommended Sector Bundle</span>
+                </p>
+                <span className="font-mono text-xs text-text-muted tabular-nums">
+                  0{selectedIndex + 1} / 0{INDUSTRY_ITEMS.length}
+                </span>
               </div>
 
-              <div className="md:col-span-6 flex">
-                <IndustrySystemDiagram slug={activeIndustry.slug} />
+              <h3 className="text-h3">{activeIndustry.title}</h3>
+              <p className="text-small text-text-muted leading-relaxed">
+                {activeIndustry.summary}
+              </p>
+            </div>
+
+            {/* 2. Centered Larger 2D Industry Product Diagram */}
+            <div className="flex justify-center">
+              <IndustrySystemDiagram slug={activeIndustry.slug} />
+            </div>
+
+            {/* 3. Compact 3-Column Module Pills + Action Buttons */}
+            <div className="space-y-4">
+              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {activeDetail.bundle.map((mod, idx) => (
+                  <li
+                    key={mod.item}
+                    className="flex items-center justify-between gap-2 rounded-input border border-border bg-surface-2/35 px-3.5 py-2.5 text-xs font-medium text-text"
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <Check
+                        strokeWidth={2}
+                        className="h-3.5 w-3.5 text-success shrink-0"
+                      />
+                      <span className="truncate">{mod.item}</span>
+                    </span>
+                    <span className="font-mono text-[11px] text-text-muted tabular-nums shrink-0">
+                      0{idx + 1}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap items-center gap-3.5">
+                <Button
+                  href={activeIndustry.href}
+                  variant="primary"
+                  size="md"
+                  withArrow
+                >
+                  Explore {activeIndustry.title}
+                </Button>
+                <Button href="/contact" variant="secondary" size="md">
+                  Custom Scope
+                </Button>
               </div>
             </div>
           </Card>
