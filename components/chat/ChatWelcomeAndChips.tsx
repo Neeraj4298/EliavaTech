@@ -99,7 +99,7 @@ export function WelcomeSuggestionsGrid({
                     },
                   }
             }
-            className="group flex flex-col items-start gap-2 rounded-card border border-border bg-surface p-3 text-left transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="group flex flex-col items-start gap-2 rounded-card border border-border bg-surface p-3 text-left transition-colors duration-150 hover:border-primary/50 hover:bg-surface-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-input bg-primary/12 text-primary">
               <Icon strokeWidth={1.5} className="h-3.5 w-3.5" />
@@ -148,7 +148,7 @@ export function FollowUpChipsBar({
           disabled={disabled}
           onClick={onOpenQuote}
           variants={reduced ? undefined : { hidden: { opacity: 0, y: 6 }, visible: { opacity: 1, y: 0 } }}
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border border-primary/50 bg-primary/12 px-3 py-1.5 text-xs font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-on-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border border-primary/50 bg-primary/12 px-3 py-1.5 text-xs font-semibold text-primary transition-colors duration-150 hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <MessageSquareCode strokeWidth={1.5} className="h-3 w-3 shrink-0" />
           <span>Get Quote</span>
@@ -162,7 +162,7 @@ export function FollowUpChipsBar({
           disabled={disabled}
           onClick={() => onSelectChip(chip)}
           variants={reduced ? undefined : { hidden: { opacity: 0, y: 6 }, visible: { opacity: 1, y: 0 } }}
-          className="shrink-0 whitespace-nowrap rounded-pill border border-border bg-surface-2 px-3 py-1.5 text-xs text-text-muted transition-all duration-200 hover:border-primary/40 hover:text-text active:scale-95 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="shrink-0 whitespace-nowrap rounded-pill border border-border bg-surface-2 px-3 py-1.5 text-xs text-text-muted transition-colors duration-150 hover:border-primary/40 hover:text-text disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {chip}
         </motion.button>

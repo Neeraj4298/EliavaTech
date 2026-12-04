@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, MessageSquare, X } from "lucide-react";
 import { WhatsAppButton } from "@/components/overlays/WhatsAppButton";
@@ -22,9 +23,11 @@ export function ChatLauncherGroup({
   onToggle,
   launcherRef,
 }: ChatLauncherGroupProps) {
+  const pathname = usePathname();
+  const isContactPage =
+    pathname === "/contact" || pathname?.startsWith("/contact/");
   const reduced = usePrefersReducedMotion();
   const [nudgeVisible, setNudgeVisible] = React.useState(false);
-  const [pulseOnce, setPulseOnce] = React.useState(false);
 
   React.useEffect(() => {
     if (open || typeof window === "undefined") return;
@@ -41,11 +44,10 @@ export function ChatLauncherGroup({
         // Ignore storage error
       }
       setNudgeVisible(true);
-      if (!reduced) setPulseOnce(true);
     }, 8000);
 
     return () => window.clearTimeout(timer);
-  }, [open, reduced]);
+  }, [open]);
 
   const handleLauncherClick = () => {
     setNudgeVisible(false);
@@ -57,11 +59,11 @@ export function ChatLauncherGroup({
       <AnimatePresence>
         {nudgeVisible && !open && (
           <motion.div
-            initial={reduced ? { opacity: 1 } : { opacity: 0, x: 8, scale: 0.96 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, x: 8, scale: 0.96 }}
+            initial={reduced ? { opacity: 1 } : { opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, x: 8 }}
             transition={{ duration: MOTION_DURATION.base, ease: EASE_STANDARD }}
-            className="glass-surface mb-2 flex items-center gap-2 rounded-pill border border-border px-3.5 py-2 text-xs font-medium text-text shadow-[var(--shadow-card-hover)]"
+            className="mb-1.5 flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-medium text-text"
           >
             <button
               type="button"
@@ -85,66 +87,67 @@ export function ChatLauncherGroup({
         )}
       </AnimatePresence>
 
-      {/* Theme-matched vertical pill dock housing Call + WhatsApp + AI Assistant */}
-      <div className="glass-surface flex flex-col items-center gap-1.5 p-1.5 md:gap-2.5 md:p-2 rounded-full border border-border shadow-[var(--shadow-card-hover)]">
-        <div className={cn(open && "hidden sm:block")}>
-          <Tooltip content={`Call us (${BUSINESS.phoneDisplay})`} placement="left">
-            <a
-              href={`tel:${BUSINESS.phoneE164}`}
-              aria-label={`Call EliavaTech (${BUSINESS.phoneDisplay})`}
-              className="inline-flex h-9 w-9 md:h-12 md:w-12 items-center justify-center rounded-full border border-primary/25 bg-primary/12 text-primary transition-all duration-200 hover:scale-105 hover:border-primary hover:bg-primary hover:text-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-            >
-              <Phone strokeWidth={1.75} className="h-4 w-4 md:h-5 md:w-5" />
-            </a>
-          </Tooltip>
-        </div>
+      {/* Three separate 44px circular buttons stacked vertically with gap-2 */}
+      <div className="flex flex-col items-center gap-2">
+        {!isContactPage && (
+          <div className={cn(open && "hidden sm:block")}>
+            <Tooltip content="Call us" placement="left">
+              <a
+                href={`tel:${BUSINESS.phoneE164}`}
+                aria-label={`Call us (${BUSINESS.phoneDisplay})`}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-text transition-colors duration-150 hover:border-text-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              >
+                <Phone strokeWidth={1.75} className="h-5 w-5" />
+              </a>
+            </Tooltip>
+          </div>
+        )}
 
-        <div className={cn(open && "hidden sm:block")}>
-          <WhatsAppButton variant="floating" />
-        </div>
+        {!isContactPage && (
+          <div className={cn(open && "hidden sm:block")}>
+            <WhatsAppButton variant="floating" />
+          </div>
+        )}
 
-        <div className="relative">
-          {pulseOnce && !reduced && !open && (
-            <motion.span
-              aria-hidden="true"
-              initial={{ scale: 1, opacity: 0.55 }}
-              animate={{ scale: 1.55, opacity: 0 }}
-              transition={{ duration: 0.85, ease: EASE_STANDARD }}
-              onAnimationComplete={() => setPulseOnce(false)}
-              className="pointer-events-none absolute inset-0 rounded-full border-2 border-primary"
-            />
-          )}
-
+        <Tooltip
+          content={open ? "Close assistant" : "Ask our assistant"}
+          placement="left"
+        >
           <button
             ref={launcherRef}
             type="button"
             onClick={handleLauncherClick}
             aria-expanded={open}
             aria-haspopup="dialog"
-            aria-label={open ? "Close EliavaTech assistant" : "Open EliavaTech assistant"}
-            style={{ backgroundImage: "var(--gradient-primary)" }}
-            className="relative inline-flex h-9 w-9 md:h-12 md:w-12 items-center justify-center rounded-full text-white shadow-[var(--glow-primary)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            aria-label={
+              open ? "Close EliavaTech assistant" : "Ask our assistant"
+            }
+            className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary text-on-primary transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
-            <span className="relative flex h-4 w-4 md:h-5 md:w-5 items-center justify-center">
+            <span className="relative flex h-5 w-5 items-center justify-center">
               <MessageSquare
                 strokeWidth={1.75}
                 className={cn(
-                  "absolute h-4 w-4 md:h-5 md:w-5 text-white transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                  open ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+                  "absolute h-5 w-5 text-on-primary transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  open
+                    ? "rotate-90 scale-0 opacity-0"
+                    : "rotate-0 scale-100 opacity-100"
                 )}
                 aria-hidden="true"
               />
               <X
                 strokeWidth={1.75}
                 className={cn(
-                  "absolute h-4 w-4 md:h-5 md:w-5 text-white transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                  open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"
+                  "absolute h-5 w-5 text-on-primary transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  open
+                    ? "rotate-0 scale-100 opacity-100"
+                    : "-rotate-90 scale-0 opacity-0"
                 )}
                 aria-hidden="true"
               />
             </span>
           </button>
-        </div>
+        </Tooltip>
       </div>
     </div>
   );

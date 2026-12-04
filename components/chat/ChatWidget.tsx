@@ -334,7 +334,7 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
       aria-modal={isFloating ? "true" : undefined}
       aria-label="EliavaTech AI Assistant"
       className={cn(
-        "glass-surface flex flex-col overflow-hidden overscroll-contain border border-border text-text shadow-[var(--shadow-card-hover)]",
+        "flex flex-col overflow-hidden overscroll-contain border border-border bg-surface text-text",
         mode === "full"
           ? "w-full h-[540px] rounded-card"
           : "w-full h-[85dvh] max-h-[85dvh] rounded-t-card rounded-b-none pb-[env(safe-area-inset-bottom)] sm:w-[400px] sm:h-[580px] sm:max-h-[calc(100dvh-120px)] sm:rounded-card sm:pb-0",
@@ -403,7 +403,7 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
               <span
                 aria-live="polite"
                 className={cn(
-                  "font-mono text-[11px]",
+                  "text-[11px] tabular-nums",
                   input.length >= MAX_CHAT_MESSAGE_LENGTH
                     ? "text-danger"
                     : "text-text-muted"
@@ -418,9 +418,9 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
               disabled={!canSend}
               aria-label="Send message"
               className={cn(
-                "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 canSend
-                  ? "bg-primary text-white shadow-[var(--glow-primary)] hover:bg-primary-hover hover:scale-105 active:scale-95"
+                  ? "bg-primary text-white hover:bg-primary-hover"
                   : "border border-primary/35 bg-primary/15 text-primary cursor-not-allowed"
               )}
             >

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { SERVICE_OPTIONS } from "@/lib/contact-schema";
 import { trackBookingClick, trackFormSubmission } from "@/lib/analytics";
+import { usePrefersReducedMotion } from "@/lib/motion";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
@@ -30,10 +31,20 @@ import {
 import { cn } from "@/lib/utils";
 
 const BOOKING_TURNSTILE_ID = "google-calendar-booking-turnstile";
-const DAYS_PER_PAGE = 6;
+const DAYS_PER_PAGE = 7;
+
+const BOOKING_STEPS = [
+  { step: 1, title: "Pick a time" },
+  { step: 2, title: "Your details" },
+] as const;
 
 export interface BookingEmbedProps {
   className?: string;
+  prefill?: {
+    name?: string;
+    email?: string;
+    service?: string;
+  };
 }
 
 interface DayOption {
@@ -205,9 +216,11 @@ function buildCalendarMonthGrid(
   return { monthTitle, leadingEmptyCount, cells };
 }
 
-export function BookingEmbed({ className }: BookingEmbedProps) {
+export function BookingEmbed({ className, prefill }: BookingEmbedProps) {
+  const reduced = usePrefersReducedMotion();
   const todayIst = React.useMemo(() => getTodayIstInfo(), []);
   const days = React.useMemo(() => buildUpcomingBusinessDays(30), []);
+  const [step, setStep] = React.useState<1 | 2>(1);
   const [dayPage, setDayPage] = React.useState(0);
   const [selectedDate, setSelectedDate] = React.useState<string>(
     () => days[0]?.dateStr ?? ""
@@ -223,12 +236,20 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
   const [slotsError, setSlotsError] = React.useState<string | null>(null);
   const [selectedSlotTime, setSelectedSlotTime] = React.useState<string>("");
 
-  const [name, setName] = React.useState("");
-  const [email, setEmail] = React.useState("");
+  const [name, setName] = React.useState(() => prefill?.name ?? "");
+  const [email, setEmail] = React.useState(() => prefill?.email ?? "");
   const [phone, setPhone] = React.useState("");
-  const [service, setService] = React.useState("web-development");
+  const [service, setService] = React.useState(() =>
+    prefill?.service && SERVICE_OPTIONS.some((o) => o.value === prefill.service)
+      ? prefill.service
+      : "web-development"
+  );
   const [notes, setNotes] = React.useState("");
   const [turnstileToken, setTurnstileToken] = React.useState("");
+  const [fieldErrors, setFieldErrors] = React.useState<{
+    name?: string;
+    email?: string;
+  }>({});
 
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
@@ -236,6 +257,19 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
     null
   );
   const [copiedMeet, setCopiedMeet] = React.useState(false);
+
+  const stepHeadingRef = React.useRef<HTMLHeadingElement | null>(null);
+  const nameInputRef = React.useRef<HTMLInputElement | null>(null);
+  const emailInputRef = React.useRef<HTMLInputElement | null>(null);
+  const didMountRef = React.useRef(false);
+
+  React.useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    stepHeadingRef.current?.focus();
+  }, [step]);
 
   const fetchSlotsForDate = React.useCallback(async (dateStr: string) => {
     if (!dateStr) return;
@@ -256,16 +290,18 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
           data?.error || "Could not load available slots for this date."
         );
         setSlots([]);
+        setSelectedSlotTime("");
       } else {
         const list = data.slots ?? [];
         setSlots(list);
         setSlotsError(null);
-        const firstFree = list.find((s) => s.available);
-        setSelectedSlotTime(firstFree ? firstFree.time : "");
+        // Do NOT auto-select the first free slot; keep choice deliberate.
+        setSelectedSlotTime("");
       }
     } catch {
       setSlotsError("Network error while checking calendar availability.");
       setSlots([]);
+      setSelectedSlotTime("");
     } finally {
       setLoadingSlots(false);
     }
@@ -308,9 +344,28 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
     if (isSubmitting) return;
     if (!selectedDate || !selectedSlotTime) {
       setSubmitError("Please select an available date and 30-minute time slot.");
+      setStep(1);
       return;
     }
 
+    const nextFieldErrors: { name?: string; email?: string } = {};
+    if (name.trim().length < 2) {
+      nextFieldErrors.name = "Please enter your name (at least 2 characters).";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextFieldErrors.email = "Please enter a valid email address.";
+    }
+    if (nextFieldErrors.name || nextFieldErrors.email) {
+      setFieldErrors(nextFieldErrors);
+      if (nextFieldErrors.name) {
+        nameInputRef.current?.focus();
+      } else {
+        emailInputRef.current?.focus();
+      }
+      return;
+    }
+
+    setFieldErrors({});
     setSubmitError(null);
     setIsSubmitting(true);
 
@@ -356,7 +411,9 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
         setTurnstileToken("");
         resetTurnstileWidget(BOOKING_TURNSTILE_ID);
         if (res.status === 409) {
-          fetchSlotsForDate(selectedDate);
+          setSelectedSlotTime("");
+          setStep(1);
+          void fetchSlotsForDate(selectedDate);
         }
         setIsSubmitting(false);
         return;
@@ -401,7 +458,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
   if (confirmed) {
     return (
       <Card
-        variant="elevated"
+        variant="default"
         padding="lg"
         className={cn("border-success/50 space-y-5", className)}
       >
@@ -427,36 +484,43 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
             leftIcon={<RotateCcw strokeWidth={1.5} className="h-3.5 w-3.5" />}
             onClick={() => {
               setConfirmed(null);
-              fetchSlotsForDate(selectedDate);
+              setStep(1);
+              void fetchSlotsForDate(selectedDate);
             }}
           >
             Book Another
           </Button>
         </div>
 
-        <div className="rounded-input border border-border bg-surface p-4 space-y-2.5 text-small">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-text-muted">Date &amp; Time (IST):</span>
-            <span className="font-mono font-semibold text-text">
-              {confirmed.formattedDate}, {confirmed.formattedTimeIst}
+        <div className="divide-y divide-border/60 border-b border-border/60 text-small">
+          <div className="flex flex-wrap items-center justify-between gap-2 py-3">
+            <span className="text-text-muted">Date</span>
+            <span className="font-medium tabular-nums text-text">
+              {confirmed.formattedDate}
             </span>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-text-muted">Attendee:</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 py-3">
+            <span className="text-text-muted">Time (IST)</span>
+            <span className="font-medium tabular-nums text-text">
+              {confirmed.formattedTimeIst}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 py-3">
+            <span className="text-text-muted">Attendee</span>
             <span className="font-medium text-text">
               {confirmed.name} ({confirmed.email})
             </span>
           </div>
           {confirmed.meetLink && (
-            <div className="pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-primary">
+            <div className="flex flex-wrap items-center justify-between gap-2 py-3">
+              <span className="inline-flex items-center gap-1.5 text-xs text-primary">
                 <Video strokeWidth={1.5} className="h-4 w-4" />
                 <span>{confirmed.meetLink}</span>
               </span>
               <button
                 type="button"
                 onClick={() => handleCopyMeetLink(confirmed.meetLink!)}
-                className="inline-flex items-center gap-1 rounded-pill border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-text hover:border-primary/50"
+                className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-text hover:border-primary/50"
               >
                 {copiedMeet ? (
                   <>
@@ -586,118 +650,149 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
     (s) => Number(s.time.split(":")[0]) >= 12
   );
 
+  const currentStepMeta = BOOKING_STEPS[step - 1];
+
   return (
     <Card variant="default" padding="lg" className={cn("space-y-6", className)}>
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <Calendar strokeWidth={1.5} className="h-4 w-4 text-primary shrink-0" />
-            <h2 className="font-heading text-xl font-semibold text-text">
-              Schedule a 30-Minute Discovery Call
-            </h2>
-          </div>
-          <p className="text-xs text-text-muted">
-            Live availability from EliavaTech&apos;s Google Calendar with an instant Google Meet link
+      {/* Progress Header & Title */}
+      <div className="space-y-3 border-b border-border pb-4">
+        <div className="flex items-center justify-between gap-2">
+          <p
+            aria-live="polite"
+            className="text-xs font-medium text-text-muted tabular-nums"
+          >
+            Step {step} of 2
+          </p>
+          <p className="text-xs font-medium text-text">
+            {currentStepMeta.title}
           </p>
         </div>
+        <div aria-hidden="true" className="grid grid-cols-2 gap-1.5">
+          {BOOKING_STEPS.map((s) => (
+            <span
+              key={s.step}
+              className={cn(
+                "h-1 rounded-full transition-colors duration-150",
+                step >= s.step ? "bg-primary" : "bg-border"
+              )}
+            />
+          ))}
+        </div>
 
-        <span className="inline-flex self-start sm:self-center shrink-0 items-center gap-1.5 rounded-pill border border-border bg-surface-2 px-3 py-1 font-mono text-xs text-text-muted">
-          <Video strokeWidth={1.5} className="h-3.5 w-3.5 text-primary" />
-          <span>30 min Google Meet (IST)</span>
-        </span>
+        <div className="pt-1 space-y-1">
+          <h2
+            ref={stepHeadingRef}
+            tabIndex={-1}
+            className="font-heading text-xl font-semibold text-text focus:outline-none"
+          >
+            Book a 30-minute discovery call
+          </h2>
+          <p className="text-small text-text-muted">
+            Google Meet · IST (UTC+5:30) · 30 minutes
+          </p>
+        </div>
       </div>
 
-      {/* Step 1: Single-Row 6-Day Date Strip with Week Navigation & Full Calendar Popup */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-heading text-small font-semibold text-text">
-            Select a Date
-          </span>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                if (selectedDate) {
-                  const [y, m] = selectedDate.split("-").map(Number);
-                  if (y && m) {
-                    setViewYear(y);
-                    setViewMonth0(m - 1);
+      {/* STEP 1: Pick a time */}
+      <motion.fieldset
+        key="booking-step-1"
+        initial={false}
+        animate={{ opacity: step === 1 ? 1 : 0 }}
+        transition={{ duration: reduced ? 0 : 0.15 }}
+        className={cn("space-y-6 border-0 p-0 m-0", step !== 1 && "hidden")}
+      >
+        <legend className="sr-only">Pick a time</legend>
+
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-small font-medium text-text">
+              Select a date
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (selectedDate) {
+                    const [y, m] = selectedDate.split("-").map(Number);
+                    if (y && m) {
+                      setViewYear(y);
+                      setViewMonth0(m - 1);
+                    }
                   }
+                  setCalendarOpen(true);
+                }}
+                className="text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+              >
+                Full calendar
+              </button>
+              <button
+                type="button"
+                onClick={() => setDayPage((p) => Math.max(0, p - 1))}
+                disabled={dayPage === 0}
+                aria-label="Previous dates"
+                className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted transition-colors hover:border-text-muted/50 hover:text-text disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <ChevronLeft strokeWidth={1.5} className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setDayPage((p) => Math.min(totalPages - 1, p + 1))
                 }
-                setCalendarOpen(true);
-              }}
-              className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-2.5 text-xs font-medium text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <Calendar strokeWidth={1.5} className="h-3.5 w-3.5" />
-              <span>Full Calendar</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setDayPage((p) => Math.max(0, p - 1))}
-              disabled={dayPage === 0}
-              aria-label="Previous dates"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-input border border-border bg-surface text-text-muted transition-colors hover:border-primary/40 hover:text-text disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <ChevronLeft strokeWidth={1.5} className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setDayPage((p) => Math.min(totalPages - 1, p + 1))}
-              disabled={dayPage >= totalPages - 1}
-              aria-label="Next dates"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-input border border-border bg-surface text-text-muted transition-colors hover:border-primary/40 hover:text-text disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <ChevronRight strokeWidth={1.5} className="h-4 w-4" />
-            </button>
+                disabled={dayPage >= totalPages - 1}
+                aria-label="Next dates"
+                className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted transition-colors hover:border-text-muted/50 hover:text-text disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <ChevronRight strokeWidth={1.5} className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            role="radiogroup"
+            aria-label="Available consultation dates"
+            className="flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 sm:grid sm:grid-cols-7 sm:overflow-visible sm:pb-0"
+          >
+            {visibleDays.map((day) => {
+              const active = day.dateStr === selectedDate;
+              return (
+                <button
+                  key={day.dateStr}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => handleSelectDate(day.dateStr)}
+                  className={cn(
+                    "snap-start shrink-0 min-w-[68px] sm:min-w-0 flex flex-col items-center justify-center rounded-lg border py-2.5 px-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    active
+                      ? "border-primary bg-primary text-on-primary"
+                      : "border-border bg-surface text-text hover:border-text-muted/50"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "text-[11px]",
+                      active ? "text-on-primary/85" : "text-text-muted"
+                    )}
+                  >
+                    {day.weekdayShort}
+                  </span>
+                  <span className="font-heading text-lg font-semibold tabular-nums leading-snug">
+                    {day.dayNumber}
+                  </span>
+                  <span
+                    className={cn(
+                      "text-[11px]",
+                      active ? "text-on-primary/85" : "text-text-muted"
+                    )}
+                  >
+                    {day.monthShort}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
-
-        <div
-          role="radiogroup"
-          aria-label="Available consultation dates"
-          className="grid grid-cols-3 sm:grid-cols-6 gap-2"
-        >
-          {visibleDays.map((day) => {
-            const active = day.dateStr === selectedDate;
-            return (
-              <button
-                key={day.dateStr}
-                type="button"
-                role="radio"
-                aria-checked={active}
-                onClick={() => handleSelectDate(day.dateStr)}
-                className={cn(
-                  "flex flex-col items-center justify-center rounded-input border py-2.5 px-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                  active
-                    ? "border-primary bg-primary text-white shadow-xs"
-                    : "border-border bg-surface-2/50 text-text hover:border-primary/40 hover:bg-surface-2"
-                )}
-              >
-                <span
-                  className={cn(
-                    "font-mono text-[11px]",
-                    active ? "text-white/85" : "text-text-muted"
-                  )}
-                >
-                  {day.weekdayShort}
-                </span>
-                <span className="font-heading text-lg font-semibold tabular-nums leading-snug">
-                  {day.dayNumber}
-                </span>
-                <span
-                  className={cn(
-                    "font-mono text-[11px]",
-                    active ? "text-white/85" : "text-text-muted"
-                  )}
-                >
-                  {day.monthShort}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
 
       {/* Full Month Calendar Screen Popup Modal */}
       {calendarOpen &&
@@ -715,7 +810,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm rounded-card border border-border bg-surface p-5 text-text shadow-[var(--shadow-card-hover)] space-y-4"
+              className="w-full max-w-sm rounded-card border border-border bg-surface p-5 text-text space-y-4"
             >
               <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
                 <div className="flex items-center gap-2 overflow-hidden">
@@ -764,7 +859,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-7 gap-1 text-center font-mono text-[11px] text-text-muted">
+              <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-text-muted">
                 {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((w) => (
                   <span key={w} className="py-1">
                     {w}
@@ -805,11 +900,11 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
                           aria-label={cell.dateStr}
                           aria-pressed={isSelected}
                           className={cn(
-                            "relative flex h-[36px] w-full items-center justify-center rounded-input border font-mono text-xs font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                            "relative flex h-[36px] w-full items-center justify-center rounded-input border text-xs font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                             cell.disabled
                               ? "border-transparent bg-transparent text-text-muted/35 cursor-not-allowed"
                               : isSelected
-                              ? "border-primary bg-primary text-white shadow-xs"
+                              ? "border-primary bg-primary text-white"
                               : cell.isToday
                               ? "border-primary/60 bg-primary/10 text-primary hover:bg-primary hover:text-white"
                               : "border-border/70 bg-surface-2/50 text-text hover:border-primary/40 hover:bg-surface-2"
@@ -824,13 +919,13 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
               </motion.div>
 
               <div className="flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
-                <span className="font-mono text-text-muted">
+                <span className="text-text-muted">
                   Monday to Saturday, past dates disabled
                 </span>
                 <button
                   type="button"
                   onClick={() => setCalendarOpen(false)}
-                  className="rounded-input border border-border bg-surface-2 px-3 py-1.5 font-mono text-xs font-medium text-text hover:border-primary/40"
+                  className="rounded-input border border-border bg-surface-2 px-3 py-1.5 text-xs font-medium text-text hover:border-primary/40"
                 >
                   Done
                 </button>
@@ -840,178 +935,104 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
           document.body
         )}
 
-      {/* Step 2: Grouped Single-Line 30-Minute Time Slots */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-heading text-small font-semibold text-text">
-            Available 30-Minute Slots
-          </span>
-          {selectedDayObj && (
-            <span className="font-mono text-xs text-primary">
-              {selectedDayObj.fullLabel} ({availableSlots.length} open)
+        {/* Step 1: Flat 30-Minute Time Slots Grid (No outer bordered box) */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-small font-medium text-text">
+              Available 30-minute slots
             </span>
-          )}
-        </div>
-
-        {loadingSlots ? (
-          <div className="flex items-center justify-center gap-2 rounded-input border border-border bg-surface-2/40 py-8 text-xs text-text-muted">
-            <Loader2 strokeWidth={1.5} className="h-4 w-4 animate-spin text-primary" />
-            <span>Checking free slots on EliavaTech&apos;s Google Calendar</span>
-          </div>
-        ) : slotsError ? (
-          <div className="rounded-input border border-danger/40 bg-danger/10 p-4 text-xs text-danger">
-            {slotsError}
-          </div>
-        ) : availableSlots.length === 0 ? (
-          <div className="rounded-input border border-border bg-surface-2/40 p-5 text-center text-xs text-text-muted">
-            No free slots remaining for this date. Please select another day above.
-          </div>
-        ) : (
-          <div
-            role="radiogroup"
-            aria-label="Available 30-minute time slots in IST"
-            className="space-y-3.5 rounded-input border border-border bg-surface-2/30 p-3.5"
-          >
-            {morningSlots.length > 0 && (
-              <div className="space-y-2">
-                <p className="text-xs font-medium text-text-muted">
-                  Morning (IST)
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {morningSlots.map((slot) => {
-                    const isSelected = slot.time === selectedSlotTime;
-                    return (
-                      <button
-                        key={slot.time}
-                        type="button"
-                        role="radio"
-                        aria-checked={isSelected}
-                        onClick={() => setSelectedSlotTime(slot.time)}
-                        className={cn(
-                          "inline-flex h-9 items-center justify-center rounded-input border px-3 font-mono text-xs font-medium tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                          isSelected
-                            ? "border-primary bg-primary text-white shadow-xs"
-                            : "border-border bg-surface text-text hover:border-primary/40 hover:bg-surface-2"
-                        )}
-                      >
-                        {slot.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {afternoonSlots.length > 0 && (
-              <div
-                className={cn(
-                  "space-y-2",
-                  morningSlots.length > 0 && "pt-3 border-t border-border/60"
-                )}
-              >
-                <p className="text-xs font-medium text-text-muted">
-                  Afternoon &amp; Evening (IST)
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {afternoonSlots.map((slot) => {
-                    const isSelected = slot.time === selectedSlotTime;
-                    return (
-                      <button
-                        key={slot.time}
-                        type="button"
-                        role="radio"
-                        aria-checked={isSelected}
-                        onClick={() => setSelectedSlotTime(slot.time)}
-                        className={cn(
-                          "inline-flex h-9 items-center justify-center rounded-input border px-3 font-mono text-xs font-medium tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                          isSelected
-                            ? "border-primary bg-primary text-white shadow-xs"
-                            : "border-border bg-surface text-text hover:border-primary/40 hover:bg-surface-2"
-                        )}
-                      >
-                        {slot.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Step 3: Attendee Form */}
-      <form
-        onSubmit={handleBookingSubmit}
-        className="space-y-4 border-t border-border pt-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-input border border-border bg-surface-2/50 px-3.5 py-2.5 text-xs">
-          <span className="font-heading font-semibold text-text">
-            Attendee Details
-          </span>
-          {selectedDayObj && selectedSlotObj ? (
-            <span className="inline-flex items-center gap-1.5 font-mono text-primary">
-              <CheckCircle2 strokeWidth={1.5} className="h-3.5 w-3.5 text-success shrink-0" />
-              <span>
-                {selectedDayObj.fullLabel}, {selectedSlotObj.label} IST (30 min)
-              </span>
+            <span className="text-xs tabular-nums text-text-muted">
+              {availableSlots.length} {availableSlots.length === 1 ? "slot" : "slots"} open
             </span>
+          </div>
+
+          {loadingSlots ? (
+            <div className="flex items-center justify-center gap-2 py-8 text-xs text-text-muted">
+              <Loader2 strokeWidth={1.5} className="h-4 w-4 animate-spin text-primary" />
+              <span>Checking free slots on EliavaTech&apos;s Google Calendar</span>
+            </div>
+          ) : slotsError ? (
+            <div role="alert" className="rounded-lg border border-danger/40 bg-danger/10 p-4 text-xs text-danger">
+              {slotsError}
+            </div>
+          ) : availableSlots.length === 0 ? (
+            <div className="py-6 text-center text-small text-text-muted">
+              No slots for this day, try another date
+            </div>
           ) : (
-            <span className="font-mono text-text-muted">
-              Select a date and time slot above
-            </span>
+            <div
+              role="radiogroup"
+              aria-label="Available 30-minute time slots in IST"
+              className="space-y-4"
+            >
+              {morningSlots.length > 0 && (
+                <div className="space-y-2">
+                  <p className="text-xs font-medium text-text-muted">
+                    Morning
+                  </p>
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                    {morningSlots.map((slot) => {
+                      const isSelected = slot.time === selectedSlotTime;
+                      return (
+                        <button
+                          key={slot.time}
+                          type="button"
+                          role="radio"
+                          aria-checked={isSelected}
+                          onClick={() => {
+                            setSelectedSlotTime(slot.time);
+                            setSubmitError(null);
+                          }}
+                          className={cn(
+                            "inline-flex h-11 items-center justify-center rounded-lg border px-2.5 text-xs font-medium tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                            isSelected
+                              ? "border-primary bg-primary text-on-primary"
+                              : "border-border bg-surface text-text hover:border-text-muted/50"
+                          )}
+                        >
+                          {slot.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {afternoonSlots.length > 0 && (
+                <div className="space-y-2">
+                  <p className="text-xs font-medium text-text-muted">
+                    Afternoon
+                  </p>
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                    {afternoonSlots.map((slot) => {
+                      const isSelected = slot.time === selectedSlotTime;
+                      return (
+                        <button
+                          key={slot.time}
+                          type="button"
+                          role="radio"
+                          aria-checked={isSelected}
+                          onClick={() => {
+                            setSelectedSlotTime(slot.time);
+                            setSubmitError(null);
+                          }}
+                          className={cn(
+                            "inline-flex h-11 items-center justify-center rounded-lg border px-2.5 text-xs font-medium tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                            isSelected
+                              ? "border-primary bg-primary text-on-primary"
+                              : "border-border bg-surface text-text hover:border-text-muted/50"
+                          )}
+                        >
+                          {slot.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           )}
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input
-            label="Your Name"
-            required
-            autoComplete="name"
-            placeholder="Aarav Sharma"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-          <Input
-            label="Business Email (for Meet Invite)"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="aarav@company.in"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input
-            label="Phone / WhatsApp (Optional)"
-            type="tel"
-            autoComplete="tel"
-            placeholder="+91 98765 43210"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
-          <Select
-            label="Discussion Topic"
-            value={service}
-            onChange={(e) => setService(e.target.value)}
-            options={[...SERVICE_OPTIONS]}
-          />
-        </div>
-
-        <Textarea
-          label="Agenda or Project Notes (Optional)"
-          rows={2}
-          placeholder="Topics or questions you would like to cover on the call"
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-        />
-
-        <TurnstileWidget
-          id={BOOKING_TURNSTILE_ID}
-          onToken={setTurnstileToken}
-        />
 
         {submitError && (
           <p role="alert" className="text-xs text-danger">
@@ -1019,22 +1040,149 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
           </p>
         )}
 
-        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4 pt-1">
-          <p className="text-xs text-text-muted">
-            Both you and EliavaTech will receive the Google Calendar invite &amp; Google Meet link.
-          </p>
+        <div className="flex justify-end pt-1">
           <Button
-            type="submit"
+            type="button"
             variant="primary"
             size="md"
-            isLoading={isSubmitting}
-            disabled={!selectedDate || !selectedSlotTime || isSubmitting}
-            leftIcon={<Video strokeWidth={1.5} className="h-4 w-4" />}
-            className="shrink-0 whitespace-nowrap"
+            disabled={!selectedDate || !selectedSlotTime}
+            withArrow
+            className="w-full sm:w-auto whitespace-nowrap"
+            onClick={() => {
+              setSubmitError(null);
+              setStep(2);
+            }}
           >
-            Schedule Google Meet
+            Continue
           </Button>
         </div>
+      </motion.fieldset>
+
+      {/* STEP 2: Your details */}
+      <form
+        onSubmit={handleBookingSubmit}
+        noValidate
+        className={cn(step !== 2 && "hidden")}
+      >
+        <motion.fieldset
+          key="booking-step-2"
+          initial={false}
+          animate={{ opacity: step === 2 ? 1 : 0 }}
+          transition={{ duration: reduced ? 0 : 0.15 }}
+          className="space-y-5 border-0 p-0 m-0"
+        >
+          <legend className="sr-only">Your details</legend>
+
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-surface-2/50 px-3.5 py-2.5 text-small">
+            <span className="inline-flex items-center gap-2 font-medium tabular-nums text-text">
+              <Calendar strokeWidth={1.5} className="h-4 w-4 text-primary shrink-0" />
+              <span>
+                {selectedDayObj?.fullLabel} · {selectedSlotObj?.label} IST
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="shrink-0 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+            >
+              Change
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Input
+              ref={nameInputRef}
+              label="Your Name"
+              required
+              autoComplete="name"
+              placeholder="Full name"
+              value={name}
+              error={fieldErrors.name}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (fieldErrors.name) {
+                  setFieldErrors((prev) => ({ ...prev, name: undefined }));
+                }
+              }}
+            />
+            <Input
+              ref={emailInputRef}
+              label="Business Email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="name@company.com"
+              helperText="Your Google Meet invite will be sent here"
+              value={email}
+              error={fieldErrors.email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (fieldErrors.email) {
+                  setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                }
+              }}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Input
+              label="Phone / WhatsApp (Optional)"
+              type="tel"
+              autoComplete="tel"
+              placeholder="+91"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
+            <Select
+              label="Topic"
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+              options={[...SERVICE_OPTIONS]}
+            />
+          </div>
+
+          <Textarea
+            label="Notes (Optional)"
+            rows={4}
+            placeholder="Topics or questions you would like to cover"
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+          />
+
+          <TurnstileWidget
+            id={BOOKING_TURNSTILE_ID}
+            onToken={setTurnstileToken}
+          />
+
+          {submitError && (
+            <p role="alert" className="text-xs text-danger">
+              {submitError}
+            </p>
+          )}
+
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="md"
+              className="w-full sm:w-auto"
+              onClick={() => setStep(1)}
+            >
+              Back
+            </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              isLoading={isSubmitting}
+              disabled={!selectedDate || !selectedSlotTime || isSubmitting}
+              leftIcon={<Video strokeWidth={1.5} className="h-4 w-4" />}
+              className="w-full sm:w-auto shrink-0 whitespace-nowrap"
+            >
+              Confirm booking
+            </Button>
+          </div>
+        </motion.fieldset>
       </form>
     </Card>
   );

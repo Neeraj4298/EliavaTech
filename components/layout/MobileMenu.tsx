@@ -165,7 +165,7 @@ export function MobileMenu({ open, onClose, currentPath }: MobileMenuProps) {
             )}
 
             <Button
-              href="/contact"
+              href="/contact?tab=call"
               onClick={onClose}
               variant="primary"
               size="lg"

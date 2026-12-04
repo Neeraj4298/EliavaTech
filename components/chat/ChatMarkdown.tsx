@@ -34,7 +34,7 @@ function renderInlineNodes(text: string, keyPrefix: string): React.ReactNode[] {
       nodes.push(
         <code
           key={key}
-          className="rounded-xs border border-border bg-surface px-1.5 py-0.5 font-mono text-[13px] text-primary"
+          className="rounded-xs border border-border bg-surface px-1.5 py-0.5 text-[13px] text-primary"
         >
           {raw.slice(1, -1)}
         </code>

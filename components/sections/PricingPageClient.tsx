@@ -22,6 +22,23 @@ import {
 const PRICING_TURNSTILE_ID = "pricing-turnstile";
 import { cn } from "@/lib/utils";
 
+const TIER_SERVICE_MAP: Record<string, string> = {
+  "website-starter": "web-development",
+  "website-business": "web-development",
+  "website-ecommerce": "ecommerce",
+  "automation-whatsapp": "whatsapp-ai-automation",
+  "automation-ai-assistant": "whatsapp-ai-automation",
+  "software-crm-dashboard": "custom-software",
+  "care-essential": "cloud-support",
+  "care-growth": "cloud-support",
+  "care-pro": "cloud-support",
+};
+
+function getTierContactHref(tierId: string): string {
+  const mapped = TIER_SERVICE_MAP[tierId];
+  return mapped ? `/contact?service=${encodeURIComponent(mapped)}` : "/contact";
+}
+
 export function PricingPageClient() {
   const [billingMode, setBillingMode] = React.useState<"one-time" | "monthly">("one-time");
   const [quoteSent, setQuoteSent] = React.useState(false);
@@ -175,7 +192,7 @@ export function PricingPageClient() {
             </div>
             <div className="pt-2">
               <Button
-                href="/contact"
+                href={getTierContactHref(tier.id)}
                 variant={tier.highlighted ? "primary" : "secondary"}
                 size="md"
                 fullWidth
@@ -229,7 +246,7 @@ export function PricingPageClient() {
               <Input
                 label="Your Name"
                 required
-                placeholder="Aarav Sharma"
+                placeholder="Full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
@@ -237,7 +254,7 @@ export function PricingPageClient() {
                 label="Business Email"
                 type="email"
                 required
-                placeholder="aarav@company.in"
+                placeholder="name@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />

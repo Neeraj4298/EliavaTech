@@ -61,7 +61,7 @@ export function ChatHeader({ mode, onReset, onClose }: ChatHeaderProps) {
           onClick={onReset}
           aria-label="Start new chat"
           title="Start new chat"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface hover:text-text active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <RotateCcw strokeWidth={1.5} className="h-4 w-4" />
         </button>
@@ -72,7 +72,7 @@ export function ChatHeader({ mode, onReset, onClose }: ChatHeaderProps) {
             onClick={onClose}
             aria-label="Close assistant"
             title="Close assistant"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface hover:text-text active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-surface hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <X strokeWidth={1.5} className="h-4 w-4" />
           </button>

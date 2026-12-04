@@ -114,7 +114,7 @@ export function Navbar() {
 
           <div className="hidden lg:flex items-center gap-2.5">
             <ThemeToggle />
-            <Button href="/contact" variant="primary" size="md">
+            <Button href="/contact?tab=call" variant="primary" size="md">
               Book a call
             </Button>
           </div>

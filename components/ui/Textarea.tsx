@@ -83,7 +83,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
                 )}
               </label>
               {showCount && maxLength && (
-                <span className="font-mono text-xs text-text-muted">
+                <span className="text-xs text-text-muted tabular-nums">
                   {charCount}/{maxLength}
                 </span>
               )}
@@ -115,7 +115,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
               bottomFeedbackMessage || helperText ? messageId : undefined
             }
             className={cn(
-              "peer w-full rounded-lg border bg-surface text-text text-small resize-y",
+              "peer w-full min-h-[120px] rounded-lg border bg-surface text-text text-small resize-y",
               "transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]",
               "placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-offset-0",
               "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-surface-2",

@@ -82,7 +82,7 @@ export function WhatsAppButton({
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          "inline-flex items-center justify-center gap-1.5 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text transition-all duration-200 hover:border-success/50 hover:bg-surface-2 hover:text-success active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+          "inline-flex items-center justify-center gap-1.5 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text transition-colors duration-150 hover:border-success/50 hover:bg-surface-2 hover:text-success focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
           className
         )}
       >
@@ -119,12 +119,12 @@ export function WhatsAppButton({
         rel="noopener noreferrer"
         aria-label="WhatsApp us"
         className={cn(
-          "inline-flex h-9 w-9 md:h-12 md:w-12 items-center justify-center rounded-full border border-success/30 bg-success/14 text-[var(--success-text)] transition-all duration-200 hover:scale-105 hover:border-success hover:bg-success hover:text-white active:scale-95",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
+          "inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-success transition-colors duration-150 hover:border-text-muted/50",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success focus-visible:ring-offset-2 focus-visible:ring-offset-bg",
           className
         )}
       >
-        <WhatsAppIcon className="h-4 w-4 md:h-5 md:w-5" />
+        <WhatsAppIcon className="h-5 w-5" />
       </a>
     </Tooltip>
   );

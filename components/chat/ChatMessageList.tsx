@@ -111,7 +111,7 @@ export function ChatMessageList({
                   "rounded-card px-4 py-3",
                   isAssistant
                     ? "border border-border bg-surface-2 text-text"
-                    : "bg-primary text-[15px] leading-[1.6] text-on-primary shadow-xs"
+                    : "bg-primary text-[15px] leading-[1.6] text-on-primary"
                 )}
               >
                 {isAssistant ? (
@@ -187,7 +187,7 @@ export function ChatMessageList({
             <button
               type="button"
               onClick={() => onRetry(inlineError.failedPrompt)}
-              className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text hover:border-primary/50 hover:text-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <RotateCcw strokeWidth={1.5} className="h-3.5 w-3.5" />
               <span>Retry</span>
@@ -195,7 +195,7 @@ export function ChatMessageList({
             <WhatsAppButton variant="compact" label="Chat on WhatsApp" />
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text hover:border-primary/50 hover:text-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Calendar strokeWidth={1.5} className="h-3.5 w-3.5 text-primary" />
               <span>Book Consultation</span>
