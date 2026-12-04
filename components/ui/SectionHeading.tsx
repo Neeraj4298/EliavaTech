@@ -63,15 +63,25 @@ export function SectionHeading({
             </div>
           </Reveal>
         )}
-        <SplitHeading text={cleanTitle} as="h2" className="text-h2 block" />
+        <SplitHeading
+          text={cleanTitle}
+          as="h2"
+          className="text-h2 block text-balance"
+        />
         {description && (
           <Reveal delay={0.06}>
-            <p className="text-body text-text-muted">{description}</p>
+            <p className="text-body text-text-muted max-w-2xl text-pretty">
+              {description}
+            </p>
           </Reveal>
         )}
       </div>
 
-      {action && <Reveal delay={0.1}>{action}</Reveal>}
+      {action && (
+        <Reveal delay={0.1} className="shrink-0">
+          {action}
+        </Reveal>
+      )}
     </div>
   );
 }

@@ -180,7 +180,7 @@ export function TabsTrigger({
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
         "disabled:pointer-events-none disabled:opacity-45",
         isSelected
-          ? "bg-primary text-white shadow-sm"
+          ? "bg-primary text-white"
           : "text-text-muted hover:text-text hover:bg-surface/60",
         className
       )}

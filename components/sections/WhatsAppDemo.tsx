@@ -36,7 +36,7 @@ export function WhatsAppDemo() {
   const messages = reduced ? WHATSAPP_DEMO_MESSAGES : WHATSAPP_DEMO_MESSAGES.slice(0, count);
 
   return (
-    <div className="rounded-card border border-border bg-surface overflow-hidden shadow-[var(--shadow-card)]">
+    <div className="rounded-card border border-border bg-surface overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-2 px-5 py-3.5">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-success/15 font-heading text-small font-semibold text-success">
@@ -103,7 +103,7 @@ export function WhatsAppDemo() {
                     </div>
                   </div>
                   {msg.meta && (
-                    <span className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] text-success">
+                    <span className="mt-1 inline-flex items-center gap-1 text-xs text-success">
                       <CheckCheck strokeWidth={1.5} className="h-3 w-3" />
                       <span>{msg.meta}</span>
                     </span>
@@ -113,7 +113,7 @@ export function WhatsAppDemo() {
             })}
           </AnimatePresence>
           {typing && !reduced && (
-            <div className="inline-flex self-start items-center gap-1.5 rounded-input border border-border bg-surface px-3.5 py-2.5">
+            <div className="inline-flex self-start items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-text-muted animate-pulse" />
               <span className="h-1.5 w-1.5 rounded-full bg-text-muted animate-pulse [animation-delay:150ms]" />
               <span className="h-1.5 w-1.5 rounded-full bg-text-muted animate-pulse [animation-delay:300ms]" />
@@ -122,7 +122,7 @@ export function WhatsAppDemo() {
         </div>
         <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs text-text-muted">
           <span>Instant CRM entry</span>
-          <span className="font-mono tabular-nums text-text-muted">Step {messages.length}/{WHATSAPP_DEMO_MESSAGES.length}</span>
+          <span className="tabular-nums text-text-muted">Step {messages.length}/{WHATSAPP_DEMO_MESSAGES.length}</span>
         </div>
       </div>
     </div>

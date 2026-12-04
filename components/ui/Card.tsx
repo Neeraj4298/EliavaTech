@@ -12,11 +12,11 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const variantClasses: Record<CardVariant, string> = {
   default:
-    "bg-surface border border-border shadow-[var(--shadow-card)]",
+    "bg-surface border border-border",
   elevated:
-    "bg-surface-2 border border-border shadow-[var(--shadow-card)]",
+    "bg-surface-2 border border-border",
   interactive:
-    "bg-surface border border-border shadow-[var(--shadow-card)] hover:border-text-muted/40 cursor-pointer",
+    "bg-surface border border-border hover:border-text-muted/40 cursor-pointer",
   outline:
     "bg-transparent border border-border",
 };
@@ -31,7 +31,6 @@ const paddingClasses: Record<NonNullable<CardProps["padding"]>, string> = {
 /**
  * Section 6 Primitive - Card
  * - Radius: 12px (rounded-card) per Section 2.5
- * - Light mode: soft shadows; Dark mode: 1px border + faint primary glow on hover
  */
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   (

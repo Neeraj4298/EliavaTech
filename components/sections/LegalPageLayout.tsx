@@ -39,10 +39,10 @@ export function LegalPageLayout({
       <Section className="border-b border-border/60">
         <div className="max-w-3xl space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs font-medium text-primary">
+            <span className="text-xs font-medium uppercase tracking-wide text-primary">
               {eyebrow}
             </span>
-            <span className="font-mono text-xs text-text-muted">
+            <span className="text-xs text-text-muted">
               (Last Updated: {lastUpdated})
             </span>
           </div>

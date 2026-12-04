@@ -108,7 +108,7 @@ export function PlaceholderPageShell({
                         {card.title}
                       </h2>
                       {card.subtitle && (
-                        <p className="font-mono text-xs text-primary">
+                        <p className="text-xs font-medium text-primary">
                           {card.subtitle}
                         </p>
                       )}

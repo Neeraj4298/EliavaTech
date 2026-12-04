@@ -94,13 +94,13 @@ export function ProcessTimelineSection() {
                 key={item.step}
                 variant={isActivated ? "elevated" : "default"}
                 className={cn(
-                  "flex flex-col justify-between gap-8 transition-all duration-250 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5",
+                  "flex flex-col justify-between gap-8 transition-colors duration-200 hover:border-text-muted/40",
                   isActivated && "border-primary/50"
                 )}
               >
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-medium tabular-nums text-primary">
+                    <span className="text-xs font-medium tabular-nums text-primary">
                       Step {item.step}
                     </span>
                     <CheckCircle2
@@ -120,7 +120,7 @@ export function ProcessTimelineSection() {
                 </div>
 
                 <div className="pt-3.5 border-t border-border/60">
-                  <p className="font-mono text-xs text-primary">
+                  <p className="text-xs font-medium text-primary">
                     {item.deliverable}
                   </p>
                 </div>

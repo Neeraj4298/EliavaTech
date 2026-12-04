@@ -145,7 +145,7 @@ export const CONCEPT_PROJECTS: ConceptProjectItem[] = [
     category: "Web + WhatsApp Automation",
     industry: "Clinics & Healthcare",
     summary:
-      "Online doctor slot booking, day-sheet schedule, and automated WhatsApp reminders.",
+      "Online doctor slot booking, a daily schedule view and automated WhatsApp reminders.",
   },
   {
     slug: "retail-store-ecommerce",

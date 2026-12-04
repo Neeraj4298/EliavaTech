@@ -118,14 +118,14 @@ export function PricingPageClient() {
     <div className="space-y-14">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-card border border-border bg-surface p-4">
         <div className="space-y-1">
-          <p className="font-mono text-xs font-medium text-primary">{PRICING_HEADER.badge}</p>
+          <p className="text-xs font-medium text-primary">{PRICING_HEADER.badge}</p>
           <p className="text-xs text-text-muted">{PRICING_HEADER.disclaimer}</p>
         </div>
 
         <div
           role="tablist"
           aria-label="Billing view toggle"
-          className="inline-flex items-center rounded-input border border-border bg-surface-2/80 p-1 self-start sm:self-center"
+          className="inline-flex items-center rounded-lg border border-border bg-surface-2/80 p-1 self-start sm:self-center"
         >
           <button
             type="button"
@@ -135,7 +135,7 @@ export function PricingPageClient() {
             className={cn(
               "rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors",
               billingMode === "one-time"
-                ? "bg-surface text-text shadow-xs border border-border/80"
+                ? "bg-surface text-text border border-border/80"
                 : "text-text-muted hover:text-text border border-transparent"
             )}
           >
@@ -149,7 +149,7 @@ export function PricingPageClient() {
             className={cn(
               "rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors",
               billingMode === "monthly"
-                ? "bg-surface text-text shadow-xs border border-border/80"
+                ? "bg-surface text-text border border-border/80"
                 : "text-text-muted hover:text-text border border-transparent"
             )}
           >
@@ -164,7 +164,7 @@ export function PricingPageClient() {
             key={tier.id}
             variant={tier.highlighted ? "elevated" : "default"}
             className={cn(
-              "flex flex-col justify-between gap-6 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5",
+              "flex flex-col justify-between gap-6 hover:border-text-muted/40",
               tier.highlighted && "border-primary/60"
             )}
           >
@@ -177,7 +177,7 @@ export function PricingPageClient() {
                 <h2 className="font-heading text-lg md:text-2xl font-semibold text-text">{tier.name}</h2>
                 <div className="mt-2 flex items-baseline gap-1.5">
                   <span className="font-mono text-2xl md:text-3xl font-semibold tabular-nums text-primary">{tier.price}</span>
-                  <span className="font-mono text-xs text-text-muted">{tier.unit}</span>
+                  <span className="text-xs text-text-muted">{tier.unit}</span>
                 </div>
               </div>
               <p className="text-small text-text-muted">{tier.summary}</p>
@@ -207,7 +207,7 @@ export function PricingPageClient() {
 
       <Card variant="default" padding="lg" id="custom-quote" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-5 space-y-3">
-          <p className="font-mono text-xs font-medium text-primary">Custom Scope</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-primary">Custom Scope</p>
           <h2 className="text-h3">Request a custom quote</h2>
           <p className="text-small text-text-muted leading-relaxed">
             Need a combined Website + WhatsApp Automation bundle or a multi-module CRM? Share your requirements and we will reply within one business day.

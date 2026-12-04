@@ -118,7 +118,7 @@ export function Modal({
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         className={cn(
-          "relative z-10 w-full rounded-card border border-border bg-surface p-6 text-text shadow-[var(--shadow-card-hover)]",
+          "relative z-10 w-full rounded-card border border-border bg-surface p-6 text-text",
           "transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]",
           sizeClasses[size],
           className

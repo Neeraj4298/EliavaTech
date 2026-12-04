@@ -75,7 +75,7 @@ export function DashboardPreview({
                 className={cn(
                   "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
                   tab === t.id
-                    ? "border-border/80 bg-surface text-text shadow-xs"
+                    ? "border-border/80 bg-surface text-text"
                     : "border-transparent bg-transparent text-text-muted hover:text-text"
                 )}
               >
@@ -83,7 +83,7 @@ export function DashboardPreview({
               </button>
             ))}
           </div>
-          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-success">
+          <span className="inline-flex items-center gap-1 text-xs text-success">
             <RefreshCw strokeWidth={1.5} className="h-3 w-3" />
             <span>n8n + PostgreSQL</span>
           </span>
@@ -96,7 +96,7 @@ export function DashboardPreview({
               initial={reduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: MOTION_DURATION.base, delay: idx * 0.05, ease: EASE_STANDARD }}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-input border border-border bg-surface p-3"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-border bg-surface p-3"
             >
               <div>
                 <div className="flex items-center gap-2">
@@ -109,7 +109,7 @@ export function DashboardPreview({
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-pill border border-border bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-text-muted">
+                <span className="rounded-pill border border-border bg-surface-2 px-2 py-0.5 text-xs text-text-muted">
                   {rec.channel}
                 </span>
                 <Badge variant={rec.stageTone} size="sm" dot>{rec.stage}</Badge>
@@ -118,7 +118,7 @@ export function DashboardPreview({
           ))}
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-border/60 text-[11px] font-mono text-text-muted">
+        <div className="flex items-center justify-between pt-2 border-t border-border/60 text-xs text-text-muted">
           <span className="inline-flex items-center gap-1">
             <CheckCircle2 strokeWidth={1.5} className="h-3.5 w-3.5 text-success" />
             <span>Concept Dashboard Preview</span>

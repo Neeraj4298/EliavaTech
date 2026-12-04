@@ -14,7 +14,6 @@ import { SERVICE_ITEMS, type ServiceNavItem } from "@/content/navigation";
 import { TECH_CAPABILITIES } from "@/content/home";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 import { TiltCard } from "@/components/motion/TiltCard";
@@ -60,12 +59,12 @@ export function ServicesOverviewSection() {
                     <div className="flex h-full flex-col justify-between gap-8">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-primary/12 text-primary transition-transform duration-200 group-hover:scale-105">
+                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/12 text-primary">
                             <Icon strokeWidth={1.5} className="h-5 w-5" />
                           </span>
-                          <Badge variant="default" size="sm">
+                          <span className="inline-flex items-center rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs font-medium text-text-muted tabular-nums">
                             {service.startingPrice}
-                          </Badge>
+                          </span>
                         </div>
                         <h3 className="font-heading text-lg md:text-2xl font-semibold text-text group-hover:text-primary transition-colors">
                           {service.title}
@@ -79,7 +78,7 @@ export function ServicesOverviewSection() {
                         <span>Explore {service.shortTitle}</span>
                         <ArrowRight
                           strokeWidth={1.5}
-                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5"
+                          className="h-4 w-4 shrink-0"
                         />
                       </div>
                     </div>
@@ -93,10 +92,10 @@ export function ServicesOverviewSection() {
         {/* Capabilities Strip - Architectural Specification Grid */}
         <div className="rounded-card border border-border bg-surface overflow-hidden">
           <div className="border-b border-border bg-surface-2/60 px-5 py-3 flex items-center justify-between">
-            <p className="font-mono text-xs text-text-muted">
+            <p className="text-xs font-medium text-text-muted">
               Core Technology &amp; Automation Stack
             </p>
-            <span className="font-mono text-xs text-text-muted tabular-nums">
+            <span className="text-xs text-text-muted tabular-nums">
               08 Systems
             </span>
           </div>
@@ -109,7 +108,7 @@ export function ServicesOverviewSection() {
                 <span className="font-heading text-small font-semibold text-text">
                   {tech.name}
                 </span>
-                <span className="font-mono text-xs text-text-muted">
+                <span className="text-xs text-text-muted">
                   {tech.category}
                 </span>
               </div>

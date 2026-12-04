@@ -36,8 +36,8 @@ const dotClasses: Record<BadgeVariant, string> = {
 };
 
 const sizeClasses: Record<BadgeSize, string> = {
-  sm: "px-2 py-1 text-[11px] gap-1.5 md:px-2.5 md:py-1 md:text-xs",
-  md: "px-2.5 py-1 text-xs gap-1.5 md:px-3 md:py-1.5 md:text-xs",
+  sm: "px-2 py-0.5 text-xs gap-1.5 md:px-2.5 md:py-1",
+  md: "px-2.5 py-1 text-xs gap-1.5 md:px-3 md:py-1.5",
 };
 
 /**
@@ -55,7 +55,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center rounded-md border font-mono font-medium leading-none tabular-nums select-none",
+        "inline-flex items-center justify-center rounded-md border font-medium leading-none tabular-nums select-none",
         variantClasses[variant],
         sizeClasses[size],
         className

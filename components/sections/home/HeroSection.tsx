@@ -37,7 +37,7 @@ export function HeroSection() {
         <div className="lg:col-span-6 space-y-6 md:space-y-8">
           <div className="inline-flex items-center gap-2.5">
             <span aria-hidden="true" className="h-px w-6 bg-primary shrink-0" />
-            <p className="font-mono text-xs sm:text-small font-medium text-text-muted">
+            <p className="text-xs sm:text-small font-medium text-text-muted">
               {HERO_CONTENT.label}
             </p>
           </div>
@@ -74,10 +74,10 @@ export function HeroSection() {
               { code: "04", label: "Cloud Care" },
             ].map((item) => (
               <div key={item.code} className="flex items-center gap-2">
-                <span className="font-mono text-xs text-primary tabular-nums">
+                <span className="text-xs font-medium text-primary tabular-nums">
                   {item.code}
                 </span>
-                <span className="font-mono text-xs text-text-muted">
+                <span className="text-xs text-text-muted">
                   {item.label}
                 </span>
               </div>

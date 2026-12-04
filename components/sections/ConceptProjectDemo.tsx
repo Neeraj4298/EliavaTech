@@ -49,7 +49,7 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
               {booked ? "Slot Confirmed" : `Confirm ${slot}`}
             </Button>
             {booked && (
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-success">
+              <span className="inline-flex items-center gap-1.5 text-xs text-success">
                 <CheckCircle2 strokeWidth={1.5} className="h-4 w-4" />
                 <span>WhatsApp confirmation sent, reminder set for two hours before</span>
               </span>
@@ -85,7 +85,7 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
                   aria-pressed={qty === n}
                   aria-label={`Quantity ${n}`}
                   onClick={() => { setQty(n); setOrderPlaced(false); }}
-                  className={`h-8 w-8 rounded-pill border font-mono text-xs ${
+                  className={`h-8 w-8 rounded-pill border text-xs tabular-nums ${
                     qty === n ? "border-primary bg-primary text-white" : "border-border bg-surface-2 text-text"
                   }`}
                 >
@@ -102,7 +102,7 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
               {orderPlaced ? "Razorpay UPI Paid" : `Pay ₹${total} via Razorpay`}
             </Button>
             {orderPlaced && (
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-success">
+              <span className="inline-flex items-center gap-1.5 text-xs text-success">
                 <CheckCircle2 strokeWidth={1.5} className="h-4 w-4" />
                 <span>GST Invoice PDF generated, stock deducted (-{qty})</span>
               </span>
@@ -139,9 +139,9 @@ export function ConceptProjectDemo({ demoType, demoUrl }: ConceptProjectDemoProp
             </button>
           ))}
         </div>
-        <div className="rounded-input border border-border bg-surface p-3 flex items-center justify-between text-xs">
-          <span className="font-mono text-primary">Active Stage: {crmStage}</span>
-          <span className="text-success font-mono">WhatsApp Follow-up Synced</span>
+        <div className="rounded-lg border border-border bg-surface p-3 flex items-center justify-between text-xs">
+          <span className="font-medium text-primary">Active Stage: {crmStage}</span>
+          <span className="font-medium text-success">WhatsApp Follow-up Synced</span>
         </div>
       </div>
     </DeviceMockup>

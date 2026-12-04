@@ -74,7 +74,7 @@ export function Tooltip({
           role="tooltip"
           className={cn(
             "pointer-events-none absolute z-50 whitespace-nowrap rounded-card border border-border bg-surface-2 px-3 py-1.5",
-            "text-xs font-medium text-text shadow-[var(--shadow-card)]",
+            "text-xs font-medium text-text",
             "transition-opacity duration-150 opacity-100",
             placementClasses[placement],
             className
