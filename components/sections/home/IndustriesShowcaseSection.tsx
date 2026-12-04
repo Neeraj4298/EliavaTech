@@ -207,76 +207,48 @@ export function IndustriesShowcaseSection() {
               </p>
             </div>
 
-            {/* 2D Minimal Motion Flow Schematic */}
+            {/* 2D Minimal Motion Flow Schematic (Single surface, exact node alignment, no nested box-in-box) */}
             <div
               onMouseEnter={() => setIsDiagramPaused(true)}
               onMouseLeave={() => setIsDiagramPaused(false)}
-              className="rounded-input border border-border bg-surface-2/40 p-4 sm:p-5 space-y-4"
+              className="rounded-input border border-border bg-surface-2/35 p-5 space-y-5"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-text-muted">
+                <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-text">
                   <span className="h-2 w-2 rounded-full bg-primary" />
-                  <span>2D System Flow Blueprint</span>
+                  <span>How the automated workflow runs</span>
                 </span>
-                <span className="font-mono text-[11px] text-primary tabular-nums">
-                  Stage 0{activeStep + 1} / 0{workflows.length}
+                <span className="font-mono text-xs font-medium text-primary tabular-nums">
+                  Step 0{activeStep + 1} of 0{workflows.length}
                 </span>
               </div>
 
-              <div className="relative pt-2 pb-1">
-                <svg
-                  viewBox="0 0 600 24"
-                  className="pointer-events-none absolute left-0 right-0 top-[14px] h-6 w-full"
+              {/* Exact-Aligned 2D Horizontal Stepper Track */}
+              <div className="relative pt-1">
+                {/* 2D Connector Line spanning exact center of col 1 (12.5%) to col 4 (87.5%) */}
+                <div
+                  className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[19px] h-[2px] bg-border"
                   aria-hidden="true"
                 >
-                  <line
-                    x1="75"
-                    y1="12"
-                    x2="525"
-                    y2="12"
-                    stroke="currentColor"
-                    className="text-border"
-                    strokeWidth="1.5"
-                    strokeDasharray="4 4"
-                  />
-                  <motion.line
-                    x1="75"
-                    y1="12"
-                    x2="525"
-                    y2="12"
-                    stroke="currentColor"
-                    className="text-primary"
-                    strokeWidth="2"
-                    initial={{ pathLength: 0 }}
+                  <motion.div
+                    className="h-full w-full origin-left bg-primary"
+                    initial={{ scaleX: 0 }}
                     animate={{
-                      pathLength:
+                      scaleX:
                         workflows.length > 1
                           ? activeStep / (workflows.length - 1)
                           : 1,
                     }}
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   />
-                  {!prefersReducedMotion && (
-                    <motion.circle
-                      cy="12"
-                      r="3.5"
-                      fill="currentColor"
-                      className="text-primary"
-                      animate={{
-                        cx:
-                          workflows.length > 1
-                            ? 75 + (450 * activeStep) / (workflows.length - 1)
-                            : 75,
-                      }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  )}
-                </svg>
+                </div>
 
+                {/* 4 Interactive 2D Stage Nodes */}
                 <div className="relative z-10 grid grid-cols-4 gap-2">
                   {workflows.map((wf, idx) => {
                     const isCurrent = idx === activeStep;
                     const isDone = idx < activeStep;
+                    const stageLabels = ["Trigger", "Automation", "Update", "Result"];
                     return (
                       <button
                         key={wf.step}
@@ -291,12 +263,12 @@ export function IndustriesShowcaseSection() {
                       >
                         <span
                           className={cn(
-                            "relative flex h-8 w-8 items-center justify-center rounded-full border font-mono text-xs font-medium tabular-nums transition-all duration-200",
+                            "relative flex h-9 w-9 items-center justify-center rounded-full border font-mono text-xs font-medium tabular-nums transition-all duration-200",
                             isCurrent
-                              ? "border-primary bg-primary text-white shadow-xs scale-105"
+                              ? "border-primary bg-primary text-white shadow-xs"
                               : isDone
-                              ? "border-primary/50 bg-surface text-primary"
-                              : "border-border bg-surface text-text-muted group-hover:border-primary/40 group-hover:text-text"
+                              ? "border-primary bg-surface text-primary"
+                              : "border-border bg-surface text-text-muted group-hover:border-primary/50 group-hover:text-text"
                           )}
                         >
                           {isCurrent && !prefersReducedMotion && (
@@ -315,11 +287,15 @@ export function IndustriesShowcaseSection() {
                         </span>
                         <span
                           className={cn(
-                            "mt-2 line-clamp-1 text-[11px] font-medium transition-colors duration-200 px-1",
-                            isCurrent ? "text-text" : "text-text-muted"
+                            "mt-2 font-mono text-xs transition-colors duration-200",
+                            isCurrent
+                              ? "font-medium text-primary"
+                              : isDone
+                              ? "text-text"
+                              : "text-text-muted"
                           )}
                         >
-                          {wf.trigger}
+                          {stageLabels[idx] ?? `Step ${wf.step}`}
                         </span>
                       </button>
                     );
@@ -327,83 +303,86 @@ export function IndustriesShowcaseSection() {
                 </div>
               </div>
 
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={`${activeIndustry.slug}-step-${currentFlow.step}`}
-                  initial={
-                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 4 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    prefersReducedMotion
-                      ? { opacity: 1 }
-                      : { opacity: 0, y: -4 }
-                  }
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 rounded-input border border-border bg-surface/80 p-3 text-xs"
-                >
-                  <div className="space-y-0.5">
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-text-muted">
-                      01 · Trigger
-                    </span>
-                    <span className="block font-medium text-text">
-                      {currentFlow.trigger}
-                    </span>
-                  </div>
-                  <div className="space-y-0.5 sm:border-l sm:border-border sm:pl-3">
-                    <span className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-primary">
-                      <span>02 · Automated Action</span>
-                      <ArrowRight className="h-2.5 w-2.5" />
-                    </span>
-                    <span className="block font-medium text-text">
-                      {currentFlow.action}
-                    </span>
-                  </div>
-                  <div className="space-y-0.5 sm:border-l sm:border-border sm:pl-3">
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-success">
-                      03 · Outcome
-                    </span>
-                    <span className="flex items-center gap-1.5 font-medium text-text">
-                      <Check
-                        className="h-3.5 w-3.5 shrink-0 text-success"
-                        strokeWidth={2}
-                      />
-                      <span>{currentFlow.outcome}</span>
-                    </span>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+              {/* Active Stage Readout separated by a clean hairline (No nested box-in-box) */}
+              <div className="border-t border-border pt-4">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={`${activeIndustry.slug}-step-${currentFlow.step}`}
+                    initial={
+                      prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 4 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, y: -4 }
+                    }
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-4"
+                  >
+                    <div className="space-y-1">
+                      <span className="block font-mono text-xs text-text-muted">
+                        When this happens
+                      </span>
+                      <span className="block text-small font-medium text-text leading-snug">
+                        {currentFlow.trigger}
+                      </span>
+                    </div>
+                    <div className="space-y-1 sm:border-l sm:border-border sm:pl-4">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-primary">
+                        <span>System action</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </span>
+                      <span className="block text-small font-medium text-text leading-snug">
+                        {currentFlow.action}
+                      </span>
+                    </div>
+                    <div className="space-y-1 sm:border-l sm:border-border sm:pl-4">
+                      <span className="block font-mono text-xs text-success">
+                        Business outcome
+                      </span>
+                      <span className="flex items-start gap-1.5 text-small font-medium text-text leading-snug">
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-success"
+                          strokeWidth={2}
+                        />
+                        <span>{currentFlow.outcome}</span>
+                      </span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
 
-            {/* Included Modules: 3-Column Enriched Cards */}
-            <div className="space-y-2.5">
+            {/* Included Modules: 3-Column Complete Cards (Zero text truncation) */}
+            <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <p className="font-mono text-xs text-text-muted">
+                <p className="font-mono text-xs font-medium text-text">
                   Included Modules
                 </p>
                 <span className="font-mono text-xs text-text-muted tabular-nums">
                   0{activeDetail.bundle.length} Systems
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {activeDetail.bundle.map((mod, idx) => (
                   <div
                     key={mod.item}
-                    className="flex flex-col justify-between rounded-input border border-border bg-surface-2/40 p-3.5"
+                    className="flex flex-col justify-between rounded-input border border-border bg-surface-2/35 p-4"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-success/10 text-success">
                           <Check className="h-3 w-3" strokeWidth={2} />
                         </span>
-                        <span className="font-mono text-[11px] text-text-muted tabular-nums">
+                        <span className="font-mono text-xs text-text-muted tabular-nums">
                           0{idx + 1}
                         </span>
                       </div>
-                      <p className="mt-2.5 text-small font-semibold text-text">
+                      <p className="mt-3 text-small font-semibold text-text leading-snug">
                         {mod.item}
                       </p>
-                      <p className="mt-1 text-xs text-text-muted leading-relaxed line-clamp-2">
+                      <p className="mt-1.5 text-xs text-text-muted leading-relaxed">
                         {mod.description}
                       </p>
                     </div>
