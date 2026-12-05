@@ -86,14 +86,16 @@ export function ParticleField({
     };
 
     updateSize();
-    const resizeObserver =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(updateSize)
-        : null;
-    if (canvas.parentElement && resizeObserver) {
-      resizeObserver.observe(canvas.parentElement);
-    }
-    window.addEventListener("resize", updateSize, { passive: true });
+
+    // Touch-first devices get a single static frame: a continuous full-hero canvas
+    // with glow effects is costly on phones and keeps the main thread busy.
+    const isCoarsePointer =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(pointer: coarse)").matches;
+    const animate = !prefersReducedMotion && !isCoarsePointer;
+
+    let inView = true;
+    let tabVisible = typeof document === "undefined" ? true : !document.hidden;
 
     let elapsed = 0;
     let lastTime = performance.now();
@@ -102,9 +104,10 @@ export function ParticleField({
     const focalFactor = 1 / Math.tan(fovRad / 2);
 
     const renderFrame = (now: number) => {
+      animationFrameId = 0;
       const delta = Math.min((now - lastTime) / 1000, 0.1);
       lastTime = now;
-      if (!prefersReducedMotion) {
+      if (animate) {
         elapsed += delta;
       }
 
@@ -162,17 +165,62 @@ export function ParticleField({
         }
       }
 
-      if (!prefersReducedMotion) {
+      // Keep looping only while animated AND on screen AND the tab is visible.
+      if (animate && inView && tabVisible) {
         animationFrameId = window.requestAnimationFrame(renderFrame);
       }
     };
 
+    const start = () => {
+      if (!animate || animationFrameId) return;
+      lastTime = performance.now();
+      animationFrameId = window.requestAnimationFrame(renderFrame);
+    };
+    const stop = () => {
+      if (animationFrameId) window.cancelAnimationFrame(animationFrameId);
+      animationFrameId = 0;
+    };
+    const syncLoop = () => (inView && tabVisible ? start() : stop());
+
+    // Resizing clears the canvas, so redraw one frame when the loop is not running.
+    const handleResize = () => {
+      updateSize();
+      if (!animationFrameId) renderFrame(performance.now());
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(handleResize)
+        : null;
+    if (canvas.parentElement && resizeObserver) {
+      resizeObserver.observe(canvas.parentElement);
+    }
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    const intersectionObserver =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            syncLoop();
+          })
+        : null;
+    intersectionObserver?.observe(canvas);
+
+    const handleVisibility = () => {
+      tabVisible = !document.hidden;
+      syncLoop();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    // First frame (also the only frame when not animating).
     animationFrameId = window.requestAnimationFrame(renderFrame);
 
     return () => {
-      window.cancelAnimationFrame(animationFrameId);
+      stop();
       resizeObserver?.disconnect();
-      window.removeEventListener("resize", updateSize);
+      intersectionObserver?.disconnect();
+      window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [isDark, particles, prefersReducedMotion]);
 
