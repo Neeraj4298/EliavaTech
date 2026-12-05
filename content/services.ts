@@ -26,9 +26,9 @@ export const SERVICES_COMPARISON_STRIP = [
   },
   {
     feature: "Typical Launch Timeline",
-    web: "1–2 weeks",
+    web: "2–3 weeks",
     ecommerce: "2–4 weeks",
-    automation: "1–2 weeks",
+    automation: "2–3 weeks",
     software: "3–6 weeks",
     cloud: "48 hours onboarding",
   },
@@ -171,7 +171,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
       { step: "03", title: "Build", detail: "Connect WhatsApp, the AI assistant, and your Google Sheet or CRM." },
       { step: "04", title: "Support", detail: "Review real conversations and improve replies as your offerings change." },
     ],
-    techUsed: ["WhatsApp Business API", "n8n", "Gemini API", "Next.js API Routes", "PostgreSQL", "Google Sheets API"],
+    techUsed: ["WhatsApp click-to-chat", "n8n", "Gemini API", "Next.js API Routes", "PostgreSQL", "Google Sheets API"],
     sampleDeliverables: [
       { title: "Automated Booking and Lead Flow", format: "WhatsApp Flow", summary: "24/7 interactive menu that collects name, need, and preferred slot." },
       { title: "24/7 AI Customer Support", format: "Website Chat Widget", summary: "Answers FAQs using only your verified business details." },
@@ -184,9 +184,9 @@ export const SERVICES_DATA: ServiceDetailData[] = [
           "No. We restrict it to your written services and pricing, with strict instructions on what it may say.",
       },
       {
-        question: "How are WhatsApp API conversation charges billed?",
+        question: "Are there WhatsApp fees?",
         answer:
-          "Meta charges for WhatsApp Business API conversations. These charges are billed directly by your WhatsApp provider at actual cost.",
+          "WhatsApp click-to-chat links are free to use. If you later move to the official WhatsApp Business API, Meta charges per conversation, billed directly by your WhatsApp provider at actual cost.",
       },
     ],
   },
@@ -250,13 +250,13 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     startingPrice: "From ₹1,499/mo",
     priceNote: "Essential ₹1,499/mo · Growth ₹2,999/mo · Pro ₹5,999/mo",
     whoItIsFor: [
-      "Business owners who want peace of mind that their website, security certificate and database are monitored 24/7.",
+      "Business owners who want peace of mind that their website, security certificate and database are monitored automatically.",
       "Teams that need regular copy, banner, pricing, or page updates without hiring a developer.",
       "Companies running WhatsApp or CRM workflows that require periodic tuning and health checks.",
       "Organisations setting up professional Google Workspace email that is configured correctly.",
     ],
     includedChecklist: [
-      "24/7 uptime monitoring with instant incident alerts and recovery",
+      "Automated uptime monitoring with incident alerts; we respond during business hours",
       "Automated daily or weekly database and file backups",
       "Cloudflare DNS, SSL certificate, and firewall rule management",
       "Google Workspace email authentication (MX, SPF, DKIM, DMARC)",
@@ -272,7 +272,7 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     techUsed: ["Cloudflare", "Vercel", "Neon / Supabase PostgreSQL", "Google Workspace", "Uptime Monitoring", "GitHub Actions"],
     sampleDeliverables: [
       { title: "Cloudflare and DNS Security", format: "Infrastructure Setup", summary: "SSL, DNS setup, redirect rules and email authentication." },
-      { title: "Automated Backup and Uptime Monitoring", format: "Monitoring Pipeline", summary: "24/7 health checks and verified database restore points." },
+      { title: "Automated Backup and Uptime Monitoring", format: "Monitoring Pipeline", summary: "Automated health checks and verified database restore points." },
       { title: "Monthly Health and Performance Report", format: "Summary Report", summary: "Website speed, uptime log, security updates and completed edits." },
     ],
     faqs: [
