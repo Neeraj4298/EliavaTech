@@ -26,11 +26,37 @@ export function CookieBanner() {
   const consent = useCookieConsent();
 
   const visible = mounted && consent === null;
+  const bannerRef = React.useRef<HTMLElement | null>(null);
+
+  // Publish the banner height as a CSS variable so the floating chat launcher can sit
+  // above it without watching the whole DOM for mutations.
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const banner = bannerRef.current;
+    if (!visible || !banner) {
+      root.style.setProperty("--cookie-banner-offset", "0px");
+      return;
+    }
+    const publish = () =>
+      root.style.setProperty(
+        "--cookie-banner-offset",
+        banner.offsetHeight > 0 ? `${banner.offsetHeight + 12}px` : "0px"
+      );
+    publish();
+    if (typeof ResizeObserver === "undefined") return () => root.style.setProperty("--cookie-banner-offset", "0px");
+    const observer = new ResizeObserver(publish);
+    observer.observe(banner);
+    return () => {
+      observer.disconnect();
+      root.style.setProperty("--cookie-banner-offset", "0px");
+    };
+  }, [visible]);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.aside
+          ref={bannerRef}
           data-cookie-banner
           role="region"
           aria-label="Cookie and analytics consent"

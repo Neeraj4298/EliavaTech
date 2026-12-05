@@ -57,27 +57,10 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
   const [waitingFirstToken, setWaitingFirstToken] = React.useState(false);
   const [inlineError, setInlineError] = React.useState<InlineChatError | null>(null);
   const [leadOpen, setLeadOpen] = React.useState(false);
-  const [cookieOffset, setCookieOffset] = React.useState(0);
 
   const panelRef = React.useRef<HTMLDivElement>(null);
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
   const launcherRef = React.useRef<HTMLButtonElement>(null);
-
-  React.useEffect(() => {
-    if (typeof window === "undefined") return;
-    const measureBanner = () => {
-      const banner = document.querySelector<HTMLElement>("[data-cookie-banner]");
-      setCookieOffset(banner && banner.offsetHeight > 0 ? banner.offsetHeight + 12 : 0);
-    };
-    measureBanner();
-    const observer = new MutationObserver(measureBanner);
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true });
-    window.addEventListener("resize", measureBanner);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measureBanner);
-    };
-  }, []);
 
   React.useEffect(() => {
     const el = textareaRef.current;
@@ -459,7 +442,8 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
       </AnimatePresence>
 
       <div
-        style={{ bottom: `${16 + cookieOffset}px` }}
+        // --cookie-banner-offset is published by CookieBanner (0px when it is hidden).
+        style={{ bottom: "calc(16px + var(--cookie-banner-offset, 0px))" }}
         className="fixed right-3 md:right-5 z-50 flex flex-col items-end gap-2 md:gap-3"
       >
         <AnimatePresence>
