@@ -13,7 +13,7 @@ import { Reveal } from "@/components/motion/Reveal";
  */
 export function FAQSection() {
   return (
-    <Section className="border-t border-border/60 bg-surface/40" id="faq">
+    <Section className="cv-auto [--cv-height:700px] border-t border-border/60 bg-surface/40" id="faq">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-5">
           <SectionHeading

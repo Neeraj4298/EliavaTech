@@ -14,7 +14,7 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
  */
 export function CTABandSection() {
   return (
-    <Section className="border-t border-border/60">
+    <Section className="cv-auto [--cv-height:400px] border-t border-border/60">
       <div className="relative overflow-hidden rounded-card border border-primary/40 bg-surface-2 p-8 sm:p-12 md:p-16 text-center shadow-[var(--shadow-card-hover)]">
         <div
           aria-hidden="true"
