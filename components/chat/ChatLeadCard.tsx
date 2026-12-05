@@ -6,6 +6,12 @@ import { X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { EASE_STANDARD, MOTION_DURATION, usePrefersReducedMotion } from "@/lib/motion";
 import { trackFormSubmission } from "@/lib/analytics";
+import {
+  TurnstileWidget,
+  resetTurnstileWidget,
+} from "@/components/forms/TurnstileWidget";
+
+const CHAT_LEAD_TURNSTILE_ID = "chat-lead-turnstile";
 
 export interface ChatLeadCardProps {
   onClose: () => void;
@@ -19,6 +25,7 @@ export function ChatLeadCard({ onClose, onSuccess }: ChatLeadCardProps) {
   const [need, setNeed] = React.useState("");
   const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [submitting, setSubmitting] = React.useState(false);
+  const [turnstileToken, setTurnstileToken] = React.useState("");
   const [submitted, setSubmitted] = React.useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -37,11 +44,12 @@ export function ChatLeadCard({ onClose, onSuccess }: ChatLeadCardProps) {
     setSubmitting(true);
     try {
       // Uses the chat endpoint's leadCapture path: it stores the lead, emails the
-      // team and is rate limited, without requiring a Turnstile token.
+      // team, is rate limited and verifies the Turnstile token.
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          turnstileToken,
           messages: [{ role: "user", content: need.trim().slice(0, 500) }],
           leadCapture: {
             name: name.trim(),
@@ -57,6 +65,9 @@ export function ChatLeadCard({ onClose, onSuccess }: ChatLeadCardProps) {
 
       if (!res.ok || !data?.ok) {
         setErrors({ form: data?.error || "Could not submit right now." });
+        // Turnstile tokens are single use: get a fresh one for the next attempt.
+        setTurnstileToken("");
+        resetTurnstileWidget(CHAT_LEAD_TURNSTILE_ID);
         setSubmitting(false);
         return;
       }
@@ -127,6 +138,8 @@ export function ChatLeadCard({ onClose, onSuccess }: ChatLeadCardProps) {
         <textarea rows={2} aria-label="Project Need" placeholder="Briefly describe your project need *" value={need} onChange={(e) => setNeed(e.target.value)} aria-invalid={Boolean(errors.need)} className={`${inputCls} resize-none`} />
         {errors.need && <p className="text-[11px] text-danger">{errors.need}</p>}
       </div>
+
+      <TurnstileWidget id={CHAT_LEAD_TURNSTILE_ID} onToken={setTurnstileToken} />
 
       {errors.form && <p role="alert" className="text-xs text-danger">{errors.form}</p>}
 

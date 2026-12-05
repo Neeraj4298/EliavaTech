@@ -7,7 +7,7 @@ import {
 } from "@/lib/email";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { turnstileFailureResponse, verifyTurnstile } from "@/lib/turnstile";
 import { prisma } from "@/lib/db";
 import { BUSINESS } from "@/content/site";
 
@@ -91,15 +91,10 @@ export async function POST(req: NextRequest) {
     const data = parsed.data;
     const turnstile = await verifyTurnstile(data.turnstileToken, ip);
     if (!turnstile.ok) {
+      const failure = turnstileFailureResponse(turnstile.reason);
       return NextResponse.json(
-        {
-          ok: false,
-          error:
-            turnstile.reason === "unavailable"
-              ? "We could not run the spam check right now. Please try again in a moment."
-              : "Spam protection check failed. Please complete the check and try again.",
-        },
-        { status: 400 }
+        { ok: false, error: failure.error },
+        { status: failure.status }
       );
     }
     const serviceLabel = formatServiceLabel(data.service);
