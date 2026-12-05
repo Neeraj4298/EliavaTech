@@ -61,6 +61,8 @@ interface BookingConfirmation {
   calendarEventUrl: string | null;
   addToGoogleCalendarUrl: string;
   googleCalendarSynced: boolean;
+  /** true only when a Google Calendar event was really created. */
+  confirmed: boolean;
   userEmailSent: boolean;
 }
 
@@ -221,6 +223,8 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
   const [slots, setSlots] = React.useState<SlotItem[]>([]);
   const [loadingSlots, setLoadingSlots] = React.useState<boolean>(true);
   const [slotsError, setSlotsError] = React.useState<string | null>(null);
+  // false when Google Calendar is not connected: times are then requests, not bookings.
+  const [availabilityVerified, setAvailabilityVerified] = React.useState(true);
   const [selectedSlotTime, setSelectedSlotTime] = React.useState<string>("");
 
   const [name, setName] = React.useState("");
@@ -248,6 +252,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
       const data = (await res.json().catch(() => null)) as {
         ok?: boolean;
         slots?: SlotItem[];
+        googleConnected?: boolean;
         error?: string;
       } | null;
 
@@ -258,6 +263,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
         setSlots([]);
       } else {
         const list = data.slots ?? [];
+        setAvailabilityVerified(data.googleConnected !== false);
         setSlots(list);
         setSlotsError(null);
         const firstFree = list.find((s) => s.available);
@@ -341,6 +347,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
         calendarEventUrl?: string | null;
         addToGoogleCalendarUrl?: string;
         googleCalendarSynced?: boolean;
+        confirmed?: boolean;
         userEmailSent?: boolean;
       } | null;
 
@@ -375,6 +382,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
         addToGoogleCalendarUrl:
           payload.addToGoogleCalendarUrl || "https://calendar.google.com",
         googleCalendarSynced: payload.googleCalendarSynced === true,
+        confirmed: payload.confirmed === true,
         userEmailSent: payload.userEmailSent === true,
       });
       setIsSubmitting(false);
@@ -412,10 +420,14 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
             </span>
             <div>
               <p className="font-mono text-xs font-medium text-success">
-                Google Calendar &amp; Google Meet Scheduled
+                {confirmed.confirmed
+                  ? "Google Calendar & Google Meet Scheduled"
+                  : "Request Received"}
               </p>
               <h2 className="font-heading text-xl font-semibold text-text">
-                Discovery Call Confirmed
+                {confirmed.confirmed
+                  ? "Discovery Call Confirmed"
+                  : "Discovery Call Requested"}
               </h2>
             </div>
           </div>
@@ -447,7 +459,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
               {confirmed.name} ({confirmed.email})
             </span>
           </div>
-          {confirmed.meetLink && (
+          {confirmed.confirmed && confirmed.meetLink && (
             <div className="pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-mono text-primary">
                 <Video strokeWidth={1.5} className="h-4 w-4" />
@@ -475,11 +487,14 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
         </div>
 
         <p className="text-xs text-text-muted leading-relaxed">
-          {confirmed.googleCalendarSynced || confirmed.userEmailSent
-            ? `A Google Calendar invitation and confirmation email with the Google Meet link have been sent to ${confirmed.email} and the EliavaTech team.`
-            : `Your consultation slot is reserved for ${confirmed.formattedDate} at ${confirmed.formattedTimeIst}. Add it to your Google Calendar below.`}
+          {confirmed.confirmed
+            ? confirmed.userEmailSent
+              ? `A Google Calendar invitation and confirmation email with the Google Meet link have been sent to ${confirmed.email} and the EliavaTech team.`
+              : `Your slot is booked for ${confirmed.formattedDate} at ${confirmed.formattedTimeIst}. We could not send a confirmation email, so please save the details above or add it to your Google Calendar.`
+            : `We have received your request for ${confirmed.formattedDate} at ${confirmed.formattedTimeIst}. This time is not confirmed yet. A co-founder will check availability and email ${confirmed.email} within one business day to confirm it or suggest another time.`}
         </p>
 
+        {confirmed.confirmed && (
         <div className="flex flex-wrap items-center gap-3 pt-1">
           {confirmed.meetLink && (
             <a
@@ -514,6 +529,7 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
             </Button>
           </a>
         </div>
+        )}
       </Card>
     );
   }
@@ -852,6 +868,12 @@ export function BookingEmbed({ className }: BookingEmbedProps) {
             </span>
           )}
         </div>
+
+        {!availabilityVerified && !loadingSlots && (
+          <p className="rounded-input border border-gold/40 bg-gold/10 p-3 text-xs text-text">
+            These times are requests. We confirm each one by email within one business day.
+          </p>
+        )}
 
         {loadingSlots ? (
           <div className="flex items-center justify-center gap-2 rounded-input border border-border bg-surface-2/40 py-8 text-xs text-text-muted">
