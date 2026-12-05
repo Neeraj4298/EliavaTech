@@ -10,6 +10,7 @@ import {
 } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
+import { turnstileFailureResponse, verifyTurnstile } from "@/lib/turnstile";
 import { prisma } from "@/lib/db";
 import { sendLeadNotificationEmail } from "@/lib/email";
 
@@ -50,6 +51,9 @@ const chatRequestSchema = z.object({
       MAX_CHAT_CONVERSATION_MESSAGES,
       `Conversation limit of ${MAX_CHAT_CONVERSATION_MESSAGES} messages reached. Please book a consultation or message us on WhatsApp.`
     ),
+  // Required (by the server, in production) for the quote card: the lead form must
+  // pass the same spam check as the contact and pricing forms.
+  turnstileToken: z.string().max(4096).optional(),
   leadCapture: z
     .object({
       name: z.string().trim().min(2).max(100),
@@ -205,10 +209,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { messages, sessionId, leadCapture } = parsed.data;
+    const { messages, sessionId, leadCapture, turnstileToken } = parsed.data;
 
     // Explicit quote request from the chat widget's lead card.
     if (leadCapture) {
+      const turnstile = await verifyTurnstile(turnstileToken, ip);
+      if (!turnstile.ok) {
+        const failure = turnstileFailureResponse(turnstile.reason);
+        return NextResponse.json(
+          {
+            ok: false,
+            fallback: true,
+            errorType: "invalid_request" satisfies ChatErrorType,
+            error: failure.error,
+          },
+          { status: failure.status }
+        );
+      }
       const { leadId, received } = await captureChatLead({
         ...leadCapture,
         sessionId,

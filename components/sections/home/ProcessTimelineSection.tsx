@@ -26,8 +26,10 @@ export function ProcessTimelineSection() {
 
     let cancelled = false;
     let revertFn: (() => void) | undefined;
+    let observer: IntersectionObserver | null = null;
 
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+    const init = () =>
+      Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
       .then(([gsapMod, stMod]) => {
         if (cancelled || !containerRef.current || !lineRef.current) return;
         const gsap = gsapMod.default;
@@ -62,8 +64,27 @@ export function ProcessTimelineSection() {
       })
       .catch(() => {});
 
+    // GSAP (about 110 KB) is only needed once this section is near the viewport,
+    // so it is not downloaded or parsed during the first load.
+    if (typeof IntersectionObserver === "undefined") {
+      void init();
+    } else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            observer?.disconnect();
+            observer = null;
+            void init();
+          }
+        },
+        { rootMargin: "800px 0px" }
+      );
+      observer.observe(containerRef.current);
+    }
+
     return () => {
       cancelled = true;
+      observer?.disconnect();
       revertFn?.();
     };
   }, [prefersReducedMotion]);

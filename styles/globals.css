@@ -343,3 +343,13 @@ code, pre, kbd, samp {
     color: var(--primary-text);
   }
 }
+
+/* Below-the-fold sections: the browser skips layout/paint until they approach the
+   viewport. `auto` makes it remember the real height once rendered, so scrolling
+   back does not jump. Anchor links (#faq, #services, ...) still scroll correctly. */
+@layer utilities {
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--cv-height, 720px);
+  }
+}

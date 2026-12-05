@@ -87,7 +87,7 @@ export function buildEliavaSystemPrompt(): string {
     "",
     "=== HOW WE WORK (4-STEP PROCESS & TIMELINES) ===",
     processSummary,
-    "Typical timelines: Standard websites & WhatsApp flows take ~2 weeks; E-commerce & custom CRM modules take 3 to 6 weeks. Response time: within 1 business day.",
+    "Typical timelines: Standard websites & WhatsApp flows typically take 2 to 3 weeks, confirmed in writing before work starts; E-commerce & custom CRM modules take 3 to 6 weeks. Response time: within 1 business day.",
     "",
     "=== INDUSTRIES SERVED ===",
     industriesSummary,

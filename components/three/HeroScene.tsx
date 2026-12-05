@@ -6,7 +6,6 @@ import { RoundedBox, Environment, Lightformer } from "@react-three/drei";
 import { useTheme } from "next-themes";
 import { Code2, MessageSquare, ShoppingCart, BarChart3 } from "lucide-react";
 import * as THREE from "three";
-import { ParticleField } from "./ParticleField";
 
 if (typeof window !== "undefined") {
   const origWarn = console.warn;
@@ -22,10 +21,10 @@ if (typeof window !== "undefined") {
 }
 
 const ORBIT_TOKENS = [
-  { id: "code", label: "Websites", Icon: Code2, angle: 0, radius: 2.25, yOffset: 0.85 },
-  { id: "chat", label: "WhatsApp AI", Icon: MessageSquare, angle: Math.PI * 0.5, radius: 2.35, yOffset: 0.25 },
-  { id: "cart", label: "E-commerce", Icon: ShoppingCart, angle: Math.PI, radius: 2.25, yOffset: -0.4 },
-  { id: "chart", label: "CRM & ERP", Icon: BarChart3, angle: Math.PI * 1.5, radius: 2.35, yOffset: -0.9 },
+  { id: "code", label: "Websites", Icon: Code2, angle: 0, radius: 1.85, yOffset: 0.85 },
+  { id: "chat", label: "WhatsApp AI", Icon: MessageSquare, angle: Math.PI * 0.5, radius: 1.9, yOffset: 0.25 },
+  { id: "cart", label: "E-commerce", Icon: ShoppingCart, angle: Math.PI, radius: 1.85, yOffset: -0.4 },
+  { id: "chart", label: "CRM & ERP", Icon: BarChart3, angle: Math.PI * 1.5, radius: 1.9, yOffset: -0.9 },
 ] as const;
 
 const LAYER_LABELS = [
@@ -87,6 +86,7 @@ function MonogramRig({
   const tokenMeshRefs = React.useRef<Array<THREE.Group | null>>([]);
 
   const elapsedRef = React.useRef(0);
+  const frameCountRef = React.useRef(0);
 
   const scratchVec = React.useMemo(() => new THREE.Vector3(), []);
   const zeroOffset = React.useMemo(() => new THREE.Vector3(0, 0, 0), []);
@@ -140,6 +140,10 @@ function MonogramRig({
       orbitGroup.current.rotation.y = t * 0.32;
     }
 
+    // Label positions do not need 60 fps: project and write them every second frame.
+    frameCountRef.current += 1;
+    if (frameCountRef.current % 2 !== 0) return;
+
     const tokenPositions = ORBIT_TOKENS.map((_, i) =>
       projectToScreen(
         tokenMeshRefs.current[i] ?? null,
@@ -169,7 +173,7 @@ function MonogramRig({
 
   return (
     <group ref={rootGroup}>
-      <RoundedBox ref={topSlab} args={[2.6, 0.46, 0.68]} radius={0.12} smoothness={4} position={[0, 0.85, 0]}>
+      <RoundedBox ref={topSlab} args={[2.6, 0.46, 0.68]} radius={0.12} smoothness={2} position={[0, 0.85, 0]}>
         <meshStandardMaterial
           color={goldColor}
           emissive={isDark ? "#F2B84B" : "#000000"}
@@ -180,28 +184,24 @@ function MonogramRig({
       </RoundedBox>
 
       {/* Middle Slab: Shorter stepped bar */}
-      <RoundedBox ref={midSlab} args={[1.95, 0.46, 0.68]} radius={0.12} smoothness={4} position={[-0.325, 0, 0]}>
-        <meshPhysicalMaterial
+      <RoundedBox ref={midSlab} args={[1.95, 0.46, 0.68]} radius={0.12} smoothness={2} position={[-0.325, 0, 0]}>
+        <meshStandardMaterial
           color={indigoColor}
           emissive={isDark ? "#7C6CFF" : "#000000"}
           emissiveIntensity={isDark ? 0.28 : 0}
           roughness={isDark ? 0.18 : 0.25}
           metalness={0.35}
-          transmission={isDark ? 0.25 : 0.4}
-          thickness={0.8}
         />
       </RoundedBox>
 
       {/* Bottom Slab: Full width foundation */}
-      <RoundedBox ref={botSlab} args={[2.6, 0.46, 0.68]} radius={0.12} smoothness={4} position={[0, -0.85, 0]}>
-        <meshPhysicalMaterial
+      <RoundedBox ref={botSlab} args={[2.6, 0.46, 0.68]} radius={0.12} smoothness={2} position={[0, -0.85, 0]}>
+        <meshStandardMaterial
           color={baseSlabColor}
           emissive={isDark ? "#4B3FE0" : "#000000"}
           emissiveIntensity={isDark ? 0.14 : 0}
           roughness={isDark ? 0.24 : 0.28}
           metalness={0.45}
-          transmission={0.2}
-          thickness={0.6}
         />
       </RoundedBox>
 
@@ -219,7 +219,7 @@ function MonogramRig({
               position={[x, yOffset, z]}
             >
               <mesh>
-                <sphereGeometry args={[0.13, 16, 16]} />
+                <sphereGeometry args={[0.13, 12, 12]} />
                 <meshStandardMaterial
                   color={indigoColor}
                   emissive={indigoColor}
@@ -316,8 +316,8 @@ export function HeroScene({ active = true }: HeroSceneProps) {
       height: number
     ) => {
       const padX = width < 440 ? 58 : 68;
-      const padTop = 44;
-      const padBottom = 44;
+      const padTop = 48;
+      const padBottom = 58;
 
       for (let i = 0; i < tokens.length; i++) {
         const el = tokenElRefs.current[i];
@@ -348,19 +348,24 @@ export function HeroScene({ active = true }: HeroSceneProps) {
       onPointerDown={handleContainerPointerDown}
       onMouseEnter={() => setExploded(true)}
       onMouseLeave={() => setExploded(false)}
-      className="relative h-[300px] sm:h-[460px] lg:h-[540px] w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing rounded-card border border-border/60 bg-surface/35"
+      className="relative h-[300px] sm:h-[460px] lg:h-[540px] w-full select-none touch-pan-y cursor-grab active:cursor-grabbing bg-transparent"
     >
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={[1, 1.25]}
         frameloop={active ? "always" : "never"}
         camera={{ position: [0, 0.2, 5.4], fov: 42 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        // Supersampling on high-density screens already smooths edges, so MSAA is skipped there.
+        gl={{
+          antialias: typeof window === "undefined" || window.devicePixelRatio < 2,
+          alpha: true,
+          powerPreference: "high-performance",
+        }}
       >
         <ambientLight intensity={isDark ? 0.65 : 1.1} />
         <directionalLight position={[4, 6, 4]} intensity={isDark ? 1.4 : 1.8} />
         <pointLight position={[-4, -2, 3]} intensity={isDark ? 1.1 : 0.7} color={isDark ? "#7C6CFF" : "#4B3FE0"} />
 
-        <Environment resolution={128}>
+        <Environment resolution={128} frames={1}>
           <group rotation={[-Math.PI / 4, -0.3, 0]}>
             <Lightformer intensity={2.2} rotation-x={Math.PI / 2} position={[0, 4, -6]} scale={[8, 8, 1]} />
             <Lightformer intensity={1.4} rotation-y={Math.PI / 2} position={[-5, 1, -1]} scale={[8, 2, 1]} />
@@ -368,7 +373,6 @@ export function HeroScene({ active = true }: HeroSceneProps) {
           </group>
         </Environment>
 
-        <ParticleField isDark={isDark} />
         <MonogramRig
           isDark={isDark}
           exploded={exploded}

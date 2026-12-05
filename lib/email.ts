@@ -91,7 +91,7 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function formatServiceLabel(service?: string): string {
+export function formatServiceLabel(service?: string): string {
   if (!service) return "Not specified";
   return SERVICE_LABELS[service] || service;
 }
@@ -206,8 +206,42 @@ function buildUserEmailContent(payload: LeadEmailPayload, serviceLabel: string, 
  *
  * This function never throws: every failure is returned in `error`.
  */
+interface EmailContent {
+  subject: string;
+  text: string;
+  html: string;
+}
+
+/** Quote / consultation enquiries (contact form, pricing form, chat). */
 export async function sendLeadNotificationEmail(
   payload: LeadEmailPayload
+): Promise<LeadEmailResult> {
+  try {
+    const serviceLabel = formatServiceLabel(payload.service);
+    const budgetLabel = formatBudgetLabel(payload.budgetRange);
+    return await deliverEmails(
+      payload.email,
+      buildTeamEmailContent(payload, serviceLabel, budgetLabel),
+      buildUserEmailContent(payload, serviceLabel, budgetLabel)
+    );
+  } catch (err) {
+    return {
+      sent: false,
+      teamEmailSent: false,
+      userEmailSent: false,
+      error: `Email setup error: ${err instanceof Error ? err.message : "Unknown error"}`,
+    };
+  }
+}
+
+/**
+ * Sends one email to the team and one to the visitor, trying each configured
+ * provider in turn. Never throws: failures are returned in `error`.
+ */
+async function deliverEmails(
+  visitorEmail: string,
+  teamContent: EmailContent,
+  userContent: EmailContent
 ): Promise<LeadEmailResult> {
   const failed = (error: string): LeadEmailResult => ({
     sent: false,
@@ -223,11 +257,6 @@ export async function sendLeadNotificationEmail(
       getEnvValue("GMAIL_APP_PASSWORD") || getEnvValue("SMTP_PASS")
     ).replace(/\s+/g, "");
     const resendApiKey = getEnvValue("RESEND_API_KEY");
-
-    const serviceLabel = formatServiceLabel(payload.service);
-    const budgetLabel = formatBudgetLabel(payload.budgetRange);
-    const teamContent = buildTeamEmailContent(payload, serviceLabel, budgetLabel);
-    const userContent = buildUserEmailContent(payload, serviceLabel, budgetLabel);
 
     type Sender = (msg: {
       to: string;
@@ -314,7 +343,7 @@ export async function sendLeadNotificationEmail(
         try {
           await provider.send({
             to: notifyEmail,
-            replyTo: payload.email,
+            replyTo: visitorEmail,
             subject: teamContent.subject,
             text: teamContent.text,
             html: teamContent.html,
@@ -332,7 +361,7 @@ export async function sendLeadNotificationEmail(
       if (!userEmailSent) {
         try {
           await provider.send({
-            to: payload.email,
+            to: visitorEmail,
             replyTo: notifyEmail,
             subject: userContent.subject,
             text: userContent.text,
@@ -361,5 +390,166 @@ export async function sendLeadNotificationEmail(
     return failed(
       `Email setup error: ${err instanceof Error ? err.message : "Unknown error"}`
     );
+  }
+}
+
+export interface BookingEmailPayload {
+  leadId?: string;
+  name: string;
+  email: string;
+  phone?: string;
+  service?: string;
+  notes?: string;
+  formattedDate: string;
+  formattedTimeIst: string;
+  meetLink: string | null;
+  addToGoogleCalendarUrl: string;
+  /**
+   * true  = a Google Calendar event exists, the time is reserved.
+   * false = the time was only requested (calendar not connected or sync failed);
+   *         the team must confirm it manually.
+   */
+  confirmed: boolean;
+}
+
+const EMAIL_SHELL_STYLE =
+  "font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #0b0d14; color: #f3f4f6; border-radius: 12px; border: 1px solid #1f2437;";
+
+function buildBookingTeamEmail(payload: BookingEmailPayload, serviceLabel: string): EmailContent {
+  const status = payload.confirmed ? "CONFIRMED (calendar event created)" : "REQUESTED: NOT in the calendar, please confirm manually";
+  const when = `${payload.formattedDate}, ${payload.formattedTimeIst}`;
+  const lines: Array<[string, string]> = [
+    ["Status", status],
+    ["When", when],
+    ["Name", payload.name],
+    ["Email", payload.email],
+    ["Phone / WhatsApp", payload.phone || "Not provided"],
+    ["Topic", serviceLabel],
+    ["Google Meet", payload.meetLink || "Not created yet"],
+    ["Reference ID", payload.leadId || "N/A"],
+  ];
+  if (payload.notes) lines.push(["Notes", payload.notes]);
+
+  return {
+    subject: singleLine(
+      `${payload.confirmed ? "Discovery call booked" : "Discovery call REQUEST (needs confirming)"}: ${payload.name}, ${when}`
+    ),
+    text: [
+      payload.confirmed
+        ? "A visitor booked a discovery call on EliavaTech:"
+        : "A visitor requested a discovery call. The time is NOT reserved in Google Calendar, please confirm or reschedule by email:",
+      "",
+      ...lines.map(([k, v]) => `${k}: ${v}`),
+    ].join("\n"),
+    html: `<div style="${EMAIL_SHELL_STYLE}">
+      <h2 style="margin: 0 0 16px; font-size: 20px; color: #ffffff;">${payload.confirmed ? "Discovery call booked" : "Discovery call requested"}</h2>
+      ${lines
+        .map(
+          ([k, v]) =>
+            `<p style="margin: 0 0 6px; font-size: 14px;"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v).replace(/\n/g, "<br />")}</p>`
+        )
+        .join("")}
+    </div>`,
+  };
+}
+
+function buildBookingUserEmail(payload: BookingEmailPayload, serviceLabel: string): EmailContent {
+  const when = `${payload.formattedDate}, ${payload.formattedTimeIst}`;
+  const contact = `${BUSINESS.email} / ${BUSINESS.phoneDisplay}`;
+  const meet = payload.meetLink
+    ? `Google Meet link: ${payload.meetLink}`
+    : "The Google Meet link will be sent in your calendar invitation.";
+
+  const textLines = payload.confirmed
+    ? [
+        `Hi ${payload.name},`,
+        "",
+        `Your 30-minute discovery call with ${BUSINESS.name} is confirmed.`,
+        "",
+        `When: ${when}`,
+        `Topic: ${serviceLabel}`,
+        meet,
+        `Add to Google Calendar: ${payload.addToGoogleCalendarUrl}`,
+        "",
+        `Need to change the time? Reply to this email or contact ${contact}.`,
+        "",
+        "Warm regards,",
+        `The ${BUSINESS.name} Team`,
+      ]
+    : [
+        `Hi ${payload.name},`,
+        "",
+        `Thank you for requesting a discovery call with ${BUSINESS.name}.`,
+        "",
+        `Requested time: ${when}`,
+        `Topic: ${serviceLabel}`,
+        "",
+        "Your time is NOT confirmed yet. A co-founder will check availability and confirm by email within one business day, or suggest another time.",
+        "",
+        `Questions? Reply to this email or contact ${contact}.`,
+        "",
+        "Warm regards,",
+        `The ${BUSINESS.name} Team`,
+      ];
+
+  const heading = payload.confirmed
+    ? `Hi ${escapeHtml(payload.name)}, your call is confirmed.`
+    : `Hi ${escapeHtml(payload.name)}, we received your call request.`;
+  const intro = payload.confirmed
+    ? `Your 30-minute discovery call with <strong>${BUSINESS.name}</strong> is booked.`
+    : `Thank you for requesting a discovery call. <strong>Your time is not confirmed yet.</strong> A co-founder will check availability and confirm by email within one business day, or suggest another time.`;
+
+  return {
+    subject: payload.confirmed
+      ? singleLine(`Your discovery call is confirmed: ${when}`)
+      : singleLine(`We received your call request for ${when}`),
+    text: textLines.join("\n"),
+    html: `<div style="${EMAIL_SHELL_STYLE}">
+      <h2 style="margin: 0 0 12px; font-size: 20px; color: #ffffff;">${heading}</h2>
+      <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #d1d5db;">${intro}</p>
+      <div style="padding: 16px; border-radius: 8px; background-color: #121624; border: 1px solid #1f2437; margin-bottom: 16px;">
+        <p style="margin: 0 0 6px; font-size: 14px;"><strong>${payload.confirmed ? "When" : "Requested time"}:</strong> ${escapeHtml(when)}</p>
+        <p style="margin: 0 0 6px; font-size: 14px;"><strong>Topic:</strong> ${escapeHtml(serviceLabel)}</p>
+        ${
+          payload.confirmed
+            ? `<p style="margin: 0; font-size: 14px;"><strong>Google Meet:</strong> ${
+                payload.meetLink
+                  ? `<a href="${escapeHtml(payload.meetLink)}" style="color: #8b7ffc;">${escapeHtml(payload.meetLink)}</a>`
+                  : "link will arrive in your calendar invitation"
+              }</p>`
+            : ""
+        }
+      </div>
+      ${
+        payload.confirmed
+          ? `<p style="margin: 0 0 16px;"><a href="${escapeHtml(payload.addToGoogleCalendarUrl)}" style="color: #8b7ffc; font-size: 14px;">Add to Google Calendar</a></p>`
+          : ""
+      }
+      <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #9ca3af;">
+        Questions? Reply to this email or reach us at <a href="mailto:${BUSINESS.email}" style="color: #8b7ffc;">${BUSINESS.email}</a> / <strong>${BUSINESS.phoneDisplay}</strong>.<br /><br />
+        Warm regards,<br /><strong style="color: #ffffff;">The ${BUSINESS.name} Team</strong>
+      </p>
+    </div>`,
+  };
+}
+
+/** Discovery-call bookings: their own team + visitor templates (not the quote template). */
+export async function sendBookingConfirmationEmail(
+  payload: BookingEmailPayload
+): Promise<LeadEmailResult> {
+  try {
+    const serviceLabel = formatServiceLabel(payload.service);
+    return await deliverEmails(
+      payload.email,
+      buildBookingTeamEmail(payload, serviceLabel),
+      buildBookingUserEmail(payload, serviceLabel)
+    );
+  } catch (err) {
+    return {
+      sent: false,
+      teamEmailSent: false,
+      userEmailSent: false,
+      error: `Booking email error: ${err instanceof Error ? err.message : "Unknown error"}`,
+    };
   }
 }

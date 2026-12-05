@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { contactFormSchema } from "@/lib/contact-schema";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { turnstileFailureResponse, verifyTurnstile } from "@/lib/turnstile";
 import { prisma } from "@/lib/db";
 import { sendLeadNotificationEmail } from "@/lib/email";
 import { BUSINESS } from "@/content/site";
@@ -87,15 +87,10 @@ export async function POST(req: NextRequest) {
     // Spam protection applies to every form that posts here (contact + pricing).
     const turnstile = await verifyTurnstile(data.turnstileToken, ip);
     if (!turnstile.ok) {
+      const failure = turnstileFailureResponse(turnstile.reason);
       return NextResponse.json(
-        {
-          ok: false,
-          error:
-            turnstile.reason === "unavailable"
-              ? "We could not run the spam check right now. Please try again in a moment."
-              : "Spam protection check failed. Please complete the check and try again.",
-        },
-        { status: 400 }
+        { ok: false, error: failure.error },
+        { status: failure.status }
       );
     }
 

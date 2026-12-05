@@ -25,12 +25,66 @@ export function CookieBanner() {
   );
   const consent = useCookieConsent();
 
-  const visible = mounted && consent === null;
+  // The banner is armed on the first interaction (scroll, tap, key) or after 12 s.
+  // It is a large block of text: appearing late in the initial render it would
+  // become the page's Largest Contentful Paint. No analytics cookies are set
+  // before consent, so showing it a moment later is safe.
+  const [armed, setArmed] = React.useState(false);
+  React.useEffect(() => {
+    if (consent !== null || armed) return;
+    const events: Array<keyof WindowEventMap> = [
+      "scroll",
+      "pointerdown",
+      "keydown",
+      "touchstart",
+    ];
+    const arm = () => {
+      cleanup();
+      setArmed(true);
+    };
+    const timer = window.setTimeout(arm, 12_000);
+    function cleanup() {
+      window.clearTimeout(timer);
+      events.forEach((e) => window.removeEventListener(e, arm));
+    }
+    events.forEach((e) =>
+      window.addEventListener(e, arm, { once: true, passive: true })
+    );
+    return cleanup;
+  }, [consent, armed]);
+
+  const visible = mounted && consent === null && armed;
+  const bannerRef = React.useRef<HTMLElement | null>(null);
+
+  // Publish the banner height as a CSS variable so the floating chat launcher can sit
+  // above it without watching the whole DOM for mutations.
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const banner = bannerRef.current;
+    if (!visible || !banner) {
+      root.style.setProperty("--cookie-banner-offset", "0px");
+      return;
+    }
+    const publish = () =>
+      root.style.setProperty(
+        "--cookie-banner-offset",
+        banner.offsetHeight > 0 ? `${banner.offsetHeight + 12}px` : "0px"
+      );
+    publish();
+    if (typeof ResizeObserver === "undefined") return () => root.style.setProperty("--cookie-banner-offset", "0px");
+    const observer = new ResizeObserver(publish);
+    observer.observe(banner);
+    return () => {
+      observer.disconnect();
+      root.style.setProperty("--cookie-banner-offset", "0px");
+    };
+  }, [visible]);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.aside
+          ref={bannerRef}
           data-cookie-banner
           role="region"
           aria-label="Cookie and analytics consent"
