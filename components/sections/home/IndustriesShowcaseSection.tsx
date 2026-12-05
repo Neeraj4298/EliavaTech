@@ -19,7 +19,7 @@ export function IndustriesShowcaseSection() {
     INDUSTRY_ITEMS.find((i) => i.slug === selectedSlug) ?? INDUSTRY_ITEMS[0];
 
   return (
-    <Section id="industries" className="cv-auto [--cv-height:900px]">
+    <Section id="industries" className="cv-auto [--cv-height:1008px] md:[--cv-height:1096px] lg:[--cv-height:828px]">
       <div className="space-y-10">
         <SectionHeading
           eyebrow="Industry Solution Bundles"

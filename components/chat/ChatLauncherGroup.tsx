@@ -61,7 +61,8 @@ export function ChatLauncherGroup({
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, x: 8, scale: 0.96 }}
             transition={{ duration: MOTION_DURATION.base, ease: EASE_STANDARD }}
-            className="glass-surface mb-2 flex items-center gap-2 rounded-pill border border-border px-3.5 py-2 text-xs font-medium text-text shadow-[var(--shadow-card-hover)]"
+            // Absolutely positioned so showing it never changes the dock's size (no layout shift).
+            className="glass-surface absolute bottom-0 right-full mb-2 mr-3 flex items-center gap-2 rounded-pill border border-border px-3.5 py-2 text-xs font-medium text-text shadow-[var(--shadow-card-hover)]"
           >
             <button
               type="button"

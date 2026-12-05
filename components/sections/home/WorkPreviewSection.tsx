@@ -18,7 +18,7 @@ import { TiltCard } from "@/components/motion/TiltCard";
  */
 export function WorkPreviewSection() {
   return (
-    <Section className="cv-auto [--cv-height:800px] border-t border-border/60 bg-surface/40" id="work">
+    <Section className="cv-auto [--cv-height:1638px] md:[--cv-height:1930px] lg:[--cv-height:927px] border-t border-border/60 bg-surface/40" id="work">
       <div className="space-y-12">
         <SectionHeading
           eyebrow="Concept Projects · Proof of Capability"
