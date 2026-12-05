@@ -25,7 +25,35 @@ export function CookieBanner() {
   );
   const consent = useCookieConsent();
 
-  const visible = mounted && consent === null;
+  // The banner is armed on the first interaction (scroll, tap, key) or after 12 s.
+  // It is a large block of text: appearing late in the initial render it would
+  // become the page's Largest Contentful Paint. No analytics cookies are set
+  // before consent, so showing it a moment later is safe.
+  const [armed, setArmed] = React.useState(false);
+  React.useEffect(() => {
+    if (consent !== null || armed) return;
+    const events: Array<keyof WindowEventMap> = [
+      "scroll",
+      "pointerdown",
+      "keydown",
+      "touchstart",
+    ];
+    const arm = () => {
+      cleanup();
+      setArmed(true);
+    };
+    const timer = window.setTimeout(arm, 12_000);
+    function cleanup() {
+      window.clearTimeout(timer);
+      events.forEach((e) => window.removeEventListener(e, arm));
+    }
+    events.forEach((e) =>
+      window.addEventListener(e, arm, { once: true, passive: true })
+    );
+    return cleanup;
+  }, [consent, armed]);
+
+  const visible = mounted && consent === null && armed;
   const bannerRef = React.useRef<HTMLElement | null>(null);
 
   // Publish the banner height as a CSS variable so the floating chat launcher can sit
