@@ -17,10 +17,12 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { INDUSTRY_ITEMS } from "@/content/navigation";
-import { INDUSTRY_SHOWCASE } from "@/content/industry-showcase";
+import {
+  INDUSTRY_SHOWCASE,
+  type ShowcaseData,
+} from "@/content/industry-showcase";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import {
@@ -42,6 +44,15 @@ const INDUSTRY_ICONS: Record<
   retail: Store,
   manufacturing: Factory,
   "professional-services": Briefcase,
+};
+
+const STATUS_DOT_CLASSES: Record<
+  ShowcaseData["preview"]["rows"][number]["tone"],
+  string
+> = {
+  success: "bg-success",
+  primary: "bg-primary",
+  gold: "bg-gold",
 };
 
 export function IndustriesShowcaseSection() {
@@ -89,7 +100,7 @@ export function IndustriesShowcaseSection() {
   return (
     <Section
       id="industries"
-      className="cv-auto [--cv-height:1008px] md:[--cv-height:1096px] lg:[--cv-height:828px]"
+      className="cv-auto [--cv-height:860px] md:[--cv-height:880px] lg:[--cv-height:760px]"
     >
       <div className="space-y-8 md:space-y-10">
         <SectionHeading
@@ -139,7 +150,7 @@ export function IndustriesShowcaseSection() {
                     onClick={() => setSelectedSlug(item.slug)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
                     className={cn(
-                      "relative snap-start shrink-0 lg:flex-1 min-h-11 inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-small font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                      "snap-start shrink-0 lg:flex-1 min-h-11 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-small font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                       isSelected
                         ? "border border-border bg-surface text-text"
                         : "border border-transparent text-text-muted hover:text-text"
@@ -148,18 +159,12 @@ export function IndustriesShowcaseSection() {
                     <IconComp
                       className={cn(
                         "h-4 w-4 shrink-0 transition-colors",
-                        isSelected ? "text-primary" : "text-current"
+                        isSelected ? "text-primary" : "text-text-muted"
                       )}
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
                     <span>{item.tabLabel}</span>
-                    {isSelected && (
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-primary"
-                      />
-                    )}
                   </button>
                 );
               })}
@@ -173,7 +178,7 @@ export function IndustriesShowcaseSection() {
             aria-labelledby={`industry-tab-${activeIndustry.slug}`}
             variant="default"
             padding="none"
-            className="mt-5 overflow-hidden"
+            className="mt-5 overflow-hidden shadow-none"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -183,41 +188,35 @@ export function IndustriesShowcaseSection() {
                 exit={{ opacity: 1 }}
                 className="grid grid-cols-1 lg:grid-cols-12 lg:h-[460px]"
               >
-                {/* Left Column: Eyebrow, Promise, 3 Short Points, Actions */}
+                {/* Left Column: Promise, 3 Short Points, Actions (justify-between on shared grid padding) */}
                 <motion.div
                   initial={
-                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }
+                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }
                   }
                   animate={
                     prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
                   }
                   exit={
-                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }
+                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }
                   }
                   transition={{
                     duration: prefersReducedMotion ? 0 : MOTION_DURATION.base,
                     ease: EASE_STANDARD,
                   }}
-                  className="lg:col-span-5 flex flex-col justify-center gap-8 p-6 lg:p-12"
+                  className="lg:col-span-5 bg-surface flex flex-col justify-between gap-6 p-6 sm:p-8 lg:p-10"
                 >
-                  <div className="space-y-3">
-                    <p className="text-xs font-medium text-primary">
-                      {activeIndustry.tabLabel}
-                    </p>
-                    <h3 className="text-h2 line-clamp-2">
-                      {activeShowcase.promise}
-                    </h3>
-                  </div>
+                  <h3 className="text-h2 line-clamp-2">
+                    {activeShowcase.promise}
+                  </h3>
 
                   <ul className="space-y-3">
                     {activeShowcase.points.map((point) => (
                       <li key={point} className="flex items-center gap-3">
-                        <span
+                        <Check
                           aria-hidden="true"
-                          className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success"
-                        >
-                          <Check className="h-3 w-3" strokeWidth={2} />
-                        </span>
+                          className="h-4 w-4 shrink-0 text-primary"
+                          strokeWidth={2}
+                        />
                         <span className="text-body font-medium text-text">
                           {point}
                         </span>
@@ -244,96 +243,104 @@ export function IndustriesShowcaseSection() {
                   </div>
                 </motion.div>
 
-                {/* Right Column: Product Preview Stack */}
-                <div
-                  className="lg:col-span-7 relative flex items-center justify-center bg-surface-2/60 p-6 lg:p-12 border-t lg:border-t-0 lg:border-l border-border"
-                  style={{
-                    backgroundImage: [
-                      "radial-gradient(circle at top right, color-mix(in srgb, var(--primary) 8%, transparent) 0%, transparent 65%)",
-                      "radial-gradient(var(--border) 1px, transparent 1px)",
-                    ].join(", "),
-                    backgroundSize: "100% 100%, 20px 20px",
+                {/* Right Column: Flat bg-surface-2/40 with Single Unified Preview Card */}
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }
+                  }
+                  animate={
+                    prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+                  }
+                  exit={
+                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }
+                  }
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : MOTION_DURATION.base,
+                    ease: EASE_STANDARD,
                   }}
+                  className="lg:col-span-7 flex flex-col justify-center items-stretch bg-surface-2/40 p-6 sm:p-8 lg:p-10 border-t lg:border-t-0 lg:border-l border-border"
                 >
-                  <div className="relative z-10 w-full max-w-md flex flex-col gap-3 lg:gap-0">
-                    {/* 1) Browser-Style Card */}
-                    <div className="rounded-card border border-border bg-surface shadow-none overflow-hidden">
-                      <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-                        <span className="text-small font-medium text-text">
-                          {activeShowcase.preview.title}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
-                          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-success" />
-                          <span>Live</span>
-                        </span>
-                      </div>
-
-                      <div className="divide-y divide-border">
-                        {activeShowcase.preview.rows.map((row, idx) => (
-                          <motion.div
-                            key={row.title}
-                            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
-                            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                            transition={{
-                              duration: prefersReducedMotion ? 0 : MOTION_DURATION.base,
-                              delay: prefersReducedMotion ? 0 : idx * STAGGER_SIBLINGS,
-                              ease: EASE_STANDARD,
-                            }}
-                            className="flex items-center justify-between gap-3 px-4 py-3"
-                          >
-                            <div className="min-w-0">
-                              <p className="truncate text-small font-medium text-text">
-                                {row.title}
-                              </p>
-                              <p className="truncate text-xs text-text-muted">
-                                {row.meta}
-                              </p>
-                            </div>
-                            <Badge variant={row.tone} size="sm" dot className="shrink-0">
-                              {row.status}
-                            </Badge>
-                          </motion.div>
-                        ))}
-                      </div>
+                  <div className="w-full lg:h-full flex flex-col justify-between rounded-card border border-border ring-1 ring-inset ring-border/60 bg-surface overflow-hidden shadow-none">
+                    {/* Card Header */}
+                    <div className="shrink-0 border-b border-border px-4 py-3">
+                      <span className="text-small font-medium text-text">
+                        {activeShowcase.preview.title}
+                      </span>
                     </div>
 
-                    {/* 2) Overlapping WhatsApp-Style Bubble Card */}
-                    <motion.div
-                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-                      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                      transition={{
-                        duration: prefersReducedMotion ? 0 : MOTION_DURATION.base,
-                        delay: prefersReducedMotion
-                          ? 0
-                          : activeShowcase.preview.rows.length * STAGGER_SIBLINGS,
-                        ease: EASE_STANDARD,
-                      }}
-                      className="relative z-10 rounded-card border border-border bg-surface p-4 lg:-mt-4 lg:ml-8 lg:translate-y-1"
-                    >
-                      <div className="flex items-start gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-success/15 text-success"
+                    {/* 3 Data Rows */}
+                    <div className="flex-1 grid grid-rows-3 divide-y divide-border">
+                      {activeShowcase.preview.rows.map((row, idx) => (
+                        <motion.div
+                          key={row.title}
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 1 }
+                              : { opacity: 0, y: 6 }
+                          }
+                          animate={
+                            prefersReducedMotion
+                              ? { opacity: 1 }
+                              : { opacity: 1, y: 0 }
+                          }
+                          transition={{
+                            duration: prefersReducedMotion
+                              ? 0
+                              : MOTION_DURATION.base,
+                            delay: prefersReducedMotion
+                              ? 0
+                              : idx * STAGGER_SIBLINGS,
+                            ease: EASE_STANDARD,
+                          }}
+                          className="min-h-[56px] flex items-center justify-between gap-3 px-4 py-3"
                         >
-                          <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        </span>
-                        <div className="space-y-1.5 min-w-0">
-                          <p className="text-small text-text">
+                          <div className="min-w-0">
+                            <p className="truncate text-small font-medium text-text">
+                              {row.title}
+                            </p>
+                            <p className="truncate text-xs text-text-muted tabular-nums">
+                              {row.meta}
+                            </p>
+                          </div>
+                          <span className="shrink-0 inline-flex items-center gap-2 text-xs font-medium text-text">
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "h-1.5 w-1.5 rounded-full shrink-0",
+                                STATUS_DOT_CLASSES[row.tone]
+                              )}
+                            />
+                            <span>{row.status}</span>
+                          </span>
+                        </motion.div>
+                      ))}
+                    </div>
+
+                    {/* Merged WhatsApp Footer Section */}
+                    <div className="shrink-0 border-t border-border bg-surface-2/30 px-4 py-3">
+                      <div className="flex items-start gap-2.5">
+                        <MessageCircle
+                          aria-hidden="true"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-text-muted"
+                          strokeWidth={1.5}
+                        />
+                        <div className="min-w-0 space-y-1">
+                          <p className="text-small text-text leading-snug">
                             {activeShowcase.preview.message.text}
                           </p>
                           <p className="inline-flex items-center gap-1.5 text-xs text-text-muted">
                             <CheckCheck
-                              className="h-3.5 w-3.5 shrink-0 text-success"
-                              strokeWidth={1.75}
                               aria-hidden="true"
+                              className="h-3.5 w-3.5 shrink-0 text-text-muted"
+                              strokeWidth={1.5}
                             />
                             <span>{activeShowcase.preview.message.note}</span>
                           </p>
                         </div>
                       </div>
-                    </motion.div>
+                    </div>
                   </div>
-                </div>
+                </motion.div>
               </motion.div>
             </AnimatePresence>
           </Card>

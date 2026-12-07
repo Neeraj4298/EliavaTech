@@ -2,6 +2,7 @@ export interface ProblemCardData {
   id: string;
   title: string;
   promise: string;
+  outcome: string;
   icon: "SearchX" | "ClipboardList" | "UserMinus" | "MessageCircleQuestion" | "Workflow";
   serviceLabel: string;
   serviceHref: string;
@@ -26,6 +27,10 @@ export interface StatPointData {
   id: string;
   value: number;
   suffix: string;
+  /** Optional static range suffix rendered at the same scale as the number (e.g. "–3"). */
+  numberSuffix?: string;
+  /** Compact baseline unit label (e.g. "lines", "h", "weeks"). */
+  unit?: string;
   label: string;
   description: string;
 }
@@ -53,40 +58,45 @@ export const HERO_CONTENT = {
 export const PROBLEM_CARDS: ProblemCardData[] = [
   {
     id: "not-found-online",
-    title: "Not found online",
-    promise: "Rank clearly on Google when local customers search.",
+    title: "Invisible online",
+    promise: "Show up when local customers search.",
+    outcome: "Visible in local search",
     icon: "SearchX",
     serviceLabel: "Websites",
     serviceHref: "/services/web-development",
   },
   {
     id: "manual-orders",
-    title: "Manual orders",
-    promise: "Replace notebook orders with online checkout and UPI.",
+    title: "Orders on paper",
+    promise: "Take orders and UPI payments online.",
+    outcome: "Paid by UPI",
     icon: "ClipboardList",
     serviceLabel: "E-commerce",
     serviceHref: "/services/ecommerce",
   },
   {
     id: "lost-leads",
-    title: "Lost leads",
-    promise: "Capture every website and WhatsApp lead in one place.",
+    title: "Lost enquiries",
+    promise: "Every website and WhatsApp lead saved in one inbox.",
+    outcome: "Every enquiry saved",
     icon: "UserMinus",
     serviceLabel: "WhatsApp & AI",
     serviceHref: "/services/whatsapp-ai-automation",
   },
   {
     id: "repeated-questions",
-    title: "Repeated queries",
-    promise: "Automate timings, pricing, and booking replies 24/7.",
+    title: "Same questions",
+    promise: "Answer timings and pricing automatically, any hour.",
+    outcome: "Instant replies",
     icon: "MessageCircleQuestion",
     serviceLabel: "WhatsApp & AI",
     serviceHref: "/services/whatsapp-ai-automation",
   },
   {
     id: "inefficient-processes",
-    title: "Scattered operations",
-    promise: "Unify billing, stock, and team tasks in one dashboard.",
+    title: "Scattered tools",
+    promise: "Billing, stock and tasks in one dashboard.",
+    outcome: "One dashboard",
     icon: "Workflow",
     serviceLabel: "Custom Software",
     serviceHref: "/services/custom-software",
@@ -167,6 +177,8 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
     id: "service-lines",
     value: 5,
     suffix: " Lines",
+    numberSuffix: "",
+    unit: "lines",
     label: "Integrated Service Lines",
     description:
       "Websites, e-commerce, WhatsApp AI, custom CRM, and cloud care.",
@@ -175,6 +187,8 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
     id: "response-time",
     value: 24,
     suffix: "h",
+    numberSuffix: "",
+    unit: "h",
     label: "Target Reply Time",
     description:
       "We aim to reply directly from our founding team within one business day.",
@@ -183,6 +197,8 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
     id: "typical-launch",
     value: 2,
     suffix: "–3 Weeks",
+    numberSuffix: "–3",
+    unit: "weeks",
     label: "Typical Website & Flow Launch",
     description:
       "Typically 2 to 3 weeks, confirmed in writing before we start. The clock starts when we receive your content.",
@@ -196,6 +212,14 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
       "Honest launch pricing and documented deliverables. After full payment, the domain, code and data are yours.",
   },
 ];
+
+export const WHY_ELIAVA_LEDGER: StatPointData[] = WHY_ELIAVA_STATS.slice(0, 3);
+
+export const WHY_ELIAVA_OWNERSHIP = {
+  label: WHY_ELIAVA_STATS[3].label,
+  description: WHY_ELIAVA_STATS[3].description,
+  items: ["Domain", "Code", "Customer data"] as const,
+};
 
 export const HOME_FAQS: FAQItemData[] = [
   {
