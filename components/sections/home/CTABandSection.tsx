@@ -3,7 +3,6 @@
 import * as React from "react";
 import { FINAL_CTA_CONTENT } from "@/content/home";
 import { Section } from "@/components/layout/Section";
-import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
@@ -15,7 +14,7 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
  */
 export function CTABandSection() {
   return (
-    <Section className="border-t border-border/60">
+    <Section className="cv-auto [--cv-height:443px] md:[--cv-height:634px] lg:[--cv-height:655px] border-t border-border/60">
       <div className="relative overflow-hidden rounded-card border border-primary/40 bg-surface-2 p-8 sm:p-12 md:p-16 text-center shadow-[var(--shadow-card-hover)]">
         <div
           aria-hidden="true"
@@ -26,11 +25,11 @@ export function CTABandSection() {
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-3xl space-y-6">
+        <div className="relative z-10 mx-auto max-w-3xl space-y-5">
           <Reveal>
-            <Badge variant="gold" size="md" dot>
+            <p className="font-mono text-xs font-medium text-primary">
               We reply within one business day
-            </Badge>
+            </p>
           </Reveal>
 
           <SplitHeading

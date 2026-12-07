@@ -33,7 +33,7 @@ export const WORK_PROJECTS: ConceptProjectDetail[] = [
       "WhatsApp reminder sent two hours before the appointment, with a 1-tap reschedule option",
       "Front-desk day-sheet dashboard showing confirmed, pending, and walk-in patients",
     ],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "WhatsApp Business API", "n8n"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "WhatsApp click-to-chat", "n8n"],
     capabilitiesProven: [
       "End-to-end slot reservation flow without phone calls",
       "Automated WhatsApp messages for confirmations and reminders",
@@ -87,7 +87,7 @@ export const WORK_PROJECTS: ConceptProjectDetail[] = [
       "Automated WhatsApp brochure delivery on form submission",
       "Agent follow-up task queue with overdue lead highlights",
     ],
-    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "n8n", "WhatsApp Business API"],
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "n8n", "WhatsApp click-to-chat"],
     capabilitiesProven: [
       "Interactive movement of leads across the 4-stage real estate sales pipeline",
       "Preview of automated WhatsApp brochures and site-visit confirmations",
