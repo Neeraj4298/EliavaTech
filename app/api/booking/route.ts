@@ -7,7 +7,7 @@ import {
 } from "@/lib/email";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getClientIp } from "@/lib/request-ip";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { turnstileFailureResponse, verifyTurnstile } from "@/lib/turnstile";
 import { prisma } from "@/lib/db";
 import { BUSINESS } from "@/content/site";
 
@@ -91,15 +91,10 @@ export async function POST(req: NextRequest) {
     const data = parsed.data;
     const turnstile = await verifyTurnstile(data.turnstileToken, ip);
     if (!turnstile.ok) {
+      const failure = turnstileFailureResponse(turnstile.reason);
       return NextResponse.json(
-        {
-          ok: false,
-          error:
-            turnstile.reason === "unavailable"
-              ? "We could not run the spam check right now. Please try again in a moment."
-              : "Spam protection check failed. Please complete the check and try again.",
-        },
-        { status: 400 }
+        { ok: false, error: failure.error },
+        { status: failure.status }
       );
     }
     const serviceLabel = formatServiceLabel(data.service);
@@ -128,6 +123,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // "Confirmed" means a Google Calendar event really exists. If Google is not
+    // connected or the event could not be created, the visitor only REQUESTED the
+    // time (it is not reserved, and may clash with another booking): we say so
+    // instead of claiming a confirmation.
+    const confirmed = meeting.googleCalendarSynced && Boolean(meeting.eventId);
+
     let savedLeadId: string | undefined;
     if (prisma) {
       try {
@@ -138,9 +139,12 @@ export async function POST(req: NextRequest) {
             phone: phone ?? null,
             company: null,
             service: data.service,
-            budgetRange: `${meeting.formattedDate}, ${meeting.formattedTimeIst}`,
+            // The call time goes in the message, never in the budget field.
+            budgetRange: null,
             message: [
-              `Google Calendar Discovery Call: ${meeting.formattedDate} (${meeting.formattedTimeIst})`,
+              confirmed
+                ? `Discovery call CONFIRMED: ${meeting.formattedDate} (${meeting.formattedTimeIst})`
+                : `Discovery call REQUESTED, not in the calendar, confirm manually: ${meeting.formattedDate} (${meeting.formattedTimeIst})`,
               meeting.meetLink ? `Google Meet: ${meeting.meetLink}` : "",
               notes ? `Notes: ${notes}` : "",
             ]
@@ -168,6 +172,7 @@ export async function POST(req: NextRequest) {
         formattedTimeIst: meeting.formattedTimeIst,
         meetLink: meeting.meetLink,
         addToGoogleCalendarUrl: meeting.addToGoogleCalendarUrl,
+        confirmed,
       }),
       postWebhook({
         type: "google_calendar_booking",
@@ -185,12 +190,15 @@ export async function POST(req: NextRequest) {
         calendarEventUrl: meeting.calendarEventUrl,
         addToGoogleCalendarUrl: meeting.addToGoogleCalendarUrl,
         googleCalendarSynced: meeting.googleCalendarSynced,
+        status: confirmed ? "confirmed" : "requested",
         createdAt: new Date().toISOString(),
       }),
     ]);
 
+    // A confirmed booking exists in the calendar. A mere request must have reached
+    // us by another channel (database, team email or webhook), otherwise it is lost.
     const delivered =
-      meeting.googleCalendarSynced ||
+      confirmed ||
       Boolean(savedLeadId) ||
       emailResult.teamEmailSent ||
       webhookSent;
@@ -214,6 +222,8 @@ export async function POST(req: NextRequest) {
       calendarEventUrl: meeting.calendarEventUrl,
       addToGoogleCalendarUrl: meeting.addToGoogleCalendarUrl,
       googleCalendarSynced: meeting.googleCalendarSynced,
+      confirmed,
+      status: confirmed ? "confirmed" : "requested",
       userEmailSent: emailResult.userEmailSent,
     });
   } catch (err) {

@@ -47,7 +47,7 @@ export function WhatsAppDemo() {
               <span className="font-heading text-small font-semibold text-text">CarePlus Clinic</span>
               <Badge variant="success" size="sm" dot>Automated</Badge>
             </div>
-            <p className="text-xs text-text-muted">WhatsApp Business API + n8n</p>
+            <p className="text-xs text-text-muted">WhatsApp + n8n (concept demo)</p>
           </div>
         </div>
         <div className="flex items-center gap-2">

@@ -75,6 +75,24 @@ export function TurnstileWidget({ id, onToken }: TurnstileWidgetProps) {
     onTokenRef.current = onToken;
   }, [onToken]);
 
+  // A page can host several widgets (contact form + booking form) sharing one
+  // <Script>. next/script only reports "ready" reliably to the first instance, so
+  // every widget also watches for the global itself.
+  React.useEffect(() => {
+    if (scriptReady || widgetUnavailable) return;
+    let attempts = 0;
+    const timer = window.setInterval(() => {
+      attempts += 1;
+      if (window.turnstile) {
+        window.clearInterval(timer);
+        setScriptReady(true);
+      } else if (attempts > 100) {
+        window.clearInterval(timer); // ~15 s: give up, onError handles real failures
+      }
+    }, 150);
+    return () => window.clearInterval(timer);
+  }, [scriptReady, widgetUnavailable]);
+
   React.useEffect(() => {
     if (!TURNSTILE_SITE_KEY || !scriptReady || widgetUnavailable) return;
     if (isPreviewOrLocalHost()) return;

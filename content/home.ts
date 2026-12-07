@@ -111,8 +111,8 @@ export const PROCESS_STEPS: ProcessStepData[] = [
     step: "03",
     title: "Build",
     summary:
-      "We engineer your system, integrate payments, and test live.",
-    deliverable: "Launch in ~2 weeks",
+      "We build your website, automation or software, add payment links and test everything live.",
+    deliverable: "Typically live in 2 to 3 weeks, confirmed in writing",
   },
   {
     step: "04",
@@ -165,17 +165,17 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
     id: "response-time",
     value: 24,
     suffix: "h",
-    label: "Direct Founder Response",
+    label: "Target Reply Time",
     description:
-      "A guaranteed reply from a co-founder within one business day.",
+      "We aim to reply directly from our founding team within one business day.",
   },
   {
     id: "typical-launch",
     value: 2,
-    suffix: " Weeks",
-    label: "Typical Launch Cycle",
+    suffix: "–3 Weeks",
+    label: "Typical Website & Flow Launch",
     description:
-      "Focused weekly sprints so you start capturing leads fast.",
+      "Typically 2 to 3 weeks, confirmed in writing before we start. The clock starts when we receive your content.",
   },
   {
     id: "transparent-scope",
@@ -183,7 +183,7 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
     suffix: "%",
     label: "Transparent Ownership",
     description:
-      "Fixed upfront pricing and full ownership of your code and data.",
+      "Honest launch pricing and documented deliverables. After full payment, the domain, code and data are yours.",
   },
 ];
 
@@ -191,7 +191,7 @@ export const HOME_FAQS: FAQItemData[] = [
   {
     question: "How long does it take to launch a business website or automation workflow?",
     answer:
-      "A standard 5-to-10 page business website or WhatsApp lead-capture workflow typically launches within 2 weeks once content and scope are confirmed. E-commerce stores and custom CRM modules take 3 to 6 weeks depending on integrations.",
+      "A standard 5-to-10 page business website or WhatsApp lead-capture workflow typically launches in 2 to 3 weeks once content and scope are confirmed, and we confirm the timeline in writing before we start. E-commerce stores and custom CRM modules take 3 to 6 weeks depending on integrations.",
   },
   {
     question: "Do we need a technical person on our team to manage the website or software?",
@@ -201,12 +201,12 @@ export const HOME_FAQS: FAQItemData[] = [
   {
     question: "How does WhatsApp automation work and what are the third-party costs?",
     answer:
-      "We configure official WhatsApp Business API flows or click-to-chat funnels connected to your CRM or Google Sheet. Our setup starts from ₹12,999; Meta's per-conversation WhatsApp API charges and hosting fees are billed directly at actuals.",
+      "We start with WhatsApp click-to-chat links and lead-capture flows connected to your CRM or Google Sheet. Our setup starts from ₹12,999; hosting and any third-party fees are billed directly at actuals. If you later need the official WhatsApp Business API, we scope that separately and Meta's per-conversation charges are billed directly.",
   },
   {
     question: "Who owns the domain, source code, and customer data?",
     answer:
-      "You do. Your domain, DNS, database and customer records stay in your company's accounts. We never hold your accounts or data back.",
+      "You do. Your domain, DNS, database and customer records stay in your company's accounts. We never hold your accounts or data back, and ownership of the finished work transfers to you after full payment, as set out in our Terms.",
   },
   {
     question: "Can we start with a simple website now and add automation or CRM later?",

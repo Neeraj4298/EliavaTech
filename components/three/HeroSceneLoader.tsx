@@ -14,23 +14,55 @@ const DynamicHeroScene = dynamic(
   }
 );
 
+let cachedAutoLoad3D: boolean | null = null;
+
+/**
+ * Decides whether the interactive 3D hero should load by itself. The static
+ * SceneFallback is the default on devices that struggle with the scene:
+ * touch-first or narrow screens, low memory / few CPU cores, data saver, and
+ * software-rendered WebGL (no GPU). Visitors can still opt in with the
+ * "Interactive 3D" button. The result is computed once: probing WebGL creates
+ * a context, which is expensive.
+ */
 function detectShouldAutoLoad3D(): boolean {
   if (typeof window === "undefined") return false;
+  if (cachedAutoLoad3D !== null) return cachedAutoLoad3D;
+
+  let result = false;
   try {
     const nav = window.navigator as Navigator & {
       connection?: { saveData?: boolean };
+      deviceMemory?: number;
     };
-    if (nav.connection?.saveData) return false;
 
-    const canvas = document.createElement("canvas");
-    const gl =
-      canvas.getContext("webgl2") ||
-      canvas.getContext("webgl") ||
-      canvas.getContext("experimental-webgl");
-    return Boolean(gl);
+    const weakDevice =
+      Boolean(nav.connection?.saveData) ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 768 ||
+      (typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4) ||
+      (typeof nav.hardwareConcurrency === "number" && nav.hardwareConcurrency <= 4);
+
+    if (!weakDevice) {
+      const canvas = document.createElement("canvas");
+      const gl = (canvas.getContext("webgl2") ||
+        canvas.getContext("webgl") ||
+        canvas.getContext("experimental-webgl")) as WebGLRenderingContext | null;
+      if (gl) {
+        let softwareRenderer = false;
+        const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+        if (debugInfo) {
+          const renderer = String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) ?? "");
+          softwareRenderer = /swiftshader|llvmpipe|software|basic render/i.test(renderer);
+        }
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+        result = !softwareRenderer;
+      }
+    }
   } catch {
-    return false;
+    result = false;
   }
+  cachedAutoLoad3D = result;
+  return result;
 }
 
 const emptySubscribe = () => () => {};
@@ -57,11 +89,23 @@ export function HeroSceneLoader() {
   const [tabVisible, setTabVisible] = React.useState(true);
   const [pausedByUser, setPausedByUser] = React.useState(false);
 
+  // Mount the heavy scene only when the browser is idle AND the hero is on screen.
+  // The static fallback stays in place (same height) until then.
   React.useEffect(() => {
     if (prefersReducedMotion || (!shouldAuto3D && !force3DOnMobile)) return;
-    const timer = window.setTimeout(() => setReadyFor3D(true), 180);
+    if (!inView || readyFor3D) return;
+
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(() => setReadyFor3D(true), { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setReadyFor3D(true), 1200);
     return () => window.clearTimeout(timer);
-  }, [prefersReducedMotion, shouldAuto3D, force3DOnMobile]);
+  }, [prefersReducedMotion, shouldAuto3D, force3DOnMobile, inView, readyFor3D]);
 
   React.useEffect(() => {
     const el = containerRef.current;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { HOME_FAQS } from "@/content/home";
 import {
   buildFaqSchema,
@@ -11,8 +12,6 @@ import { HeroSection } from "@/components/sections/home/HeroSection";
 import { ProblemStripSection } from "@/components/sections/home/ProblemStripSection";
 import { ServicesOverviewSection } from "@/components/sections/home/ServicesOverviewSection";
 import { ProcessTimelineSection } from "@/components/sections/home/ProcessTimelineSection";
-import { IndustriesShowcaseSection } from "@/components/sections/home/IndustriesShowcaseSection";
-import { WhatsAppDemoSection } from "@/components/sections/home/WhatsAppDemoSection";
 import { WhyEliavaSection } from "@/components/sections/home/WhyEliavaSection";
 import { WorkPreviewSection } from "@/components/sections/home/WorkPreviewSection";
 import { FoundersPreviewSection } from "@/components/sections/home/FoundersPreviewSection";
@@ -34,6 +33,20 @@ export const metadata: Metadata = buildPageMetadata({
     "CRM development for small business",
   ],
 });
+
+// Below the fold and interactive: loaded as separate chunks so React can hydrate them
+// later and at lower priority. They are still rendered on the server, so the HTML
+// (and SEO) is unchanged.
+const IndustriesShowcaseSection = dynamic(() =>
+  import("@/components/sections/home/IndustriesShowcaseSection").then(
+    (m) => m.IndustriesShowcaseSection
+  )
+);
+const WhatsAppDemoSection = dynamic(() =>
+  import("@/components/sections/home/WhatsAppDemoSection").then(
+    (m) => m.WhatsAppDemoSection
+  )
+);
 
 /**
  * Section 4.2 & Section 9 - Home Page:

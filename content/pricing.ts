@@ -124,7 +124,7 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       "Hosting and deployment oversight",
       "Automated database and content backups",
-      "24/7 uptime monitoring and incident alerts",
+      "Automated uptime monitoring and incident alerts",
       "Monthly software and security updates",
     ],
   },

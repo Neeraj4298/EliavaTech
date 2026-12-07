@@ -1,6 +1,10 @@
+import { BUSINESS } from "@/content/site";
+
+export type TurnstileFailure = "missing_token" | "rejected" | "unavailable";
+
 export type TurnstileResult =
   | { ok: true }
-  | { ok: false; reason: "missing_token" | "rejected" | "unavailable" };
+  | { ok: false; reason: TurnstileFailure };
 
 let warnedUnconfigured = false;
 
@@ -8,17 +12,26 @@ function cleanEnv(value: string | undefined): string {
   return (value ?? "").trim().replace(/^["']|["']$/g, "");
 }
 
+/** Local development and Vercel preview deployments do not show the widget. */
+function isNonProductionEnvironment(): boolean {
+  return (
+    process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview"
+  );
+}
+
 /**
  * Verifies a Cloudflare Turnstile token on the server.
  *
- * Verification is enforced only when BOTH `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
- * (so the client widget actually renders) and `TURNSTILE_SECRET_KEY` are
- * configured. When either key is absent, verification is skipped so forms
- * continue to work in production (still protected by rate limiting, schema
- * validation and the honeypot field).
+ * Once TURNSTILE_SECRET_KEY is set, verification is mandatory in production:
+ * - a missing token is rejected (a bot that skips the widget cannot just omit it),
+ * - a Cloudflare error or timeout is rejected as "unavailable" so the visitor
+ *   can retry, instead of silently letting the request through,
+ * - an invalid token is rejected.
+ *
+ * Exceptions: if no secret is configured at all the check is skipped with a loud
+ * warning (see /api/health), and local development / preview deployments skip it
+ * because the widget is not shown there.
  */
-const DEFAULT_TURNSTILE_SITE_KEY = "0x4AAAAAAGIXyivKpESd5hg3";
-
 export async function verifyTurnstile(
   token: string | undefined,
   ip: string
@@ -26,26 +39,20 @@ export async function verifyTurnstile(
   const secret = cleanEnv(
     process.env.TURNSTILE_SECRET_KEY || process.env.TURNSTILE_SECRET
   );
-  const siteKey =
-    cleanEnv(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) ||
-    DEFAULT_TURNSTILE_SITE_KEY;
 
-  if (!secret || !siteKey) {
+  if (!secret) {
     if (process.env.NODE_ENV === "production" && !warnedUnconfigured) {
       warnedUnconfigured = true;
       console.warn(
-        "[turnstile] TURNSTILE_SECRET_KEY is not set: skipping Turnstile check."
+        "[turnstile] TURNSTILE_SECRET_KEY is not set: the spam check is DISABLED. Forms are protected only by rate limiting, validation and the honeypot."
       );
     }
     return { ok: true };
   }
 
-  if (!token) {
-    // If the client widget was unable to load/connect (e.g. preview domain,
-    // Brave Shields, adblocker, or network restriction), fall back to
-    // rate-limit + honeypot + schema protections rather than dropping leads.
-    return { ok: true };
-  }
+  if (isNonProductionEnvironment()) return { ok: true };
+
+  if (!token) return { ok: false, reason: "missing_token" };
 
   try {
     const body = new URLSearchParams({ secret, response: token });
@@ -60,7 +67,10 @@ export async function verifyTurnstile(
         signal: AbortSignal.timeout(10_000),
       }
     );
-    if (!res.ok) return { ok: true };
+    if (!res.ok) {
+      console.error(`[turnstile] Cloudflare responded ${res.status}`);
+      return { ok: false, reason: "unavailable" };
+    }
     const data = (await res.json()) as {
       success?: boolean;
       "error-codes"?: string[];
@@ -72,6 +82,31 @@ export async function verifyTurnstile(
     return { ok: true };
   } catch (err) {
     console.error("[turnstile] Verification request failed:", err);
-    return { ok: true };
+    return { ok: false, reason: "unavailable" };
+  }
+}
+
+/** Visitor-facing message and HTTP status for a failed spam check. */
+export function turnstileFailureResponse(reason: TurnstileFailure): {
+  error: string;
+  status: number;
+} {
+  switch (reason) {
+    case "missing_token":
+      return {
+        error: `The spam check did not complete. Please wait for it to finish and try again. If it does not appear, message us on WhatsApp or email ${BUSINESS.email}.`,
+        status: 400,
+      };
+    case "unavailable":
+      return {
+        error:
+          "We could not run the spam check right now. Please try again in a moment.",
+        status: 503,
+      };
+    default:
+      return {
+        error: "Spam protection check failed. Please refresh the page and try again.",
+        status: 400,
+      };
   }
 }

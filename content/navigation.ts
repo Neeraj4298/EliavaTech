@@ -52,7 +52,7 @@ export const SERVICE_ITEMS: ServiceNavItem[] = [
     shortTitle: "WhatsApp & AI",
     href: "/services/whatsapp-ai-automation",
     description:
-      "24/7 automated WhatsApp lead capture, slot booking, and reminders.",
+      "WhatsApp click-to-chat, instant lead capture, 24/7 AI customer support, appointment reminders and automated workflows.",
     startingPrice: "From ₹12,999",
     icon: "MessageSquareCode",
   },

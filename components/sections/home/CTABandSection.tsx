@@ -14,7 +14,7 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
  */
 export function CTABandSection() {
   return (
-    <Section className="border-t border-border/60">
+    <Section className="cv-auto [--cv-height:443px] md:[--cv-height:634px] lg:[--cv-height:655px] border-t border-border/60">
       <div className="relative overflow-hidden rounded-card border border-border bg-surface p-8 sm:p-12 md:p-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">

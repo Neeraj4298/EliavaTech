@@ -13,7 +13,8 @@ import "./globals.css";
 const sora = Sora({
   variable: "--font-sora",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  // Only 300 (logo wordmark) and 600 (headings) are used; the other weights were dead CSS.
+  weight: ["300", "600"],
   display: "swap",
 });
 

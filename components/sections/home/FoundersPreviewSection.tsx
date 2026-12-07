@@ -15,7 +15,7 @@ import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
  */
 export function FoundersPreviewSection() {
   return (
-    <Section>
+    <Section className="cv-auto [--cv-height:1008px] md:[--cv-height:830px] lg:[--cv-height:720px]">
       <div className="space-y-14 md:space-y-16">
         <SectionHeading
           eyebrow="Founding Team"

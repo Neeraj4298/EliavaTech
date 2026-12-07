@@ -31,7 +31,7 @@ const iconMap: Record<
 
 export function ServicesOverviewSection() {
   return (
-    <Section id="services">
+    <Section id="services" className="cv-auto [--cv-height:1981px] md:[--cv-height:1839px] lg:[--cv-height:1317px]">
       <div className="space-y-14 md:space-y-16">
         <SectionHeading
           eyebrow="Five Integrated Service Lines"

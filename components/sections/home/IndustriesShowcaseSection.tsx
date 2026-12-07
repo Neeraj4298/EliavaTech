@@ -75,7 +75,7 @@ export function IndustriesShowcaseSection() {
   };
 
   return (
-    <Section id="industries">
+    <Section id="industries" className="cv-auto [--cv-height:1008px] md:[--cv-height:1096px] lg:[--cv-height:828px]">
       <div className="space-y-10 md:space-y-12">
         <SectionHeading
           eyebrow="Industry Solution Bundles"
