@@ -133,12 +133,12 @@ Logo left; links Services, Industries, Work, Pricing, About, Blog; theme toggle 
 2. **Problem strip.** Five short cards: not found online, manual orders, lost leads, repeated customer questions, inefficient processes. Each has an icon and a one-line promise.
 3. **Services overview.** Five cards (Web, E-commerce, WhatsApp and AI automation, Custom software, Cloud and support) with hover tilt and an animated arrow.
 4. **How we work.** Four-step horizontal timeline that animates as you scroll: Discover, Design, Build, Support.
-5. **Industries.** Horizontal scroll or tabbed showcase with the solution bundle for each industry (restaurant: website, online ordering, WhatsApp alerts; clinic: website, booking, reminders; real estate: listings, lead CRM; and so on).
-6. **Interactive demo.** A small *See automation in action* panel: a looping animated WhatsApp conversation that books an appointment.
-7. **Why EliavaTech.** Four value points with animated counters (use honest numbers only, such as 5 service lines, 24h response time, 2-week typical launch, and replace with real stats later).
+5. **Industries.** Full-width horizontal segmented icon tab bar (`role="tablist"`, keyboard-navigable with `ArrowLeft`/`ArrowRight`/`Home`/`End`, horizontal snap scroll on mobile) above a fixed-height (`460px` desktop) detail card sourced from `content/industry-showcase.ts`. Left column: sector `tabLabel` eyebrow, one short outcome promise (`text-h2`), three concise check points, primary *Explore {tabLabel}* button, and *Talk to us* link. Right column: dot-grid preview stage with a live status card (sample business title, three staggered status rows with `Badge` pills) and an overlapping WhatsApp reminder bubble.
+6. **Interactive demo.** *See automation in action* fixed-size row (`620px` desktop height so neither column ever shifts during playback). Left column: heading, three benefit indicators (*Replies in seconds, 24/7*, *Books real slots and sends reminders*, *Saves every lead for you*) whose 24px circular check indicators light up in sync with the chat state machine, and *Explore WhatsApp & AI* button. Right column: dot-grid stage centering a fixed `320×560px` phone frame (header with `"CP"` avatar, `"CarePlus Clinic"`, `"Online"` status and reachable Pause/Play control; top-flowing compact chat bubbles; decorative bottom message input bar) paired with two floating spring-animated outcome cards (*Appointment booked* and *Lead saved*, stacked in reserved space below the phone on mobile).
+7. **Why EliavaTech.** Four value points with animated counters (use honest numbers only, such as 5 service lines, 24h target reply time, 2–3 weeks typical launch, 100% transparent ownership, and replace with real stats later).
 8. **Work preview.** Three concept project cards with device mockups.
-9. **Founders preview.** Three avatars, link to About.
-10. **FAQ** accordion (six questions).
+9. **Founders preview.** Three responsibility-first founder cards (`focus` as the main H3 heading, `{name} · Co-founder` subtitle, 64px circular avatar with accent ring or optional `photo`, and one plain customer-facing `youllWorkWith` sentence from `content/founders.ts`), followed by a three-point promise strip (*Reply within one business day*, *You own your code, domain and data*, *Clear scope and price before we start*) and a link to About.
+10. **FAQ.** Two-column layout: sticky left column on desktop with the section heading and a *Still have a question?* help card (inline WhatsApp button, *Book a free call* button, and direct email link; ordered below the accordion on mobile), paired on the right with a divider-based `FAQAccordion` (17px Inter questions, rotating `ChevronDown` icon, and concise two-sentence answers).
 11. **Final CTA band.** *Have a business problem? Let's work out how technology can solve it.* with the booking button.
 
 ### 4.3 Services
@@ -198,13 +198,13 @@ Add a note: *Prices start from the amounts shown and depend on scope. Third-part
 
 Sections: story and mission; the meaning of the name Eliava (short, tasteful); values (clarity, craftsmanship, integrity, partnership); three founder cards; how we work; CTA.
 
-**Founders \[PLACEHOLDER\]**
+**Founders (`content/founders.ts`)**
 
-- Founder 1: \[Name\], Co-founder and CEO, strategy and client relationships, \[short bio\]
-- Founder 2: \[Name\], Co-founder and CTO, engineering and automation, \[short bio\]
-- Founder 3: \[Name\], Co-founder and Head of Design and Product, \[short bio\]
+- Founder 1: Karunya Gotru, Co-founder — *Strategy & Client Partnerships* (`bio` for About page; `youllWorkWith` for Home page)
+- Founder 2: Neeraj Racharla, Co-founder — *Engineering & Automation* (`bio` for About page; `youllWorkWith` for Home page)
+- Founder 3: Satish Ramagalla, Co-founder — *Product Design & UX* (`bio` for About page; `youllWorkWith` for Home page)
 
-Use neutral illustrated avatars until real photos are available.
+Use 64px circular monogram avatars with per-founder accent rings (`gold`, `primary`, `success`) until real photos (`photo?: string` in `public/team/`) are available.
 
 ### 4.8 Blog
 
@@ -369,7 +369,7 @@ eliavatech/
     robots.ts
     opengraph-image.tsx
   components/ (brand, layout, ui, sections, three, forms, chat)
-  content/ (blog MDX, projects, services data)
+  content/ (blog MDX, home, navigation, services, industries, industry-showcase, founders, pricing, work, about, site)
   lib/ (db.ts, email.ts, gemini.ts, analytics.ts, utils.ts, seo.ts)
   prisma/schema.prisma
   public/ (fonts, images, icons)
