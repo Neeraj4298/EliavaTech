@@ -65,24 +65,6 @@ export function HeroSection() {
               </Button>
             </MagneticButton>
           </div>
-
-          <div className="pt-6 border-t border-border/70 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {[
-              { code: "01", label: "Websites" },
-              { code: "02", label: "Automation" },
-              { code: "03", label: "Software" },
-              { code: "04", label: "Cloud Care" },
-            ].map((item) => (
-              <div key={item.code} className="flex items-center gap-2">
-                <span className="text-xs font-medium text-primary tabular-nums">
-                  {item.code}
-                </span>
-                <span className="text-xs text-text-muted">
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Right Column: Interactive 3D Scene (The single crafted visual focal point) */}

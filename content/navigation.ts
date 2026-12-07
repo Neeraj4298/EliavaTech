@@ -11,6 +11,7 @@ export interface ServiceNavItem {
 export interface IndustryNavItem {
   slug: string;
   title: string;
+  tabLabel: string;
   href: string;
   summary: string;
   bundle: string[];
@@ -82,6 +83,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
   {
     slug: "clinics",
     title: "Clinics & Healthcare",
+    tabLabel: "Clinics",
     href: "/industries/clinics",
     summary:
       "Doctor slot booking websites with automated WhatsApp patient reminders.",
@@ -90,6 +92,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
   {
     slug: "real-estate",
     title: "Real Estate",
+    tabLabel: "Real Estate",
     href: "/industries/real-estate",
     summary:
       "Fast property listings paired with instant WhatsApp brochures and lead CRM.",
@@ -98,6 +101,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
   {
     slug: "restaurants",
     title: "Restaurants & Cafes",
+    tabLabel: "Restaurants",
     href: "/industries/restaurants",
     summary:
       "QR digital menus, direct UPI ordering, and instant WhatsApp table alerts.",
@@ -106,6 +110,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
   {
     slug: "education",
     title: "Education & Coaching",
+    tabLabel: "Education",
     href: "/industries/education",
     summary:
       "Course catalogues, admission enquiry pipelines, and demo class reminders.",
@@ -114,6 +119,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
   {
     slug: "retail",
     title: "Retail & D2C Stores",
+    tabLabel: "Retail",
     href: "/industries/retail",
     summary:
       "D2C storefronts with Razorpay UPI checkout, stock sync, and GST invoices.",
@@ -122,6 +128,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
   {
     slug: "manufacturing",
     title: "Manufacturing & B2B",
+    tabLabel: "Manufacturing",
     href: "/industries/manufacturing",
     summary:
       "Searchable specification catalogues, dealer RFQ portals, and order tracking.",
@@ -130,6 +137,7 @@ export const INDUSTRY_ITEMS: IndustryNavItem[] = [
   {
     slug: "professional-services",
     title: "Professional Services",
+    tabLabel: "Professional Services",
     href: "/industries/professional-services",
     summary:
       "Credible authority websites with Google Meet booking and automated intake.",

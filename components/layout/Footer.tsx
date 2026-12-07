@@ -165,17 +165,6 @@ export function Footer() {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
           <p>© {currentYear} EliavaTech. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
-            {socialLinks.map((social) => (
-              <a
-                key={social.name}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-text"
-              >
-                {social.name}
-              </a>
-            ))}
             {LEGAL_NAV_LINKS.map((item) => (
               <Link key={item.href} href={item.href} className="hover:text-text">
                 {item.label}

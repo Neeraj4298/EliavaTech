@@ -7,6 +7,10 @@ export interface Founder {
   /** Short responsibility label shown under the name. */
   focus: string;
   bio: string;
+  /** One plain customer-facing sentence shown on the home page. */
+  youllWorkWith: string;
+  /** Optional photo path (e.g. "/team/karunya.jpg"). */
+  photo?: string;
   initials: string;
   accent: FounderAccent;
 }
@@ -23,6 +27,8 @@ export const FOUNDERS: Founder[] = [
     role: "Co-founder",
     focus: "Strategy & Client Partnerships",
     bio: "Translates operational bottlenecks and business goals into clear project scopes and measurable outcomes.",
+    youllWorkWith:
+      "Understands your business problem and agrees a clear scope and price.",
     initials: "KG",
     accent: "gold",
   },
@@ -32,6 +38,8 @@ export const FOUNDERS: Founder[] = [
     role: "Co-founder",
     focus: "Engineering & Automation",
     bio: "Architects cloud infrastructure, custom databases, and automated workflows built for reliability.",
+    youllWorkWith:
+      "Builds your systems and automations so they run reliably every day.",
     initials: "NR",
     accent: "primary",
   },
@@ -41,6 +49,8 @@ export const FOUNDERS: Founder[] = [
     role: "Co-founder",
     focus: "Product Design & UX",
     bio: "Designs clear, accessible interfaces that customers and front-desk teams can use right away.",
+    youllWorkWith:
+      "Designs screens your customers and staff understand without training.",
     initials: "SR",
     accent: "success",
   },

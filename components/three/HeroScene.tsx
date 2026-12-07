@@ -22,15 +22,15 @@ if (typeof window !== "undefined") {
 
 const ORBIT_TOKENS = [
   { id: "code", label: "Websites", Icon: Code2, angle: 0, radius: 1.85, yOffset: 0.85 },
-  { id: "chat", label: "WhatsApp AI", Icon: MessageSquare, angle: Math.PI * 0.5, radius: 1.9, yOffset: 0.25 },
+  { id: "chat", label: "WhatsApp & AI", Icon: MessageSquare, angle: Math.PI * 0.5, radius: 1.9, yOffset: 0.25 },
   { id: "cart", label: "E-commerce", Icon: ShoppingCart, angle: Math.PI, radius: 1.85, yOffset: -0.4 },
-  { id: "chart", label: "CRM & ERP", Icon: BarChart3, angle: Math.PI * 1.5, radius: 1.9, yOffset: -0.9 },
+  { id: "chart", label: "Custom Software", Icon: BarChart3, angle: Math.PI * 1.5, radius: 1.9, yOffset: -0.9 },
 ] as const;
 
 const LAYER_LABELS = [
-  { id: "top", text: "03 AI & Automation", tone: "gold" },
-  { id: "mid", text: "02 Custom Software", tone: "primary" },
-  { id: "bot", text: "01 Websites & E-commerce", tone: "default" },
+  { id: "top", text: "WhatsApp & AI Automation", tone: "gold" },
+  { id: "mid", text: "Custom Software", tone: "primary" },
+  { id: "bot", text: "Websites & E-commerce", tone: "default" },
 ] as const;
 
 interface ScreenPoint {
@@ -422,11 +422,10 @@ export function HeroScene({ active = true }: HeroSceneProps) {
         ))}
       </div>
 
-      <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-text-muted">
+      <div className="pointer-events-none absolute bottom-3 left-4 right-4 hidden sm:flex items-center justify-start text-[11px] font-mono text-text-muted">
         <span className="truncate">
           {exploded ? "Exploded layer view active" : "Hover layers, drag to rotate"}
         </span>
-        <span className="shrink-0">3D Monogram</span>
       </div>
     </div>
   );

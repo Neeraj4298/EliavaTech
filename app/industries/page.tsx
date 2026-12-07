@@ -53,16 +53,13 @@ export default function IndustriesPage() {
 
       <Section>
         <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-          {INDUSTRIES_DATA.map((industry, idx) => (
+          {INDUSTRIES_DATA.map((industry) => (
             <StaggerItem key={industry.slug} className="h-full">
               <Link href={`/industries/${industry.slug}`} className="block h-full group">
                 <TiltCard cursorLabel="View" className="h-full">
                   <div className="flex h-full flex-col justify-between gap-8">
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <p className="font-mono text-xs text-text-muted">Industry Bundle</p>
-                        <span className="font-mono text-xs text-text-muted tabular-nums">0{idx + 1}</span>
-                      </div>
+                      <p className="font-mono text-xs text-text-muted">Industry Bundle</p>
                       <h2 className="font-heading text-lg md:text-2xl font-semibold text-text group-hover:text-primary transition-colors">
                         {industry.title}
                       </h2>

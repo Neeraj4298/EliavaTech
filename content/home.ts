@@ -3,6 +3,8 @@ export interface ProblemCardData {
   title: string;
   promise: string;
   icon: "SearchX" | "ClipboardList" | "UserMinus" | "MessageCircleQuestion" | "Workflow";
+  serviceLabel: string;
+  serviceHref: string;
 }
 
 export interface ProcessStepData {
@@ -43,7 +45,7 @@ export const HERO_CONTENT = {
   trustLine: "Websites. Automation. Software. Support.",
   layers: [
     { id: "top", badge: "03", label: "WhatsApp & AI Automation", tone: "gold" },
-    { id: "middle", badge: "02", label: "Custom CRM & ERP Software", tone: "primary" },
+    { id: "middle", badge: "02", label: "Custom Software", tone: "primary" },
     { id: "bottom", badge: "01", label: "Websites & E-commerce", tone: "primary" },
   ],
 } as const;
@@ -54,30 +56,40 @@ export const PROBLEM_CARDS: ProblemCardData[] = [
     title: "Not found online",
     promise: "Rank clearly on Google when local customers search.",
     icon: "SearchX",
+    serviceLabel: "Websites",
+    serviceHref: "/services/web-development",
   },
   {
     id: "manual-orders",
     title: "Manual orders",
     promise: "Replace notebook orders with online checkout and UPI.",
     icon: "ClipboardList",
+    serviceLabel: "E-commerce",
+    serviceHref: "/services/ecommerce",
   },
   {
     id: "lost-leads",
     title: "Lost leads",
     promise: "Capture every website and WhatsApp lead in one place.",
     icon: "UserMinus",
+    serviceLabel: "WhatsApp & AI",
+    serviceHref: "/services/whatsapp-ai-automation",
   },
   {
     id: "repeated-questions",
     title: "Repeated queries",
     promise: "Automate timings, pricing, and booking replies 24/7.",
     icon: "MessageCircleQuestion",
+    serviceLabel: "WhatsApp & AI",
+    serviceHref: "/services/whatsapp-ai-automation",
   },
   {
     id: "inefficient-processes",
     title: "Scattered operations",
     promise: "Unify billing, stock, and team tasks in one dashboard.",
     icon: "Workflow",
+    serviceLabel: "Custom Software",
+    serviceHref: "/services/custom-software",
   },
 ];
 
@@ -133,22 +145,20 @@ export const WHATSAPP_DEMO_MESSAGES: WhatsAppChatMessage[] = [
   {
     id: "m2",
     sender: "bot",
-    text: "Welcome to CarePlus Clinic. Dr. Rao has two slots open tomorrow: 5:30 PM and 6:15 PM. Which time works best for you?",
+    text: "Welcome to CarePlus Clinic. Dr. Rao has two slots tomorrow: 5:30 PM and 6:15 PM. Which suits you?",
     time: "10:14 AM",
-    meta: "Automated via WhatsApp Flow",
   },
   {
     id: "m3",
     sender: "customer",
-    text: "6:15 PM please. My name is Priya Nair.",
+    text: "6:15 PM please. I'm Priya Nair.",
     time: "10:15 AM",
   },
   {
     id: "m4",
     sender: "bot",
-    text: "Confirmed, Priya. Your appointment with Dr. Rao is booked for tomorrow at 6:15 PM. Location pin and a reminder are scheduled for two hours before.",
+    text: "Confirmed, Priya. Tomorrow at 6:15 PM with Dr. Rao. We'll remind you 2 hours before.",
     time: "10:15 AM",
-    meta: "Synced to Clinic CRM + Google Calendar",
   },
 ];
 
@@ -189,34 +199,34 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
 
 export const HOME_FAQS: FAQItemData[] = [
   {
-    question: "How long does it take to launch a business website or automation workflow?",
+    question: "How long does a launch take?",
     answer:
-      "A standard 5-to-10 page business website or WhatsApp lead-capture workflow typically launches in 2 to 3 weeks once content and scope are confirmed, and we confirm the timeline in writing before we start. E-commerce stores and custom CRM modules take 3 to 6 weeks depending on integrations.",
+      "A standard business website or WhatsApp workflow launches in about 2 weeks once scope is confirmed. E-commerce stores and custom CRM modules take 3 to 6 weeks.",
   },
   {
-    question: "Do we need a technical person on our team to manage the website or software?",
+    question: "Do we need a technical person?",
     answer:
-      "No. Everything we build is designed for business owners and front-desk staff. We provide a clean dashboard, short recorded walkthroughs, and optional monthly care plans starting at ₹1,499/month.",
+      "No. We give you a simple dashboard and short recorded walkthroughs. Optional monthly care plans start at ₹1,499/month.",
   },
   {
-    question: "How does WhatsApp automation work and what are the third-party costs?",
+    question: "How does WhatsApp automation work, and what does it cost?",
     answer:
-      "We start with WhatsApp click-to-chat links and lead-capture flows connected to your CRM or Google Sheet. Our setup starts from ₹12,999; hosting and any third-party fees are billed directly at actuals. If you later need the official WhatsApp Business API, we scope that separately and Meta's per-conversation charges are billed directly.",
+      "We set up WhatsApp Business flows connected to your calendar, Google Sheet or CRM. Setup starts at ₹12,999; Meta's per-conversation charges are billed at actuals.",
   },
   {
-    question: "Who owns the domain, source code, and customer data?",
+    question: "Who owns the domain, code and customer data?",
     answer:
-      "You do. Your domain, DNS, database and customer records stay in your company's accounts. We never hold your accounts or data back, and ownership of the finished work transfers to you after full payment, as set out in our Terms.",
+      "You do. Your domain, database and customer records stay in your own accounts. We never hold them back.",
   },
   {
-    question: "Can we start with a simple website now and add automation or CRM later?",
+    question: "Can we start with a simple website and add more later?",
     answer:
-      "Yes. Most clients begin with a fast, search-ready website or WhatsApp booking flow and add e-commerce or custom CRM modules once enquiry volume grows.",
+      "Yes. Most clients begin with a website or WhatsApp booking flow and add e-commerce or a CRM as they grow.",
   },
   {
-    question: "Why are your launch prices lower than typical enterprise agencies?",
+    question: "Why are your launch prices lower than agencies?",
     answer:
-      "We offer Founding Client Pricing to our first 10 pilot clients in exchange for honest feedback and permission to publish a real case study once your project succeeds.",
+      "Founding Client Pricing for our first 10 clients, in exchange for honest feedback and permission to publish a real case study.",
   },
 ];
 

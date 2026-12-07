@@ -44,11 +44,11 @@ export function SceneFallback({ className }: SceneFallbackProps) {
         <div className="flex flex-col justify-between h-full py-6 items-end">
           <span className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs text-text shadow-sm">
             <MessageSquare strokeWidth={1.5} className="h-3.5 w-3.5 text-success" />
-            <span>WhatsApp AI</span>
+            <span>WhatsApp &amp; AI</span>
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs text-text shadow-sm">
             <BarChart3 strokeWidth={1.5} className="h-3.5 w-3.5 text-primary" />
-            <span>CRM &amp; ERP</span>
+            <span>Custom Software</span>
           </span>
         </div>
       </div>
@@ -60,7 +60,7 @@ export function SceneFallback({ className }: SceneFallbackProps) {
           <div className="flex items-center justify-between gap-3">
             <div className="h-3.5 w-28 rounded-xs bg-gold" />
             <Badge variant="gold" size="sm">
-              {HERO_CONTENT.layers[0].badge} {HERO_CONTENT.layers[0].label}
+              {HERO_CONTENT.layers[0].label}
             </Badge>
           </div>
         </div>
@@ -70,7 +70,7 @@ export function SceneFallback({ className }: SceneFallbackProps) {
           <div className="flex items-center justify-between gap-3">
             <div className="h-3.5 w-20 rounded-xs bg-primary" />
             <Badge variant="primary" size="sm">
-              {HERO_CONTENT.layers[1].badge} {HERO_CONTENT.layers[1].label}
+              {HERO_CONTENT.layers[1].label}
             </Badge>
           </div>
         </div>
@@ -80,7 +80,7 @@ export function SceneFallback({ className }: SceneFallbackProps) {
           <div className="flex items-center justify-between gap-3">
             <div className="h-3.5 w-28 rounded-xs bg-text" />
             <Badge variant="default" size="sm">
-              {HERO_CONTENT.layers[2].badge} {HERO_CONTENT.layers[2].label}
+              {HERO_CONTENT.layers[2].label}
             </Badge>
           </div>
         </div>

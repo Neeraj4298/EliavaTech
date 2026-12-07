@@ -72,6 +72,18 @@ export function ServicesOverviewSection() {
                         <p className="text-small text-text-muted leading-relaxed">
                           {service.description}
                         </p>
+                        {idx === 0 && (
+                          <div className="flex flex-wrap items-center gap-2 pt-2">
+                            {["Next.js", "SEO-ready", "Mobile-first"].map((pill) => (
+                              <span
+                                key={pill}
+                                className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-text-muted"
+                              >
+                                {pill}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">

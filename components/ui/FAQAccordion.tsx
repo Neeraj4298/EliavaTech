@@ -2,8 +2,12 @@
 
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
-import { EASE_STANDARD, MOTION_DURATION, usePrefersReducedMotion } from "@/lib/motion";
+import { ChevronDown } from "lucide-react";
+import {
+  EASE_STANDARD,
+  MOTION_DURATION,
+  usePrefersReducedMotion,
+} from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export interface FAQItem {
@@ -19,26 +23,33 @@ export interface FAQAccordionProps {
 
 /**
  * Section 4.2 #10 & Section 6 - FAQAccordion:
- * Accessible keyboard-navigable accordion working in both themes.
+ * Accessible keyboard-navigable accordion with thin dividers and rotating chevron.
  */
 export function FAQAccordion({
   items,
   defaultOpenIndex = 0,
   className,
 }: FAQAccordionProps) {
-  const [openIndex, setOpenIndex] = React.useState<number | null>(defaultOpenIndex);
+  const [openIndex, setOpenIndex] = React.useState<number | null>(
+    defaultOpenIndex
+  );
   const prefersReducedMotion = usePrefersReducedMotion();
   const baseId = React.useId();
 
   return (
-    <div className={cn("divide-y divide-border rounded-card border border-border bg-surface", className)}>
+    <div
+      className={cn(
+        "border-t border-border divide-y divide-border",
+        className
+      )}
+    >
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         const triggerId = `${baseId}-trigger-${idx}`;
         const panelId = `${baseId}-panel-${idx}`;
 
         return (
-          <div key={item.question} className="p-5 md:p-6">
+          <div key={item.question}>
             <h3>
               <button
                 type="button"
@@ -46,16 +57,20 @@ export function FAQAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-4 text-left font-heading text-base md:text-lg font-semibold text-text transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+                className={cn(
+                  "flex w-full min-h-11 items-center justify-between gap-4 py-5 text-left font-sans text-[17px] leading-7 font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs",
+                  isOpen ? "text-primary" : "text-text"
+                )}
               >
                 <span>{item.question}</span>
-                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-input border border-border bg-surface-2 text-text-muted">
-                  {isOpen ? (
-                    <Minus strokeWidth={1.5} className="h-3.5 w-3.5 text-primary" />
-                  ) : (
-                    <Plus strokeWidth={1.5} className="h-3.5 w-3.5" />
+                <ChevronDown
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className={cn(
+                    "h-5 w-5 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isOpen ? "rotate-180 text-primary" : "text-text-muted"
                   )}
-                </span>
+                />
               </button>
             </h3>
 
@@ -65,11 +80,18 @@ export function FAQAccordion({
                   id={panelId}
                   role="region"
                   aria-labelledby={triggerId}
-                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+                  initial={
+                    prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }
+                  }
                   animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: MOTION_DURATION.base, ease: EASE_STANDARD }}
-                  className="pt-3 text-small text-text-muted leading-relaxed"
+                  exit={
+                    prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
+                  }
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : MOTION_DURATION.base,
+                    ease: EASE_STANDARD,
+                  }}
+                  className="pb-6 pr-10 md:pr-14 max-w-2xl text-body text-text-muted leading-relaxed"
                 >
                   {item.answer}
                 </motion.div>

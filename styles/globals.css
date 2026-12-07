@@ -158,6 +158,10 @@ code, pre, kbd, samp, .font-mono {
   font-variant-numeric: tabular-nums;
 }
 
+svg text {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
 .text-h1 {
   font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(2.375rem, 1.6rem + 3.4vw, 3.75rem);
@@ -392,6 +396,16 @@ code, pre, kbd, samp, .font-mono {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  [style*="opacity: 0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  header.fixed {
+    position: static !important;
   }
 }
 

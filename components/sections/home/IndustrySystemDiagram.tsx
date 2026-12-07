@@ -163,7 +163,7 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="168" y="24" width="102" height="112" rx="10" fill="var(--surface)" stroke="var(--primary)" strokeOpacity="0.55" strokeWidth="1.5" />
             <text x="180" y="44" fill="var(--text)" fontSize="9.5" fontFamily="monospace" fontWeight="600">GST Tax Invoice</text>
             <rect x="180" y="54" width="78" height="22" rx="5" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
-            <text x="188" y="68" fill="var(--text)" fontSize="8.5" fontFamily="monospace">CGST / SGST PDF</text>
+            <text x="188" y="68" fill="var(--text)" fontSize="8.5" fontFamily="monospace">CGST/SGST PDF</text>
             <rect x="180" y="84" width="78" height="22" rx="5" fill="var(--success)" fillOpacity="0.15" />
             <text x="188" y="98" fill="var(--success)" fontSize="8.5" fontFamily="monospace" fontWeight="600">✓ Dispatched</text>
           </svg>
@@ -174,9 +174,9 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="10" y="14" width="132" height="132" rx="10" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
             <text x="22" y="34" fill="var(--text)" fontSize="9.5" fontFamily="monospace" fontWeight="600">B2B Spec Catalogue</text>
             <rect x="22" y="44" width="108" height="20" rx="4" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
-            <text x="30" y="57" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Datasheet · ISO Specs</text>
+            <text x="30" y="57" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Datasheets</text>
             <rect x="22" y="70" width="108" height="20" rx="4" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
-            <text x="30" y="83" fill="var(--text)" fontSize="8.5" fontFamily="monospace">MOQ & Bulk Quote Cart</text>
+            <text x="30" y="83" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Bulk Quote Cart</text>
             <motion.rect x="22" y="98" width="108" height="24" rx="5" fill="var(--primary)" {...pulseProps(0.2)} />
             <text x="36" y="113" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="600">Submit Bulk RFQ</text>
             <line x1="142" y1="80" x2="168" y2="80" stroke="var(--border)" strokeWidth="1.5" strokeDasharray="3 3" />
@@ -185,9 +185,9 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="168" y="24" width="102" height="112" rx="10" fill="var(--surface)" stroke="var(--primary)" strokeOpacity="0.55" strokeWidth="1.5" />
             <text x="180" y="44" fill="var(--text)" fontSize="9.5" fontFamily="monospace" fontWeight="600">Order Pipeline</text>
             <rect x="180" y="54" width="78" height="22" rx="5" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
-            <text x="188" y="68" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Quotation Sent</text>
+            <text x="188" y="68" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Quote Sent</text>
             <rect x="180" y="84" width="78" height="22" rx="5" fill="var(--success)" fillOpacity="0.15" />
-            <text x="186" y="98" fill="var(--success)" fontSize="8.5" fontFamily="monospace" fontWeight="600">✓ LR Dispatched</text>
+            <text x="188" y="98" fill="var(--success)" fontSize="8.5" fontFamily="monospace" fontWeight="600">✓ Dispatched</text>
           </svg>
         )}
 
@@ -196,20 +196,20 @@ export function IndustrySystemDiagram({ slug }: IndustrySystemDiagramProps) {
             <rect x="10" y="14" width="132" height="132" rx="10" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
             <text x="22" y="34" fill="var(--text)" fontSize="9.5" fontFamily="monospace" fontWeight="600">Consultation Portal</text>
             <rect x="22" y="44" width="108" height="20" rx="4" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
-            <text x="30" y="57" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Advisory & Case Intake</text>
+            <text x="30" y="57" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Case Intake</text>
             <rect x="22" y="70" width="108" height="20" rx="4" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
-            <text x="30" y="83" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Google Calendar Sync</text>
+            <text x="30" y="83" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Calendar Sync</text>
             <motion.rect x="22" y="98" width="108" height="24" rx="5" fill="var(--primary)" {...pulseProps(0.2)} />
             <text x="34" y="113" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="600">Book Google Meet</text>
             <line x1="142" y1="80" x2="168" y2="80" stroke="var(--border)" strokeWidth="1.5" strokeDasharray="3 3" />
             <motion.path d="M142 80H168" stroke="var(--primary)" strokeWidth="2" {...drawProps} />
             <circle cx="168" cy="80" r="3.5" fill="var(--primary)" />
             <rect x="168" y="24" width="102" height="112" rx="10" fill="var(--surface)" stroke="var(--primary)" strokeOpacity="0.55" strokeWidth="1.5" />
-            <text x="180" y="44" fill="var(--text)" fontSize="9.5" fontFamily="monospace" fontWeight="600">Client Onboarding</text>
+            <text x="180" y="44" fill="var(--text)" fontSize="9.5" fontFamily="monospace" fontWeight="600">Onboarding</text>
             <rect x="180" y="54" width="78" height="22" rx="5" fill="var(--surface-2)" stroke="var(--border)" strokeWidth="1" />
-            <text x="188" y="68" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Meet Link Ready</text>
+            <text x="188" y="68" fill="var(--text)" fontSize="8.5" fontFamily="monospace">Meet Link Set</text>
             <rect x="180" y="84" width="78" height="22" rx="5" fill="var(--success)" fillOpacity="0.15" />
-            <text x="186" y="98" fill="var(--success)" fontSize="8.5" fontFamily="monospace" fontWeight="600">✓ Docs Verified</text>
+            <text x="188" y="98" fill="var(--success)" fontSize="8.5" fontFamily="monospace" fontWeight="600">✓ Verified</text>
           </svg>
         )}
     </div>

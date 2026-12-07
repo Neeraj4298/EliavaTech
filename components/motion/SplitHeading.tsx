@@ -58,30 +58,27 @@ export function SplitHeading({
         className="inline"
       >
         {words.map((word, index) => (
-          <span
-            key={`${word}-${index}`}
-            className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]"
-          >
-            <motion.span
-              variants={{
-                hidden: { y: "105%", opacity: 0 },
-                visible: {
-                  y: "0%",
-                  opacity: 1,
-                  transition: {
-                    duration: MOTION_DURATION.slow,
-                    ease: EASE_STANDARD,
+          <React.Fragment key={`${word}-${index}`}>
+            <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+              <motion.span
+                variants={{
+                  hidden: { y: "105%", opacity: 0 },
+                  visible: {
+                    y: "0%",
+                    opacity: 1,
+                    transition: {
+                      duration: MOTION_DURATION.slow,
+                      ease: EASE_STANDARD,
+                    },
                   },
-                },
-              }}
-              className="inline-block will-change-[transform,opacity]"
-            >
-              {word}
-            </motion.span>
-            {index < words.length - 1 && (
-              <span className="inline-block">&nbsp;</span>
-            )}
-          </span>
+                }}
+                className="inline-block will-change-[transform,opacity]"
+              >
+                {word}
+              </motion.span>
+            </span>
+            {index < words.length - 1 ? " " : null}
+          </React.Fragment>
         ))}
       </motion.span>
     </Tag>
