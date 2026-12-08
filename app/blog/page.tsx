@@ -7,7 +7,6 @@ import {
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/layout/Section";
-import { Badge } from "@/components/ui/Badge";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { BlogListingClient } from "@/components/blog/BlogListingClient";
 import { CTABandSection } from "@/components/sections/home/CTABandSection";
@@ -58,30 +57,33 @@ export default function BlogPage() {
 
       <Section className="border-b border-border/60">
         <div className="max-w-3xl space-y-5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
-            <p className="font-mono text-xs font-medium text-text-muted">
+          <div className="inline-flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="h-px w-5 bg-primary/70 shrink-0"
+            />
+            <p className="text-xs font-medium text-text-muted">
               Insights and Practical Guides
             </p>
-            {posts.some((p) => p.draft) && (
-              <Badge variant="gold" size="md">
-                Draft preview (not public)
-              </Badge>
-            )}
           </div>
           <SplitHeading
             text="Clear answers on websites, automation and software"
             as="h1"
             className="text-h1 block"
           />
-          <p className="text-body text-text-muted">
+          <p className="text-body text-text-muted max-w-xl">
             Practical guides written to help Indian business owners evaluate
             website investments, WhatsApp automation and custom CRM software.
           </p>
+          {posts.some((p) => p.draft) && (
+            <p className="text-xs text-text-muted">
+              Draft preview (not public)
+            </p>
+          )}
         </div>
       </Section>
 
-      <Section>
+      <Section className="bg-bg">
         <BlogListingClient posts={posts} categories={categories} />
       </Section>
 
@@ -89,4 +91,6 @@ export default function BlogPage() {
     </div>
   );
 }
+
+
 

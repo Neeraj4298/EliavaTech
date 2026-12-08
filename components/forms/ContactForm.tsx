@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
-import { CheckCircle2, AlertCircle, Calendar } from "lucide-react";
+import { Check, CheckCircle2, AlertCircle, Calendar } from "lucide-react";
 import {
   contactFormSchema,
   SERVICE_OPTIONS,
@@ -413,7 +413,7 @@ export function ContactForm({
               </span>
             </span>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="border-t border-border divide-y divide-border">
               {SERVICE_OPTIONS.map((opt) => {
                 const parsed = splitServiceOptionLabel(opt.label);
                 const isSelected = selectedService === opt.value;
@@ -421,11 +421,11 @@ export function ContactForm({
                   <label
                     key={opt.value}
                     className={cn(
-                      "relative flex min-h-11 flex-col justify-center rounded-lg border px-3.5 py-3 cursor-pointer select-none transition-colors duration-150",
+                      "relative flex min-h-12 items-center justify-between gap-4 border px-3.5 py-3 cursor-pointer select-none transition-colors duration-150",
                       "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-0",
                       isSelected
-                        ? "border-primary bg-primary/5 text-text"
-                        : "border-border bg-surface text-text hover:border-text-muted/50"
+                        ? "border-primary/40 bg-surface-2/40 text-text"
+                        : "border-transparent bg-transparent text-text hover:bg-surface-2/30"
                     )}
                   >
                     <input
@@ -437,12 +437,23 @@ export function ContactForm({
                     <span className="text-small font-medium text-text">
                       {parsed.title}
                     </span>
-                    {parsed.priceMono && (
-                      <span className="text-xs text-text-muted mt-0.5">
-                        {parsed.pricePrefix ? `${parsed.pricePrefix} ` : ""}
-                        <span className="font-mono">{parsed.priceMono}</span>
-                      </span>
-                    )}
+                    <span className="inline-flex items-center gap-2.5 shrink-0">
+                      {parsed.priceMono && (
+                        <span className="text-xs text-text-muted">
+                          {parsed.pricePrefix ? `${parsed.pricePrefix} ` : ""}
+                          <span className="font-mono tabular-nums">
+                            {parsed.priceMono}
+                          </span>
+                        </span>
+                      )}
+                      {isSelected && (
+                        <Check
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                          className="h-4 w-4 text-primary shrink-0"
+                        />
+                      )}
+                    </span>
                   </label>
                 );
               })}
@@ -463,18 +474,18 @@ export function ContactForm({
               </span>
             </span>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="border-t border-border divide-y divide-border">
               {BUDGET_OPTIONS.map((opt) => {
                 const isSelected = selectedBudget === opt.value;
                 return (
                   <label
                     key={opt.value}
                     className={cn(
-                      "relative inline-flex min-h-11 items-center justify-center rounded-lg border px-3.5 py-2 text-small font-medium cursor-pointer select-none transition-colors duration-150",
+                      "relative flex min-h-11 items-center justify-between gap-3 border px-3.5 py-2.5 text-small font-medium cursor-pointer select-none transition-colors duration-150",
                       "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-0",
                       isSelected
-                        ? "border-primary bg-primary/5 text-text"
-                        : "border-border bg-surface text-text hover:border-text-muted/50"
+                        ? "border-primary/40 bg-surface-2/40 text-text"
+                        : "border-transparent bg-transparent text-text hover:bg-surface-2/30"
                     )}
                   >
                     <input
@@ -484,6 +495,13 @@ export function ContactForm({
                       {...register("budgetRange")}
                     />
                     <span>{renderLabelWithMonoPrice(opt.label)}</span>
+                    {isSelected && (
+                      <Check
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                        className="h-4 w-4 text-primary shrink-0"
+                      />
+                    )}
                   </label>
                 );
               })}

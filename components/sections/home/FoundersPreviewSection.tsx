@@ -55,7 +55,7 @@ export function FoundersPreviewSection() {
                 <Card
                   variant="default"
                   padding="lg"
-                  className="h-full flex flex-col gap-6 p-6 md:p-10 transition-colors hover:border-primary/40 shadow-none"
+                  className="h-full flex flex-col gap-6 p-6 md:p-10 transition-all duration-250 hover:border-primary/50 hover:-translate-y-0.5"
                 >
                   {founder.photo ? (
                     <Image

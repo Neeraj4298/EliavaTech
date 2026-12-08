@@ -386,7 +386,7 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
               <span
                 aria-live="polite"
                 className={cn(
-                  "text-[11px] tabular-nums",
+                  "text-xs tabular-nums",
                   input.length >= MAX_CHAT_MESSAGE_LENGTH
                     ? "text-danger"
                     : "text-text-muted"
@@ -412,7 +412,7 @@ export function ChatWidget({ mode = "floating", className }: ChatWidgetProps) {
           </div>
         </div>
 
-        <p className="text-[11px] text-center text-text-muted">
+        <p className="text-xs text-center text-text-muted">
           Conversations may be stored to improve our service.{" "}
           <Link
             href="/privacy"

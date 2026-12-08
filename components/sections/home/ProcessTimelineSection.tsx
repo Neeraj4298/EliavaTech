@@ -115,7 +115,7 @@ export function ProcessTimelineSection() {
                 key={item.step}
                 variant={isActivated ? "elevated" : "default"}
                 className={cn(
-                  "flex flex-col justify-between gap-8 transition-all duration-250 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5",
+                  "flex flex-col justify-between gap-8 transition-all duration-250 hover:border-primary/50 hover:-translate-y-0.5",
                   isActivated && "border-primary/50"
                 )}
               >

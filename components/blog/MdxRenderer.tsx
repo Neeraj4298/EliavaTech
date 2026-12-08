@@ -1,9 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
-import { CheckCircle2, Info } from "lucide-react";
+import { Check } from "lucide-react";
 import { slugifyHeading } from "@/lib/blog";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
 
 export interface MdxRendererProps {
   source: string;
@@ -211,30 +209,42 @@ export function MdxRenderer({ source }: MdxRendererProps) {
         }
         if (block.type === "callout") {
           return (
-            <Card key={idx} variant="elevated" padding="md" className="border-gold/40 space-y-2">
-              <div className="flex items-center gap-2">
-                <Info strokeWidth={1.5} className="h-4 w-4 text-gold" />
-                <Badge variant="gold" size="sm">{block.title}</Badge>
-              </div>
-              <p className="text-small text-text leading-relaxed">
+            <div
+              key={idx}
+              className="border-l-2 border-border pl-5 py-1 space-y-1.5"
+            >
+              <p className="text-xs font-medium text-text">{block.title}</p>
+              <p className="text-small text-text-muted leading-relaxed">
                 {renderInlineMdx(block.body, `callout-${idx}`)}
               </p>
-            </Card>
+            </div>
           );
         }
         if (block.type === "checklist") {
           return (
-            <Card key={idx} variant="default" padding="md" className="space-y-3">
-              <h4 className="font-heading text-lg font-semibold text-text">{block.title}</h4>
+            <div
+              key={idx}
+              className="border-y border-border py-5 space-y-3"
+            >
+              <h4 className="font-heading text-base font-semibold text-text">
+                {block.title}
+              </h4>
               <ul className="space-y-2.5">
                 {block.items.map((item, iIdx) => (
-                  <li key={iIdx} className="flex items-start gap-2.5 text-small text-text">
-                    <CheckCircle2 strokeWidth={1.5} className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                  <li
+                    key={iIdx}
+                    className="flex items-start gap-2.5 text-small text-text leading-relaxed"
+                  >
+                    <Check
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className="mt-1 h-4 w-4 shrink-0 text-primary"
+                    />
                     <span>{renderInlineMdx(item, `chk-${idx}-${iIdx}`)}</span>
                   </li>
                 ))}
               </ul>
-            </Card>
+            </div>
           );
         }
         if (block.type === "ul") {

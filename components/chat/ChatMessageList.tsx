@@ -126,7 +126,7 @@ export function ChatMessageList({
 
             <span
               className={cn(
-                "px-1 text-[11px] text-text-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-within:opacity-100",
+                "px-1 text-xs text-text-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-within:opacity-100",
                 isAssistant && "pl-9"
               )}
             >

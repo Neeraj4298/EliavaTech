@@ -6,13 +6,13 @@ import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import {
   Reveal,
   StaggerGroup,
   StaggerItem,
   SplitHeading,
   MagneticButton,
-  TiltCard,
 } from "@/components/motion";
 
 export interface PlaceholderCardItem {
@@ -93,8 +93,8 @@ export function PlaceholderPageShell({
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cards.map((card) => {
               const cardInner = (
-                <TiltCard
-                  cursorLabel={card.href ? "View" : undefined}
+                <Card
+                  variant={card.href ? "interactive" : "default"}
                   className="h-full"
                 >
                   <div className="flex h-full flex-col justify-between gap-4">
@@ -124,7 +124,7 @@ export function PlaceholderPageShell({
                       </div>
                     )}
                   </div>
-                </TiltCard>
+                </Card>
               );
 
               return (

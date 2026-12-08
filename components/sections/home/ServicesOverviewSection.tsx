@@ -77,7 +77,7 @@ export function ServicesOverviewSection() {
                             {["Next.js", "SEO-ready", "Mobile-first"].map((pill) => (
                               <span
                                 key={pill}
-                                className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-text-muted"
+                                className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs text-text-muted"
                               >
                                 {pill}
                               </span>
@@ -119,12 +119,12 @@ export function ServicesOverviewSection() {
                 <li
                   key={`${tech.name}-${i}`}
                   aria-hidden={i >= TECH_CAPABILITIES.length ? "true" : undefined}
-                  className="flex shrink-0 items-baseline gap-2.5 border-r border-border/60 px-8 opacity-70 transition-opacity duration-200 hover:opacity-100"
+                  className="flex shrink-0 items-baseline gap-2.5 border-r border-border/60 px-8"
                 >
                   <span className="font-heading text-base font-semibold text-text">
                     {tech.name}
                   </span>
-                  <span className="font-mono text-[11px] text-text-muted">
+                  <span className="text-xs text-text-muted">
                     {tech.category}
                   </span>
                 </li>

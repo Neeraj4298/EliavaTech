@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Calendar } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import {
   getAllBlogPosts,
   getBlogPostBySlug,
@@ -13,9 +13,8 @@ import {
   buildPageMetadata,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
-import { Badge } from "@/components/ui/Badge";
-import { SplitHeading } from "@/components/motion/SplitHeading";
 import { MdxRenderer } from "@/components/blog/MdxRenderer";
 import { BlogAuthorCard, BlogSidebar } from "@/components/blog/BlogSidebar";
 import { CTABandSection } from "@/components/sections/home/CTABandSection";
@@ -77,47 +76,41 @@ export default async function BlogPostPage({
     <div className="flex flex-col">
       <JsonLd data={[articleSchema, breadcrumbSchema]} />
 
-      <Section className="border-b border-border/60">
-        <div className="max-w-3xl space-y-5">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-small text-text-muted hover:text-primary"
-          >
-            <ArrowLeft strokeWidth={1.5} className="h-4 w-4" />
-            <span>Back to All Guides</span>
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Badge variant="primary" size="md">
-              {post.category}
-            </Badge>
+      <PageHero
+        eyebrow={`${post.category} · ${post.readingTime} · ${post.publishedAt}`}
+        title={post.title}
+        description={post.excerpt}
+        actions={
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/blog"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 text-xs font-medium text-text transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <ArrowLeft
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-text-muted"
+              />
+              <span>All guides</span>
+            </Link>
             {post.draft && (
-              <Badge variant="gold" size="md" dot>
-                Draft for Review
-              </Badge>
+              <span className="text-xs text-text-muted">
+                Draft preview (not indexed)
+              </span>
             )}
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted">
-              <Clock strokeWidth={1.5} className="h-3.5 w-3.5 text-primary" />
-              <span>{post.readingTime}</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted">
-              <Calendar strokeWidth={1.5} className="h-3.5 w-3.5 text-primary" />
-              <span>{post.publishedAt}</span>
-            </span>
           </div>
+        }
+      />
 
-          <SplitHeading text={post.title} as="h1" className="text-h1 block" />
-          <p className="text-body text-text-muted">{post.excerpt}</p>
-        </div>
-      </Section>
-
-      <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <article className="lg:col-span-8 space-y-12">
+      <Section className="bg-bg">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Reading Column: max-w-prose */}
+          <article className="lg:col-span-8 max-w-prose space-y-12">
             <MdxRenderer source={post.content} />
             <BlogAuthorCard author={post.author} authorRole={post.authorRole} />
           </article>
 
+          {/* Sticky Table of Contents & Related Guides on the Right */}
           <BlogSidebar toc={post.toc} relatedPosts={relatedPosts} />
         </div>
       </Section>
@@ -126,4 +119,5 @@ export default async function BlogPostPage({
     </div>
   );
 }
+
 

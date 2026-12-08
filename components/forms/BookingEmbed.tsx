@@ -781,14 +781,14 @@ export function BookingEmbed({ className, prefill }: BookingEmbedProps) {
                   className={cn(
                     "snap-start shrink-0 min-w-[68px] sm:min-w-0 flex flex-col items-center justify-center rounded-lg border py-2.5 px-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     active
-                      ? "border-primary bg-primary text-on-primary"
-                      : "border-border bg-surface text-text hover:border-text-muted/50"
+                      ? "border-primary/40 bg-surface-2/60 text-text"
+                      : "border-border bg-surface text-text hover:border-primary/40"
                   )}
                 >
                   <span
                     className={cn(
-                      "text-[11px]",
-                      active ? "text-on-primary/85" : "text-text-muted"
+                      "text-xs",
+                      active ? "text-primary font-medium" : "text-text-muted"
                     )}
                   >
                     {day.weekdayShort}
@@ -798,8 +798,8 @@ export function BookingEmbed({ className, prefill }: BookingEmbedProps) {
                   </span>
                   <span
                     className={cn(
-                      "text-[11px]",
-                      active ? "text-on-primary/85" : "text-text-muted"
+                      "text-xs",
+                      active ? "text-primary font-medium" : "text-text-muted"
                     )}
                   >
                     {day.monthShort}
@@ -875,7 +875,7 @@ export function BookingEmbed({ className, prefill }: BookingEmbedProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-text-muted">
+              <div className="grid grid-cols-7 gap-1 text-center text-xs text-text-muted">
                 {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((w) => (
                   <span key={w} className="py-1">
                     {w}
@@ -963,7 +963,7 @@ export function BookingEmbed({ className, prefill }: BookingEmbedProps) {
           </div>
 
           {!availabilityVerified && !loadingSlots && (
-            <p className="rounded-lg border border-gold/40 bg-gold/10 p-3 text-xs text-text">
+            <p className="border-l-2 border-border pl-3.5 py-1 text-xs text-text-muted">
               These times are requests. We confirm each one by email within one business day.
             </p>
           )}
@@ -1006,13 +1006,20 @@ export function BookingEmbed({ className, prefill }: BookingEmbedProps) {
                             setSubmitError(null);
                           }}
                           className={cn(
-                            "inline-flex h-11 items-center justify-center rounded-lg border px-2.5 text-xs font-medium tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                            "inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                             isSelected
-                              ? "border-primary bg-primary text-on-primary"
-                              : "border-border bg-surface text-text hover:border-text-muted/50"
+                              ? "border-primary/40 bg-surface-2/60 text-text"
+                              : "border-border bg-surface text-text hover:border-primary/40"
                           )}
                         >
-                          {slot.label}
+                          <span>{slot.label}</span>
+                          {isSelected && (
+                            <Check
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                              className="h-3.5 w-3.5 text-primary shrink-0"
+                            />
+                          )}
                         </button>
                       );
                     })}
@@ -1039,13 +1046,20 @@ export function BookingEmbed({ className, prefill }: BookingEmbedProps) {
                             setSubmitError(null);
                           }}
                           className={cn(
-                            "inline-flex h-11 items-center justify-center rounded-lg border px-2.5 text-xs font-medium tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                            "inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                             isSelected
-                              ? "border-primary bg-primary text-on-primary"
-                              : "border-border bg-surface text-text hover:border-text-muted/50"
+                              ? "border-primary/40 bg-surface-2/60 text-text"
+                              : "border-border bg-surface text-text hover:border-primary/40"
                           )}
                         >
-                          {slot.label}
+                          <span>{slot.label}</span>
+                          {isSelected && (
+                            <Check
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                              className="h-3.5 w-3.5 text-primary shrink-0"
+                            />
+                          )}
                         </button>
                       );
                     })}

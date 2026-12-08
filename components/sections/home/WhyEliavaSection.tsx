@@ -46,7 +46,7 @@ function StatLedgerRow({
       className="flex-1 min-h-[112px] border-b border-border grid grid-cols-1 md:grid-cols-12 items-center gap-2 md:gap-4 py-6 px-3 -mx-3 transition-colors duration-200 hover:bg-surface-2/50 cursor-default"
     >
       {/* Number Cell (cols 1-5) */}
-      <div className="md:col-span-5 flex items-baseline gap-2">
+      <dt className="md:col-span-5 flex items-baseline gap-2">
         <span className="sr-only">
           {stat.value}
           {stat.numberSuffix ?? ""} {stat.unit ?? stat.suffix}
@@ -80,17 +80,17 @@ function StatLedgerRow({
             {stat.unit}
           </motion.span>
         )}
-      </div>
+      </dt>
 
       {/* Text Cell (cols 6-12) */}
-      <div className="md:col-span-7">
-        <dt className="font-heading text-lg font-semibold text-text">
+      <dd className="md:col-span-7">
+        <p className="font-heading text-lg font-semibold text-text">
           {stat.label}
-        </dt>
-        <dd className="mt-1 text-small text-text-muted max-w-sm leading-relaxed">
+        </p>
+        <p className="mt-1 text-small text-text-muted max-w-sm leading-relaxed">
           {stat.description}
-        </dd>
-      </div>
+        </p>
+      </dd>
     </motion.div>
   );
 }
@@ -113,7 +113,7 @@ function OwnershipLedgerRow({ index }: { index: number }) {
       className="flex-1 min-h-[112px] border-b border-border grid grid-cols-1 md:grid-cols-12 items-center gap-2 md:gap-4 py-6 px-3 -mx-3 transition-colors duration-200 hover:bg-surface-2/50 cursor-default"
     >
       {/* Number Cell (cols 1-5) */}
-      <div className="md:col-span-5 flex items-center gap-3">
+      <dt className="md:col-span-5 flex items-center gap-3">
         <ShieldCheck
           strokeWidth={1.5}
           aria-hidden="true"
@@ -122,14 +122,14 @@ function OwnershipLedgerRow({ index }: { index: number }) {
         <span className="font-heading text-2xl font-semibold text-text">
           Full ownership
         </span>
-      </div>
+      </dt>
 
       {/* Text Cell (cols 6-12) */}
-      <div className="md:col-span-7">
-        <dt className="font-heading text-lg font-semibold text-text">
+      <dd className="md:col-span-7">
+        <p className="font-heading text-lg font-semibold text-text">
           {WHY_ELIAVA_OWNERSHIP.label}
-        </dt>
-        <dd className="mt-1 space-y-2">
+        </p>
+        <div className="mt-1 space-y-2">
           <p className="text-small text-text-muted max-w-sm leading-relaxed">
             {WHY_ELIAVA_OWNERSHIP.description}
           </p>
@@ -152,8 +152,8 @@ function OwnershipLedgerRow({ index }: { index: number }) {
               </React.Fragment>
             ))}
           </p>
-        </dd>
-      </div>
+        </div>
+      </dd>
     </motion.div>
   );
 }

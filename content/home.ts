@@ -40,6 +40,27 @@ export interface FAQItemData {
   answer: string;
 }
 
+export type HeroAppId =
+  | "whatsapp"
+  | "google-calendar"
+  | "google-meet"
+  | "gmail"
+  | "google-sheets"
+  | "razorpay"
+  | "n8n";
+
+export interface HeroSceneItem {
+  id: string;
+  app: HeroAppId;
+  appLabel: string;
+  sender: string;
+  time: string;
+  text: string;
+  chip?: string;
+  highlights?: readonly string[];
+  showTypingBefore?: boolean;
+}
+
 export const HERO_CONTENT = {
   label: "Digital solutions for growing businesses",
   title: "Building What's Next.",
@@ -54,6 +75,77 @@ export const HERO_CONTENT = {
     { id: "bottom", badge: "01", label: "Websites & E-commerce", tone: "primary" },
   ],
 } as const;
+
+export const HERO_SCENES: readonly HeroSceneItem[] = [
+  {
+    id: "whatsapp-customer",
+    app: "whatsapp",
+    appLabel: "WhatsApp",
+    sender: "Priya Nair",
+    time: "10:14 AM",
+    text: "Hi, can I book a dental check-up for tomorrow evening?",
+    chip: "via WhatsApp Business",
+  },
+  {
+    id: "whatsapp-assistant",
+    app: "whatsapp",
+    appLabel: "WhatsApp",
+    sender: "CarePlus Assistant",
+    time: "10:14 AM",
+    text: "Dr. Rao has 5:30 PM and 6:15 PM. Which suits you?",
+    highlights: ["5:30 PM", "6:15 PM"],
+    showTypingBefore: true,
+  },
+  {
+    id: "google-calendar-booked",
+    app: "google-calendar",
+    appLabel: "Google Calendar",
+    sender: "Booking confirmed",
+    time: "10:15 AM",
+    text: "Tomorrow, 6:15 PM with Dr. Rao. Google Meet link added.",
+    highlights: ["6:15 PM"],
+  },
+  {
+    id: "razorpay-paid",
+    app: "razorpay",
+    appLabel: "Razorpay",
+    sender: "Payment received",
+    time: "10:15 AM",
+    text: "UPI payment received. GST invoice generated.",
+    highlights: ["UPI"],
+  },
+  {
+    id: "gmail-confirmation",
+    app: "gmail",
+    appLabel: "Gmail",
+    sender: "Confirmation sent",
+    time: "10:16 AM",
+    text: "Priya gets a confirmation email and a reminder two hours before.",
+    highlights: ["two hours before"],
+  },
+  {
+    id: "google-sheets-crm",
+    app: "google-sheets",
+    appLabel: "Google Sheets",
+    sender: "Lead saved",
+    time: "10:16 AM",
+    text: "Priya Nair, via WhatsApp. Saved to your CRM.",
+    highlights: ["Saved"],
+  },
+] as const;
+
+export const HERO_WORKS_WITH_APPS: readonly {
+  id: HeroAppId;
+  label: string;
+}[] = [
+  { id: "whatsapp", label: "WhatsApp" },
+  { id: "google-calendar", label: "Google Calendar" },
+  { id: "google-meet", label: "Google Meet" },
+  { id: "gmail", label: "Gmail" },
+  { id: "google-sheets", label: "Google Sheets" },
+  { id: "razorpay", label: "Razorpay" },
+  { id: "n8n", label: "n8n" },
+] as const;
 
 export const PROBLEM_CARDS: ProblemCardData[] = [
   {
@@ -225,7 +317,7 @@ export const HOME_FAQS: FAQItemData[] = [
   {
     question: "How long does a launch take?",
     answer:
-      "A standard business website or WhatsApp workflow launches in about 2 weeks once scope is confirmed. E-commerce stores and custom CRM modules take 3 to 6 weeks.",
+      "A standard business website or WhatsApp workflow launches in 2 to 3 weeks once scope is confirmed. E-commerce stores and custom CRM modules take 3 to 6 weeks.",
   },
   {
     question: "Do we need a technical person?",

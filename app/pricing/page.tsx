@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { PRICING_HEADER } from "@/content/pricing";
+import { PRICING_FAQS, PRICING_HEADER } from "@/content/pricing";
+import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
-import { SplitHeading } from "@/components/motion/SplitHeading";
 import { PricingPageClient } from "@/components/sections/PricingPageClient";
 import { FAQSection } from "@/components/sections/home/FAQSection";
 import { CTABandSection } from "@/components/sections/home/CTABandSection";
-import { HOME_FAQS } from "@/content/home";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
@@ -23,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function PricingPage() {
   const schemas = [
-    buildFaqSchema(HOME_FAQS),
+    buildFaqSchema(PRICING_FAQS),
     buildBreadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Pricing", path: "/pricing" },
@@ -33,32 +32,29 @@ export default function PricingPage() {
   return (
     <div className="flex flex-col">
       <JsonLd data={schemas} />
-      <Section className="border-b border-border/60">
-        <div className="max-w-3xl space-y-5">
-          <div className="inline-flex items-center gap-2.5">
-            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
-            <p className="font-mono text-xs font-medium text-text-muted">
-              {PRICING_HEADER.badge}
-            </p>
-          </div>
-          <SplitHeading
-            text={PRICING_HEADER.title}
-            as="h1"
-            className="text-h1 block"
-          />
-          <p className="text-body text-text-muted">
-            {PRICING_HEADER.description}
-          </p>
-        </div>
-      </Section>
 
-      <Section>
+      <PageHero
+        eyebrow={PRICING_HEADER.badge}
+        title={PRICING_HEADER.title}
+        description="Transparent launch rates for websites, WhatsApp automation, custom software, and monthly care plans."
+        actions={
+          <p className="text-xs text-text-muted">{PRICING_HEADER.disclaimer}</p>
+        }
+      />
+
+      <Section className="bg-bg">
         <PricingPageClient />
       </Section>
 
-      <FAQSection />
+      <FAQSection
+        items={PRICING_FAQS}
+        eyebrow="Pricing FAQ"
+        title="Scope, billing, and third-party costs"
+        description="What is included, how payment milestones work, and how changes are handled."
+      />
       <CTABandSection />
     </div>
   );
 }
+
 

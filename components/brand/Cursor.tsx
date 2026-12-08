@@ -104,7 +104,7 @@ export function Cursor() {
         className="fixed left-0 top-0 -ml-4 -mt-4 flex h-8 w-8 items-center justify-center rounded-full border border-primary/65 bg-primary/10 backdrop-blur-[2px] will-change-[transform,opacity]"
       >
         {label && (
-          <span className="scale-[0.46] font-mono text-[10px] font-semibold text-text">
+          <span className="scale-[0.46] font-mono text-xs font-semibold text-text">
             {label}
           </span>
         )}

@@ -1,9 +1,9 @@
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, List } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { type BlogPostMeta, type TocHeading } from "@/lib/blog";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export interface BlogAuthorCardProps {
   author: string;
@@ -19,32 +19,33 @@ export function BlogAuthorCard({ author, authorRole }: BlogAuthorCardProps) {
     .toUpperCase();
 
   return (
-    <Card
-      variant="elevated"
-      padding="lg"
-      className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-primary/35"
-    >
-      <div className="flex items-start gap-4">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-y border-border py-6">
+      <div className="flex items-center gap-4">
         <div
           aria-label={`${author} monogram`}
-          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-input border border-border bg-surface font-mono text-small font-semibold text-primary"
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-surface-2 font-heading text-small font-semibold text-primary"
         >
           {initials}
         </div>
-        <div className="space-y-1">
-          <p className="font-mono text-xs text-text-muted">
-            Written by
-          </p>
-          <h3 className="font-heading text-lg font-semibold text-text">
+        <div className="space-y-0.5">
+          <p className="text-xs text-text-muted">Written by</p>
+          <h3 className="font-heading text-base font-semibold text-text">
             {author}
           </h3>
-          <p className="font-mono text-xs text-primary">{authorRole}</p>
+          <p className="text-xs text-text-muted">{authorRole}</p>
         </div>
       </div>
-      <Button href="/contact" variant="primary" size="sm" withArrow className="shrink-0">
+
+      <Button
+        href="/contact"
+        variant="secondary"
+        size="sm"
+        withArrow
+        className="shrink-0"
+      >
         Discuss Your Project
       </Button>
-    </Card>
+    </div>
   );
 }
 
@@ -55,15 +56,10 @@ export interface BlogSidebarProps {
 
 export function BlogSidebar({ toc, relatedPosts }: BlogSidebarProps) {
   return (
-    <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+    <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-10">
       {toc.length > 0 && (
-        <Card variant="default" padding="md" className="space-y-3">
-          <div className="flex items-center gap-2 border-b border-border pb-3">
-            <List strokeWidth={1.5} className="h-4 w-4 text-primary" />
-            <h2 className="font-heading text-small font-semibold text-text">
-              Table of Contents
-            </h2>
-          </div>
+        <div className="border-t border-border pt-5 space-y-3.5">
+          <Eyebrow>On This Page</Eyebrow>
           <nav aria-label="Table of contents">
             <ul className="space-y-2 text-small">
               {toc.map((h) => (
@@ -78,39 +74,42 @@ export function BlogSidebar({ toc, relatedPosts }: BlogSidebarProps) {
               ))}
             </ul>
           </nav>
-        </Card>
+        </div>
       )}
 
       {relatedPosts.length > 0 && (
-        <Card variant="default" padding="md" className="space-y-4">
-          <h2 className="font-heading text-small font-semibold text-text border-b border-border pb-3">
-            Related Guides
-          </h2>
-          <div className="space-y-3">
+        <div className="border-t border-border pt-5 space-y-3.5">
+          <Eyebrow>Related Guides</Eyebrow>
+          <div className="divide-y divide-border">
             {relatedPosts.map((rel) => (
               <Link
                 key={rel.slug}
                 href={`/blog/${rel.slug}`}
-                className="group block space-y-1 rounded-input border border-border bg-surface-2 p-3.5 transition-colors hover:border-primary/50"
+                className="group block py-3.5 first:pt-1 space-y-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
               >
                 <div className="flex items-center justify-between text-xs text-text-muted">
-                  <span className="text-primary font-medium">
-                    {rel.category}
+                  <span className="font-medium text-text">{rel.category}</span>
+                  <span className="font-mono tabular-nums">
+                    {rel.readingTime}
                   </span>
-                  <span className="font-mono">{rel.readingTime}</span>
                 </div>
-                <h3 className="font-heading text-small font-semibold text-text group-hover:text-primary transition-colors">
+                <h3 className="font-heading text-small font-semibold text-text transition-colors group-hover:text-primary">
                   {rel.title}
                 </h3>
-                <span className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-primary">
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
                   <span>Read guide</span>
-                  <ArrowRight strokeWidth={1.5} className="h-3 w-3" />
+                  <ArrowRight
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
                 </span>
               </Link>
             ))}
           </div>
-        </Card>
+        </div>
       )}
     </aside>
   );
 }
+

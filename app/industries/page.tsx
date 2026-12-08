@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { INDUSTRIES_DATA } from "@/content/industries";
+import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
-import { SplitHeading } from "@/components/motion/SplitHeading";
-import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/Button";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
-import { TiltCard } from "@/components/motion/TiltCard";
 import { CTABandSection } from "@/components/sections/home/CTABandSection";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -28,63 +27,53 @@ export default function IndustriesPage() {
   return (
     <div className="flex flex-col">
       <JsonLd data={breadcrumb} />
-      <Section className="border-b border-border/60">
-        <div className="max-w-3xl space-y-5">
-          <Reveal>
-            <div className="inline-flex items-center gap-2.5">
-              <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
-              <p className="font-mono text-xs font-medium text-text-muted">
-                Seven Industry Sectors
-              </p>
-            </div>
-          </Reveal>
-          <SplitHeading
-            text="Solution bundles built for how your sector operates"
-            as="h1"
-            className="text-h1 block"
-          />
-          <Reveal delay={0.1}>
-            <p className="text-body text-text-muted">
-              A clinic needs slot booking and appointment reminders. A retail shop needs UPI checkout and GST billing. Explore the bundle built for your industry.
-            </p>
-          </Reveal>
-        </div>
-      </Section>
 
-      <Section>
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-          {INDUSTRIES_DATA.map((industry) => (
-            <StaggerItem key={industry.slug} className="h-full">
-              <Link href={`/industries/${industry.slug}`} className="block h-full group">
-                <TiltCard cursorLabel="View" className="h-full">
-                  <div className="flex h-full flex-col justify-between gap-8">
-                    <div className="space-y-4">
-                      <p className="font-mono text-xs text-text-muted">Industry Bundle</p>
-                      <h2 className="font-heading text-lg md:text-2xl font-semibold text-text group-hover:text-primary transition-colors">
-                        {industry.title}
-                      </h2>
-                      <p className="text-small text-text-muted leading-relaxed">
-                        {industry.summary}
-                      </p>
+      <PageHero
+        eyebrow="Seven Industry Sectors"
+        title="Solution bundles built for how your sector operates"
+        description="Select your industry to see the website, booking, and automation workflow we deploy."
+        actions={
+          <Button href="/contact" variant="primary" size="md" withArrow>
+            Book a Free Consultation
+          </Button>
+        }
+      />
 
-                      <div className="flex flex-wrap gap-1.5 pt-2">
-                        {industry.bundle.map((b) => (
-                          <span
-                            key={b.item}
-                            className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-text-muted"
-                          >
-                            {b.item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+      {/* 7-Row Hairline Industry Ledger */}
+      <Section className="bg-bg">
+        <StaggerGroup className="border-t border-border divide-y divide-border">
+          {INDUSTRIES_DATA.map((industry, idx) => (
+            <StaggerItem key={industry.slug}>
+              <Link
+                href={`/industries/${industry.slug}`}
+                className="group grid grid-cols-1 lg:grid-cols-12 items-baseline gap-3 lg:gap-8 py-7 px-3 -mx-3 transition-colors duration-200 hover:bg-surface-2/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+              >
+                {/* Cols 1-4: Index Number + Sector Title */}
+                <div className="lg:col-span-4 flex items-baseline gap-4">
+                  <span className="font-mono text-xs text-text-muted tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="font-heading text-xl font-semibold text-text transition-colors duration-150 group-hover:text-primary">
+                    {industry.title}
+                  </h2>
+                </div>
 
-                    <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
-                      <span>View Workflow and Bundle</span>
-                      <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
-                    </div>
-                  </div>
-                </TiltCard>
+                {/* Cols 5-8: One-Line Summary */}
+                <p className="lg:col-span-4 text-small text-text-muted leading-relaxed">
+                  {industry.summary}
+                </p>
+
+                {/* Cols 9-12: Three Bundle Items Separated by " · " + Arrow */}
+                <div className="lg:col-span-4 flex items-baseline justify-between gap-4">
+                  <span className="text-small font-medium text-text leading-relaxed">
+                    {industry.bundle.map((b) => b.item).join(" · ")}
+                  </span>
+                  <ArrowRight
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-primary transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+                  />
+                </div>
               </Link>
             </StaggerItem>
           ))}
@@ -95,4 +84,5 @@ export default function IndustriesPage() {
     </div>
   );
 }
+
 

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { INDUSTRIES_DATA } from "@/content/industries";
 import { WORK_PROJECTS } from "@/content/work";
+import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { SplitHeading } from "@/components/motion/SplitHeading";
-import { DashboardPreview } from "@/components/sections/DashboardPreview";
+import { LedgerList } from "@/components/ui/LedgerList";
+import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
+import { IndustrySystemDiagram } from "@/components/sections/home/IndustrySystemDiagram";
 import { CTABandSection } from "@/components/sections/home/CTABandSection";
 import {
   buildBreadcrumbSchema,
@@ -23,7 +24,11 @@ export function generateStaticParams() {
   return INDUSTRIES_DATA.map((item) => ({ slug: item.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const industry = INDUSTRIES_DATA.find((item) => item.slug === slug);
   if (!industry) return { title: "Industry Not Found" };
@@ -35,12 +40,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-export default async function IndustryDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function IndustryDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const industry = INDUSTRIES_DATA.find((item) => item.slug === slug);
   if (!industry) notFound();
 
-  const conceptProject = WORK_PROJECTS.find((p) => p.slug === industry.conceptProjectSlug) ?? WORK_PROJECTS[0];
+  const conceptProject = industry.conceptProjectSlug
+    ? WORK_PROJECTS.find((p) => p.slug === industry.conceptProjectSlug)
+    : undefined;
+
   const schemas = [
     buildServiceSchema({
       name: `${industry.title} Digital Bundle`,
@@ -54,102 +66,167 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
     ]),
   ];
 
+  const problemItems = industry.typicalProblems.map((prob, idx) => ({
+    id: `problem-${idx}`,
+    lead: (
+      <span className="font-mono text-xs font-medium text-text-muted tabular-nums">
+        {String(idx + 1).padStart(2, "0")}
+      </span>
+    ),
+    title: prob.title,
+    description: prob.detail,
+  }));
+
+  const deployItems = industry.bundle.map((mod, idx) => ({
+    id: `deploy-${idx}`,
+    lead: (
+      <span className="font-mono text-xs font-medium text-primary tabular-nums">
+        {String(idx + 1).padStart(2, "0")}
+      </span>
+    ),
+    title: mod.item,
+    description: mod.description,
+  }));
+
   return (
     <div className="flex flex-col">
       <JsonLd data={schemas} />
-      <Section className="border-b border-border/60">
-        <div className="max-w-3xl space-y-5">
-          <Link href="/industries" className="inline-flex items-center gap-1.5 text-small text-text-muted hover:text-primary">
-            <ArrowLeft strokeWidth={1.5} className="h-4 w-4" />
-            <span>All Industries</span>
-          </Link>
-          <p className="font-mono text-xs font-medium text-primary">Industry Bundle: {industry.title}</p>
-          <SplitHeading text={industry.headline} as="h1" className="text-h1 block" />
-          <p className="text-body text-text-muted">{industry.summary}</p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link href="/contact"><Button variant="primary" size="lg" withArrow>Book a Free Consultation</Button></Link>
-            <Link href={`/work/${conceptProject.slug}`}><Button variant="secondary" size="lg">Inspect Concept Project</Button></Link>
-          </div>
-        </div>
-      </Section>
 
-      <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-5 space-y-4">
-            <p className="font-mono text-xs font-medium text-danger">Typical Problems</p>
-            <h2 className="text-h3">Bottlenecks in {industry.title}</h2>
-            <div className="space-y-3 pt-2">
-              {industry.typicalProblems.map((prob) => (
-                <Card key={prob.title} variant="default" padding="sm" className="space-y-1.5">
-                  <div className="flex items-center gap-2 font-heading font-semibold text-text">
-                    <AlertTriangle strokeWidth={1.5} className="h-4 w-4 text-danger shrink-0" />
-                    <span>{prob.title}</span>
-                  </div>
-                  <p className="text-xs text-text-muted">{prob.detail}</p>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 space-y-4">
-            <p className="font-mono text-xs font-medium text-success">Our Solution Bundle</p>
-            <h2 className="text-h3">What we deploy for {industry.title}</h2>
-            <div className="space-y-3 pt-2">
-              {industry.bundle.map((b, idx) => (
-                <Card key={b.item} variant="elevated" className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-heading text-lg font-semibold text-text flex items-center gap-2">
-                      <CheckCircle2 strokeWidth={1.5} className="h-4 w-4 text-success" />
-                      <span>{b.item}</span>
-                    </span>
-                    <span className="font-mono text-xs text-primary">0{idx + 1}</span>
-                  </div>
-                  <p className="text-small text-text-muted">{b.description}</p>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      <Section className="border-y border-border/60 bg-surface/40">
-        <div className="space-y-8">
-          <SectionHeading eyebrow="Example Workflow" title="How enquiries flow from website to WhatsApp to CRM" />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {industry.workflowDiagram.map((node) => (
-              <Card key={node.step} variant="default" className="flex flex-col justify-between gap-4">
-                <div className="space-y-2">
-                  <Badge variant="primary" size="sm">Stage {node.step}</Badge>
-                  <p className="font-mono text-xs text-text-muted">Trigger: {node.trigger}</p>
-                  <h3 className="font-heading text-lg font-semibold text-text">{node.action}</h3>
-                </div>
-                <div className="pt-3 border-t border-border/60">
-                  <p className="text-xs font-medium text-success">Outcome: {node.outcome}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 space-y-4">
-            <Badge variant="gold" size="sm">Concept project</Badge>
-            <h2 className="text-h2">{conceptProject.title}</h2>
-            <p className="text-body text-text-muted">{conceptProject.summary}</p>
-            <Link href={`/work/${conceptProject.slug}`} className="inline-block pt-2">
-              <Button variant="primary" size="md" withArrow>Open Working Concept Demo</Button>
+      <PageHero
+        eyebrow={industry.title}
+        title={industry.headline}
+        description={industry.summary}
+        actions={
+          <>
+            <Button href="/contact" variant="primary" size="md" withArrow>
+              Book a Free Consultation
+            </Button>
+            <Link
+              href="/industries"
+              className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border bg-surface px-4 text-small font-medium text-text transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <ArrowLeft
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className="h-4 w-4 text-text-muted"
+              />
+              <span>All industries</span>
             </Link>
+          </>
+        }
+        rightSlot={
+          <div className="w-full rounded-card border border-border bg-surface p-5 md:p-7 [&_div]:max-w-none">
+            <IndustrySystemDiagram slug={industry.slug} />
           </div>
-          <div className="lg:col-span-7">
-            <DashboardPreview
-              initialTab={conceptProject.demoType === "clinic" ? "appointments" : conceptProject.demoType === "ecommerce" ? "orders" : "leads"}
-              url={conceptProject.demoUrl}
-              title="Concept project"
-            />
+        }
+      />
+
+      {/* 1. Problems -> Solution Two-Column Aligned LedgerList Layout */}
+      <Section className="bg-bg">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-12 lg:gap-16">
+          {/* Left: Typical Problems */}
+          <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+            <div className="space-y-2">
+              <Eyebrow>Typical Problems</Eyebrow>
+              <h2 className="text-h3">
+                Bottlenecks in {industry.title}
+              </h2>
+            </div>
+
+            <LedgerList items={problemItems} className="flex-1" />
+          </div>
+
+          {/* Right: What We Deploy */}
+          <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+            <div className="space-y-2">
+              <Eyebrow>What We Deploy</Eyebrow>
+              <h2 className="text-h3">
+                Solution bundle for {industry.title}
+              </h2>
+            </div>
+
+            <LedgerList items={deployItems} className="flex-1" />
           </div>
         </div>
+      </Section>
+
+      {/* 2. Workflow: 4 Stages as One Horizontal Timeline with Single Hairline */}
+      <Section className="border-y border-border/60 bg-surface/40">
+        <div className="space-y-10 md:space-y-12">
+          <SectionHeading
+            eyebrow="Example Workflow"
+            title="How enquiries flow from website to WhatsApp to operations"
+            description="Every step runs automatically once configured."
+          />
+
+          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-border divide-y sm:divide-y-0 lg:divide-x divide-border">
+            {industry.workflowDiagram.map((node) => (
+              <StaggerItem
+                key={node.step}
+                className="py-6 sm:px-4 lg:px-6 first:sm:pl-0 first:lg:pl-0 last:lg:pr-0 space-y-3"
+              >
+                <span className="block font-mono text-xs font-medium text-primary tabular-nums">
+                  {node.step}
+                </span>
+
+                <div className="space-y-1.5">
+                  <p className="text-xs text-text-muted leading-snug">
+                    {node.trigger}
+                  </p>
+                  <h3 className="font-heading text-base font-semibold text-text leading-snug">
+                    {node.action}
+                  </h3>
+                  <p className="text-small font-medium text-text leading-snug">
+                    {node.outcome}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </Section>
+
+      {/* 3. Sector-Matched Concept Project OR "Talk to us about your workflow" Block */}
+      <Section className="bg-bg">
+        {conceptProject ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 border-t border-border pt-10">
+            <div className="lg:col-span-8 space-y-3">
+              <Eyebrow>Concept project</Eyebrow>
+              <h2 className="text-h2">{conceptProject.title}</h2>
+              <p className="text-body text-text-muted max-w-2xl">
+                {conceptProject.summary}
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 flex lg:justify-end">
+              <Button
+                href={`/work/${conceptProject.slug}`}
+                variant="primary"
+                size="md"
+                withArrow
+              >
+                Open Working Concept Demo
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 border-t border-border pt-10">
+            <div className="lg:col-span-8 space-y-3">
+              <Eyebrow>Custom Sector Workflow</Eyebrow>
+              <h2 className="text-h2">Talk to us about your workflow</h2>
+              <p className="text-body text-text-muted max-w-2xl">
+                We map your exact enquiry, quotation, or onboarding steps and
+                agree a clear scope and launch timeline within one business day.
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 flex lg:justify-end">
+              <Button href="/contact" variant="primary" size="md" withArrow>
+                Discuss Your Workflow
+              </Button>
+            </div>
+          </div>
+        )}
       </Section>
 
       <CTABandSection />

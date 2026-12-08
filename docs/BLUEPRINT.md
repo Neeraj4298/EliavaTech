@@ -212,7 +212,7 @@ MDX-based articles with categories, reading time, table of contents, author card
 
 ### 4.9 Contact
 
-Two columns. Left: consultation form (name, email, phone, company, service interested in, budget range, message) plus an embedded Cal.com booking calendar. Right: email, phone, WhatsApp button, address or *Remote-first, serving India* **\[PLACEHOLDER\]**, social links, and a map only if there is a physical office. Show response time (for example, *We reply within one business day*). Success state with confetti-free, elegant confirmation.
+Two columns. Left: consultation form (name, email, phone, company, service interested in, budget range, message) plus a Google Calendar & Google Meet consultation booking flow. Right: email, phone, WhatsApp button, address or *Remote-first, serving India* **\[PLACEHOLDER\]**, social links, and a map only if there is a physical office. Show response time (for example, *We reply within one business day*). Success state with confetti-free, elegant confirmation.
 
 ### 4.10 Legal pages
 
@@ -306,7 +306,7 @@ Build these as reusable components with TypeScript props, each working in both t
 
 | Integration | Purpose | Tool | Notes | Phase |
 | --- | --- | --- | --- | --- |
-| Consultation booking | Let visitors book a call | Cal.com embed | Free tier is enough to start; connect Google Calendar and Meet | 1 |
+| Consultation booking | Let visitors book a call | Google Calendar & Google Meet | Free to use; connects directly to Google Calendar and Meet | 1 |
 | Contact form | Capture leads | Next.js API route + Zod | Save to Postgres, email the team, post to n8n webhook | 1 |
 | Spam protection | Block bots | Cloudflare Turnstile + honeypot + rate limit | Turnstile is free and privacy-friendly | 1 |
 | Transactional email | Notify team, confirm to visitor | Resend or Google Workspace SMTP | Set SPF, DKIM and DMARC in Cloudflare DNS | 1 |

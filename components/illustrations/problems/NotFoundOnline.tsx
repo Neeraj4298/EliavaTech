@@ -43,12 +43,7 @@ export function NotFoundOnline({ phase }: ProblemSceneProps) {
           strokeWidth={1.5}
           className="h-4 w-4 shrink-0 text-text-muted"
         />
-        <span
-          className={cn(
-            "text-[15px] font-medium transition-colors duration-500",
-            isWith ? "text-text" : "text-text-muted"
-          )}
-        >
+        <span className="text-[15px] font-medium text-text transition-colors duration-500">
           dentist near me
         </span>
       </motion.div>
@@ -90,7 +85,7 @@ export function NotFoundOnline({ phase }: ProblemSceneProps) {
           initial={false}
           animate={{
             y: isWith ? 0 : 150,
-            opacity: isWith ? 1 : 0.55,
+            opacity: isWith ? 1 : 0.75,
           }}
           transition={{
             duration: reduced
@@ -113,12 +108,7 @@ export function NotFoundOnline({ phase }: ProblemSceneProps) {
                 isWith ? "bg-primary" : "bg-border"
               )}
             />
-            <span
-              className={cn(
-                "truncate text-[15px] font-semibold transition-colors duration-500",
-                isWith ? "text-text" : "text-text-muted"
-              )}
-            >
+            <span className="truncate text-[15px] font-semibold text-text transition-colors duration-500">
               Your business
             </span>
           </div>

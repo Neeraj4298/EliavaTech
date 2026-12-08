@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ABOUT_CONTENT } from "@/content/about";
 import { getSocialLinks } from "@/content/site";
 import { SocialPlatformIcon } from "@/components/layout/Footer";
+import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
-import { SplitHeading } from "@/components/motion/SplitHeading";
-import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { LedgerList } from "@/components/ui/LedgerList";
 import { ProcessTimelineSection } from "@/components/sections/home/ProcessTimelineSection";
 import { CTABandSection } from "@/components/sections/home/CTABandSection";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us: Heritage, Mission & Founding Team",
@@ -28,26 +29,31 @@ export default function AboutPage() {
     { name: "About", path: "/about" },
   ]);
 
+  const valueLedgerRows = ABOUT_CONTENT.values.map((val, idx) => ({
+    id: val.title,
+    lead: String(idx + 1).padStart(2, "0"),
+    title: val.title,
+    description: val.description,
+  }));
+
   return (
     <div className="flex flex-col">
       <JsonLd data={breadcrumb} />
-      <Section className="border-b border-border/60">
-        <div className="max-w-3xl space-y-5">
-          <div className="inline-flex items-center gap-2.5">
-            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
-            <p className="font-mono text-xs font-medium text-text-muted">{ABOUT_CONTENT.hero.eyebrow}</p>
-          </div>
-          <SplitHeading text={ABOUT_CONTENT.hero.title} as="h1" className="text-h1 block" />
-          <p className="text-body text-text-muted">{ABOUT_CONTENT.hero.subtext}</p>
-          {socialLinks.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+
+      <PageHero
+        eyebrow={ABOUT_CONTENT.hero.eyebrow}
+        title={ABOUT_CONTENT.hero.title}
+        description={ABOUT_CONTENT.hero.subtext}
+        actions={
+          socialLinks.length > 0 ? (
+            <>
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface px-4 py-2 text-xs font-medium text-text transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface px-3.5 text-xs font-medium text-text transition-colors duration-200 hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <SocialPlatformIcon
                     platform={social.id}
@@ -56,87 +62,139 @@ export default function AboutPage() {
                   <span>Follow on {social.name}</span>
                 </a>
               ))}
-            </div>
-          )}
-        </div>
-      </Section>
+            </>
+          ) : undefined
+        }
+      />
 
-      <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div className="lg:col-span-7 space-y-5">
-            <p className="font-mono text-xs font-medium text-primary">Mission &amp; Direction</p>
+      {/* 1. Story (2-column: heading left, paragraphs right) */}
+      <Section className="bg-bg">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-start">
+          <div className="lg:col-span-5 space-y-3">
+            <Eyebrow>Mission &amp; Direction</Eyebrow>
             <h2 className="text-h2">{ABOUT_CONTENT.story.heading}</h2>
-            <div className="space-y-5 text-body text-text-muted leading-relaxed">
-              {ABOUT_CONTENT.story.paragraphs.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-            </div>
           </div>
 
-          <Card variant="elevated" padding="lg" className="lg:col-span-5 space-y-4 border-gold/40">
-            <p className="font-mono text-xs font-medium text-gold">{ABOUT_CONTENT.nameMeaning.badge}</p>
-            <h2 className="text-h3">{ABOUT_CONTENT.nameMeaning.heading}</h2>
-            <p className="text-small text-text-muted leading-relaxed">{ABOUT_CONTENT.nameMeaning.body}</p>
-            <p className="pt-3 border-t border-border/60 font-mono text-xs text-text-muted">
-              Pronounced eh-lee-AH-vah
-            </p>
-          </Card>
-        </div>
-      </Section>
-
-      <Section className="border-y border-border/60 bg-surface/40">
-        <div className="space-y-12 md:space-y-14">
-          <SectionHeading
-            eyebrow="Core Principles"
-            title="Four values that govern our work"
-            description="How we write code, price projects, and partner with business owners."
-          />
-          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
-            {ABOUT_CONTENT.values.map((val, idx) => (
-              <StaggerItem key={val.title} className="h-full">
-                <Card variant="default" className="h-full space-y-3.5 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5">
-                  <span className="font-mono text-xs text-primary">0{idx + 1}</span>
-                  <h3 className="font-heading text-xl font-semibold text-text">{val.title}</h3>
-                  <p className="text-small text-text-muted leading-relaxed">{val.description}</p>
-                </Card>
-              </StaggerItem>
+          <div className="lg:col-span-7 space-y-5 text-body text-text-muted leading-relaxed">
+            {ABOUT_CONTENT.story.paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </Section>
 
-      <Section>
+      {/* 2. Name Meaning (Quiet pull-quote block, no gold border card) */}
+      <Section className="border-y border-border/60 bg-surface/40">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-20 items-start">
+          <div className="lg:col-span-5 space-y-3">
+            <Eyebrow>{ABOUT_CONTENT.nameMeaning.badge}</Eyebrow>
+            <h2 className="text-h2">{ABOUT_CONTENT.nameMeaning.heading}</h2>
+            <p className="text-xs text-text-muted">Pronounced eh-lee-AH-vah</p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <blockquote className="border-l-2 border-border pl-6 font-heading text-lg md:text-xl font-medium text-text leading-relaxed">
+              {ABOUT_CONTENT.nameMeaning.body}
+            </blockquote>
+          </div>
+        </div>
+      </Section>
+
+      {/* 3. Values (4-row LedgerList) */}
+      <Section className="bg-bg">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-stretch">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              eyebrow="Core Principles"
+              title="Four values that govern our work"
+              description="How we write code, price projects, and partner with business owners."
+            />
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col justify-between">
+            <LedgerList items={valueLedgerRows} />
+          </div>
+        </div>
+      </Section>
+
+      {/* 4. Founders (3 aligned columns separated by hairlines) */}
+      <Section className="border-t border-border/60 bg-surface/40">
         <div className="space-y-12 md:space-y-14">
           <SectionHeading
             eyebrow="Founding Team"
-            title="Three co-founders across strategy, engineering, and design."
+            title="Three co-founders across strategy, engineering, and design"
             description="Every project is scoped, designed, and engineered directly by our founding team."
           />
-          <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-border divide-y lg:divide-y-0 lg:divide-x divide-border">
             {ABOUT_CONTENT.founders.map((founder, idx) => (
-              <StaggerItem key={founder.id} className="h-full">
-                <Card variant="default" className="group h-full space-y-4 hover:border-primary/50 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5">
-                  <div className="flex items-center justify-between">
+              <div
+                key={founder.id}
+                className={cn(
+                  "py-8 lg:py-10 flex flex-col justify-between gap-6",
+                  idx === 0 && "lg:pr-10",
+                  idx === 1 && "lg:px-10",
+                  idx === 2 && "lg:pl-10"
+                )}
+              >
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between gap-3">
                     <div
-                      aria-label={`${founder.name} monogram`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-input border border-border bg-surface-2 font-mono text-small font-semibold text-primary transition-transform duration-200 group-hover:scale-105"
+                      aria-label={
+                        founder.photo
+                          ? undefined
+                          : `${founder.name} monogram`
+                      }
+                      className={cn(
+                        "relative inline-flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-surface-2 font-heading text-lg font-semibold",
+                        founder.accent === "gold"
+                          ? "border-gold/40 text-gold"
+                          : "border-primary/40 text-primary"
+                      )}
                     >
-                      {founder.initials}
+                      {founder.photo ? (
+                        <Image
+                          src={founder.photo}
+                          alt={founder.name}
+                          fill
+                          sizes="64px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        founder.initials
+                      )}
                     </div>
-                    <Badge variant={founder.accent} size="sm">{founder.focus}</Badge>
+
+                    <span className="font-mono text-xs text-text-muted tabular-nums">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
                   </div>
+
+                  {/* Focus line as heading */}
+                  <h3 className="font-heading text-xl font-semibold text-text leading-snug">
+                    {founder.focus}
+                  </h3>
+
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-heading text-xl font-semibold text-text group-hover:text-primary transition-colors">{founder.name}</h3>
-                      <span className="font-mono text-xs text-text-muted tabular-nums">0{idx + 1}</span>
-                    </div>
-                    <p className="font-mono text-xs text-primary mt-0.5">{founder.role}</p>
+                    <p className="text-base font-medium text-text">
+                      {founder.name}
+                    </p>
+                    <p className="mt-0.5 text-xs text-text-muted">
+                      {founder.role}
+                    </p>
                   </div>
-                  <p className="text-small text-text-muted leading-relaxed">{founder.bio}</p>
-                </Card>
-              </StaggerItem>
+
+                  <p className="text-small text-text-muted leading-relaxed">
+                    {founder.bio}
+                  </p>
+                </div>
+
+                <p className="border-t border-border pt-4 text-xs text-text-muted leading-relaxed">
+                  {founder.youllWorkWith}
+                </p>
+              </div>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </Section>
 

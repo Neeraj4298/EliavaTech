@@ -132,11 +132,11 @@ export function ChatLeadCard({ onClose, onSuccess }: ChatLeadCardProps) {
 
       <div className="space-y-2">
         <input type="text" aria-label="Your Name" placeholder="Your name *" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={Boolean(errors.name)} className={inputCls} />
-        {errors.name && <p className="text-[11px] text-danger">{errors.name}</p>}
+        {errors.name && <p className="text-xs text-danger">{errors.name}</p>}
         <input type="email" aria-label="Business Email" placeholder="Business email *" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={Boolean(errors.email)} className={inputCls} />
-        {errors.email && <p className="text-[11px] text-danger">{errors.email}</p>}
+        {errors.email && <p className="text-xs text-danger">{errors.email}</p>}
         <textarea rows={2} aria-label="Project Need" placeholder="Briefly describe your project need *" value={need} onChange={(e) => setNeed(e.target.value)} aria-invalid={Boolean(errors.need)} className={`${inputCls} resize-none`} />
-        {errors.need && <p className="text-[11px] text-danger">{errors.need}</p>}
+        {errors.need && <p className="text-xs text-danger">{errors.need}</p>}
       </div>
 
       <TurnstileWidget id={CHAT_LEAD_TURNSTILE_ID} onToken={setTurnstileToken} />

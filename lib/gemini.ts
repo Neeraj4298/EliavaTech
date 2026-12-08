@@ -1,5 +1,5 @@
 import { SERVICES_DATA } from "@/content/services";
-import { PRICING_HEADER, PRICING_TIERS } from "@/content/pricing";
+import { PRICING_FAQS, PRICING_HEADER, PRICING_TIERS } from "@/content/pricing";
 import { PROCESS_STEPS, HOME_FAQS } from "@/content/home";
 import { INDUSTRIES_DATA } from "@/content/industries";
 
@@ -63,9 +63,9 @@ export function buildEliavaSystemPrompt(): string {
       `- ${ind.title}: ${ind.bundle.map((b) => b.item).join(", ")}`
   ).join("\n");
 
-  const faqSummary = HOME_FAQS.map(
-    (f) => `Q: ${f.question}\nA: ${f.answer}`
-  ).join("\n\n");
+  const faqSummary = [...HOME_FAQS, ...PRICING_FAQS]
+    .map((f) => `Q: ${f.question}\nA: ${f.answer}`)
+    .join("\n\n");
 
   return [
     "You are the official EliavaTech Assistant on the EliavaTech website.",

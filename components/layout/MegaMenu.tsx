@@ -60,7 +60,7 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
           className="absolute left-0 right-0 top-full pt-3 z-50"
         >
           <div className="container-max">
-            <div className="rounded-card border border-border bg-surface p-6 shadow-[var(--shadow-card-hover)]">
+            <div className="rounded-card border border-border bg-surface p-6">
               <motion.div
                 initial={prefersReducedMotion ? false : "hidden"}
                 animate="visible"
@@ -94,7 +94,7 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
                       <Link
                         href={service.href}
                         onClick={onClose}
-                        className="group flex h-full flex-col justify-between gap-4 rounded-card border border-border/70 bg-surface-2/50 p-4 transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="group flex h-full flex-col justify-between gap-4 rounded-card border border-border/70 bg-surface-2/50 p-4 transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between">
@@ -115,10 +115,10 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
                         </div>
 
                         <div className="pt-2.5 border-t border-border/60 flex items-center justify-between">
-                          <span className="font-mono text-[11px] tabular-nums text-text-muted">
+                          <span className="font-mono text-xs tabular-nums text-text-muted">
                             {service.startingPrice}
                           </span>
-                          <span className="font-mono text-[11px] font-medium text-primary group-hover:translate-x-0.5 transition-transform">
+                          <span className="text-xs font-medium text-primary group-hover:translate-x-0.5 transition-transform">
                             Explore
                           </span>
                         </div>

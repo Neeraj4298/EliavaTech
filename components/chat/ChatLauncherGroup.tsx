@@ -64,7 +64,7 @@ export function ChatLauncherGroup({
             exit={reduced ? { opacity: 0 } : { opacity: 0, x: 8 }}
             transition={{ duration: MOTION_DURATION.base, ease: EASE_STANDARD }}
             // Absolutely positioned so showing it never changes the dock's size (no layout shift).
-            className="absolute bottom-0 right-full mb-1.5 mr-3 flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-medium text-text shadow-[var(--shadow-card-hover)]"
+            className="absolute bottom-0 right-full mb-1.5 mr-3 flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-medium text-text"
           >
             <button
               type="button"

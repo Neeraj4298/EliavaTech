@@ -49,7 +49,7 @@ export function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
           scrolled || megaMenuOpen
-            ? "glass-surface border-b shadow-[var(--shadow-card)] py-3"
+            ? "glass-surface border-b py-3"
             : "bg-transparent border-b border-transparent py-4"
         )}
       >

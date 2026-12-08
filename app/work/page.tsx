@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
-import { SplitHeading } from "@/components/motion/SplitHeading";
 import { WorkGridClient } from "@/components/sections/WorkGridClient";
 import { CTABandSection } from "@/components/sections/home/CTABandSection";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
@@ -23,26 +23,22 @@ export default function WorkPage() {
   return (
     <div className="flex flex-col">
       <JsonLd data={breadcrumb} />
-      <Section className="border-b border-border/60">
-        <div className="max-w-3xl space-y-5">
-          <div className="inline-flex items-center gap-2.5">
-            <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
-            <p className="font-mono text-xs font-medium text-text-muted">
-              Concept Projects
-            </p>
-          </div>
-          <SplitHeading
-            text="Working demos built to real-world standards"
-            as="h1"
-            className="text-h1 block"
-          />
-          <p className="text-body text-text-muted">
-            Every project below is clearly labelled as a <strong>Concept project</strong> built to show our website, e-commerce, WhatsApp automation and custom CRM work.
-          </p>
-        </div>
-      </Section>
 
-      <Section>
+      <PageHero
+        eyebrow="Concept Projects"
+        title="Working demos built to real-world standards"
+        description="Three interactive builds showing how our websites, booking flows, online stores, and CRM dashboards operate."
+        actions={
+          <p className="text-xs text-text-muted">
+            Note: Every project below is a reference{" "}
+            <strong className="font-medium text-text">Concept project</strong>{" "}
+            built to demonstrate our engineering and workflows, not published
+            client work.
+          </p>
+        }
+      />
+
+      <Section className="bg-bg">
         <WorkGridClient />
       </Section>
 
@@ -50,4 +46,5 @@ export default function WorkPage() {
     </div>
   );
 }
+
 

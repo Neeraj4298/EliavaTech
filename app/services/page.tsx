@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Globe, ShoppingBag, MessageSquareCode, Boxes, CloudCog, ArrowRight } from "lucide-react";
-import { SERVICES_DATA, SERVICES_COMPARISON_STRIP, type ServiceDetailData } from "@/content/services";
+import { ArrowRight } from "lucide-react";
+import { SERVICES_DATA, SERVICES_COMPARISON_STRIP } from "@/content/services";
+import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Badge } from "@/components/ui/Badge";
-import { SplitHeading } from "@/components/motion/SplitHeading";
+import { Button } from "@/components/ui/Button";
+import { CheckList } from "@/components/ui/CheckList";
+import { TabStage, type TabStageItem } from "@/components/ui/TabStage";
 import { Reveal } from "@/components/motion/Reveal";
-import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
-import { TiltCard } from "@/components/motion/TiltCard";
 import { DashboardPreview } from "@/components/sections/DashboardPreview";
 import { CTABandSection } from "@/components/sections/home/CTABandSection";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Websites, E-commerce, WhatsApp and AI Services",
@@ -28,122 +29,204 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const iconMap: Record<ServiceDetailData["icon"], React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
-  Globe,
-  ShoppingBag,
-  MessageSquareCode,
-  Boxes,
-  CloudCog,
-};
-
 export default function ServicesPage() {
   const breadcrumb = buildBreadcrumbSchema([
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
   ]);
 
+  const stageItems: TabStageItem[] = SERVICES_DATA.map((service) => {
+    const initialTab =
+      service.slug === "ecommerce"
+        ? "orders"
+        : service.slug === "whatsapp-ai-automation"
+        ? "appointments"
+        : "leads";
+
+    return {
+      id: service.slug,
+      label: service.title,
+      summary: service.outcome,
+      action: (
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <span className="font-mono text-xs font-medium text-text-muted tabular-nums">
+            {service.startingPrice}
+          </span>
+          <Link
+            href={`/services/${service.slug}`}
+            className="inline-flex items-center gap-1.5 text-small font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+          >
+            <span>View scope</span>
+            <ArrowRight
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className="h-3.5 w-3.5"
+            />
+          </Link>
+        </div>
+      ),
+      stage: (
+        <Reveal
+          key={service.slug}
+          duration={0.45}
+          yOffset={0}
+          className="flex h-full flex-col justify-between gap-6"
+        >
+          <DashboardPreview
+            key={`preview-${service.slug}`}
+            initialTab={initialTab}
+            url={`portal.eliavatech.app/${service.slug}`}
+            title={service.shortTitle}
+          />
+
+          <div className="space-y-4 border-t border-border pt-5">
+            <CheckList
+              items={service.includedChecklist.slice(0, 3)}
+              size="sm"
+            />
+
+            <div className="flex items-center justify-between pt-1">
+              <span className="font-mono text-xs text-text-muted tabular-nums">
+                {service.startingPrice}
+              </span>
+              <Link
+                href={`/services/${service.slug}`}
+                className="inline-flex items-center gap-1.5 text-small font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+              >
+                <span>View scope</span>
+                <ArrowRight
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5"
+                />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      ),
+    };
+  });
+
   return (
     <div className="flex flex-col">
       <JsonLd data={breadcrumb} />
-      <Section className="border-b border-border/60">
-        <div className="max-w-3xl space-y-5">
-          <Reveal>
-            <div className="inline-flex items-center gap-2.5">
-              <span aria-hidden="true" className="h-px w-5 bg-primary/70 shrink-0" />
-              <p className="font-mono text-xs font-medium text-text-muted">
-                Five Integrated Service Lines
-              </p>
-            </div>
-          </Reveal>
-          <SplitHeading text="Websites, automation and custom software built around your business" as="h1" className="text-h1 block" />
-          <Reveal delay={0.1}>
-            <p className="text-body text-text-muted">
-              Start with a search-ready website or WhatsApp booking flow, and connect e-commerce or custom CRM modules as your operations expand.
-            </p>
-          </Reveal>
+
+      <PageHero
+        eyebrow="Five Integrated Service Lines"
+        title="Websites, automation and custom software built around your business"
+        description="Start with a search-ready website or WhatsApp flow, and add e-commerce or custom CRM as you grow."
+        actions={
+          <Button href="/contact" variant="primary" size="md" withArrow>
+            Book a Free Consultation
+          </Button>
+        }
+      />
+
+      {/* Interactive Service TabStage */}
+      <Section className="bg-bg">
+        <div className="space-y-10 md:space-y-12">
+          <SectionHeading
+            eyebrow="Service Lines"
+            title="Select a service to inspect deliverables and live preview"
+            description="Every service line connects cleanly with the rest of your stack."
+          />
+
+          <TabStage
+            ariaLabel="EliavaTech service lines"
+            orientation="vertical"
+            items={stageItems}
+          />
         </div>
       </Section>
 
-      <Section>
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-          {SERVICES_DATA.map((s) => {
-            const Icon = iconMap[s.icon];
-            return (
-              <StaggerItem key={s.slug} className="h-full">
-                <Link href={`/services/${s.slug}`} className="block h-full group">
-                  <TiltCard cursorLabel="View" className="h-full">
-                    <div className="flex h-full flex-col justify-between gap-8">
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-input bg-primary/12 text-primary transition-transform duration-200 group-hover:scale-105">
-                            <Icon strokeWidth={1.5} className="h-5 w-5" />
-                          </span>
-                          <Badge variant="gold" size="sm">{s.startingPrice}</Badge>
-                        </div>
-                        <h2 className="font-heading text-lg md:text-2xl font-semibold text-text group-hover:text-primary transition-colors">{s.title}</h2>
-                        <p className="text-small text-text-muted leading-relaxed">{s.outcome}</p>
-                        <div className="flex flex-wrap gap-1.5 pt-2">
-                          {s.techUsed.slice(0, 3).map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-text-muted"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
-                        <span>View {s.shortTitle} Scope</span>
-                        <ArrowRight strokeWidth={1.5} className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
-                      </div>
-                    </div>
-                  </TiltCard>
-                </Link>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
-      </Section>
-
+      {/* Hairline Ledger Comparison (sticky first column on mobile horizontal scroll) */}
       <Section className="border-y border-border/60 bg-surface/40">
-        <div className="space-y-12 md:space-y-14">
+        <div className="space-y-10 md:space-y-12">
           <SectionHeading
             eyebrow="Service Comparison"
             title="Compare outcomes, timelines and starting investment"
+            description="Transparent launch scopes so you can start with what matters first."
           />
+
           <div
             tabIndex={0}
             role="region"
-            aria-label="Service comparison table (scrollable)"
-            className="overflow-x-auto rounded-card border border-border bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            aria-label="Service comparison ledger"
+            className="overflow-x-auto border-t border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-border bg-surface-2/80 text-xs font-mono text-text-muted">
-                  <th scope="col" className="p-4 font-medium">Dimension</th>
-                  <th scope="col" className="p-4 font-medium">Web Dev</th>
-                  <th scope="col" className="p-4 font-medium">E-commerce</th>
-                  <th scope="col" className="p-4 font-medium">WhatsApp &amp; AI</th>
-                  <th scope="col" className="p-4 font-medium">Custom Software</th>
-                  <th scope="col" className="p-4 font-medium">Cloud &amp; Support</th>
+                <tr className="border-b border-border text-xs text-text-muted">
+                  <th
+                    scope="col"
+                    className="sticky left-0 z-10 w-48 bg-bg/95 py-4 pr-6 font-medium text-text-muted backdrop-blur-xs"
+                  >
+                    Dimension
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-4 font-heading text-small font-semibold text-text"
+                  >
+                    Websites
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-4 font-heading text-small font-semibold text-text"
+                  >
+                    E-commerce
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-4 font-heading text-small font-semibold text-text"
+                  >
+                    WhatsApp &amp; AI
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-4 font-heading text-small font-semibold text-text"
+                  >
+                    Custom Software
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-4 py-4 font-heading text-small font-semibold text-text"
+                  >
+                    Cloud &amp; Care
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border text-small">
-                {SERVICES_COMPARISON_STRIP.map((row) => (
-                  <tr key={row.feature} className="transition-colors hover:bg-surface-2/40">
-                    <th scope="row" className="p-4 font-heading font-semibold text-text">{row.feature}</th>
-                    <td className="p-4 text-text-muted tabular-nums">{row.web}</td>
-                    <td className="p-4 text-text-muted tabular-nums">{row.ecommerce}</td>
-                    <td className="p-4 text-text-muted tabular-nums">{row.automation}</td>
-                    <td className="p-4 text-text-muted tabular-nums">{row.software}</td>
-                    <td className="p-4 text-text-muted tabular-nums">{row.cloud}</td>
-                  </tr>
-                ))}
+              <tbody className="divide-y divide-border">
+                {SERVICES_COMPARISON_STRIP.map((row) => {
+                  const isPriceRow = row.feature === "Starting Investment";
+                  const cellClass = cn(
+                    "px-4 py-6 align-top",
+                    isPriceRow
+                      ? "font-mono text-xs font-medium text-text tabular-nums"
+                      : "text-small text-text-muted leading-relaxed"
+                  );
+
+                  return (
+                    <tr
+                      key={row.feature}
+                      className="transition-colors duration-200 hover:bg-surface-2/50"
+                    >
+                      <th
+                        scope="row"
+                        className="sticky left-0 z-10 bg-bg/95 py-6 pr-6 align-top font-heading text-base font-semibold text-text backdrop-blur-xs"
+                      >
+                        {row.feature}
+                      </th>
+                      <td className={cellClass}>{row.web}</td>
+                      <td className={cellClass}>{row.ecommerce}</td>
+                      <td className={cellClass}>{row.automation}</td>
+                      <td className={cellClass}>{row.software}</td>
+                      <td className={cellClass}>{row.cloud}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
-          <DashboardPreview />
         </div>
       </Section>
 

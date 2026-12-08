@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Calendar, Mail } from "lucide-react";
-import { HOME_FAQS } from "@/content/home";
+import { HOME_FAQS, type FAQItemData } from "@/content/home";
 import { BUSINESS } from "@/content/site";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -12,12 +12,24 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { WhatsAppButton } from "@/components/overlays/WhatsAppButton";
 import { Reveal } from "@/components/motion/Reveal";
 
+export interface FAQSectionProps {
+  items?: FAQItemData[];
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+}
+
 /**
  * Section 4.2 #10 - FAQ Section:
  * Sticky left heading + "Still have a question?" help card paired with
  * a divider-based FAQ accordion.
  */
-export function FAQSection() {
+export function FAQSection({
+  items = HOME_FAQS,
+  eyebrow = "Frequently Asked Questions",
+  title = "Clear answers before you commit",
+  description = "Timelines, pricing, code ownership and support.",
+}: FAQSectionProps = {}) {
   return (
     <Section
       className="cv-auto [--cv-height:1012px] md:[--cv-height:1091px] lg:[--cv-height:905px] border-t border-border/60 bg-surface/40"
@@ -28,9 +40,9 @@ export function FAQSection() {
         <div className="contents lg:block lg:col-span-5 lg:sticky lg:top-28 lg:space-y-8">
           <div className="order-1">
             <SectionHeading
-              eyebrow="Frequently Asked Questions"
-              title="Clear answers before you commit"
-              description="Timelines, pricing, code ownership and support."
+              eyebrow={eyebrow}
+              title={title}
+              description={description}
             />
           </div>
 
@@ -85,7 +97,7 @@ export function FAQSection() {
         </div>
 
         <Reveal delay={0.1} className="order-2 lg:col-span-7">
-          <FAQAccordion items={HOME_FAQS} />
+          <FAQAccordion items={items} />
         </Reveal>
       </div>
     </Section>

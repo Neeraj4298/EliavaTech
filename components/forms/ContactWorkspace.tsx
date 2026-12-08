@@ -4,6 +4,7 @@ import * as React from "react";
 import { useSearchParams } from "next/navigation";
 import { Calendar, FileText } from "lucide-react";
 import { SERVICE_OPTIONS } from "@/lib/contact-schema";
+import { usePrefersReducedMotion } from "@/lib/motion";
 import { ContactForm } from "./ContactForm";
 import { BookingEmbed } from "./BookingEmbed";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,7 @@ function getValidServiceParam(raw: string | null): string | undefined {
 }
 
 export function ContactWorkspace() {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
   const serviceParam = getValidServiceParam(searchParams.get("service"));
@@ -52,7 +54,11 @@ export function ContactWorkspace() {
       } else {
         url.searchParams.delete("tab");
       }
-      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      window.history.replaceState(
+        null,
+        "",
+        `${url.pathname}${url.search}${url.hash}`
+      );
     } catch {
       // ignore URL update error
     }
@@ -73,30 +79,41 @@ export function ContactWorkspace() {
     updateTabUrl("call");
   };
 
+  const isCall = mode === "call";
+
   return (
-    <div className="w-full">
+    <div className="w-full space-y-4">
       <div
         role="tablist"
         aria-label="Contact method"
-        className="grid grid-cols-1 sm:grid-cols-2 rounded-t-card border border-border bg-surface-2/60 overflow-hidden"
+        className="relative grid grid-cols-2 items-center rounded-card border border-border bg-surface-2/60 p-1 text-small font-medium"
       >
+        <span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg border border-border bg-surface transition-transform",
+            prefersReducedMotion
+              ? "duration-0"
+              : "duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            isCall ? "translate-x-full" : "translate-x-0"
+          )}
+        />
         <button
           type="button"
           role="tab"
-          aria-selected={mode === "brief"}
+          aria-selected={!isCall}
           onClick={() => handleSelectMode("brief")}
           className={cn(
-            "inline-flex h-12 w-full items-center justify-center gap-2 border-b-2 px-4 text-small font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
-            mode === "brief"
-              ? "border-primary bg-surface text-text"
-              : "border-transparent bg-transparent text-text-muted hover:bg-surface/60 hover:text-text"
+            "relative z-10 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs sm:text-small font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+            !isCall ? "text-text" : "text-text-muted hover:text-text"
           )}
         >
           <FileText
             strokeWidth={1.5}
+            aria-hidden="true"
             className={cn(
               "h-4 w-4 shrink-0",
-              mode === "brief" ? "text-primary" : "text-text-muted"
+              !isCall ? "text-primary" : "text-text-muted"
             )}
           />
           <span>Send a Project Brief</span>
@@ -105,37 +122,34 @@ export function ContactWorkspace() {
         <button
           type="button"
           role="tab"
-          aria-selected={mode === "call"}
+          aria-selected={isCall}
           onClick={() => handleSelectMode("call")}
           className={cn(
-            "inline-flex h-12 w-full items-center justify-center gap-2 border-t border-border sm:border-t-0 sm:border-l border-b-2 px-4 text-small font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
-            mode === "call"
-              ? "border-b-primary bg-surface text-text"
-              : "border-b-transparent bg-transparent text-text-muted hover:bg-surface/60 hover:text-text"
+            "relative z-10 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs sm:text-small font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+            isCall ? "text-text" : "text-text-muted hover:text-text"
           )}
         >
           <Calendar
             strokeWidth={1.5}
+            aria-hidden="true"
             className={cn(
               "h-4 w-4 shrink-0",
-              mode === "call" ? "text-primary" : "text-text-muted"
+              isCall ? "text-primary" : "text-text-muted"
             )}
           />
-          <span>Schedule a 30-Min Discovery Call</span>
+          <span>Schedule a 30-Min Call</span>
         </button>
       </div>
 
       {mode === "brief" ? (
         <ContactForm
           key={`brief-${serviceParam ?? "none"}`}
-          className="rounded-t-none border-t-0"
           initialService={serviceParam}
           onBookDiscoveryCall={handleBookFromBriefSuccess}
         />
       ) : (
         <BookingEmbed
           key={`call-${effectivePrefill?.email ?? ""}-${effectivePrefill?.service ?? ""}`}
-          className="rounded-t-none border-t-0"
           prefill={effectivePrefill}
         />
       )}

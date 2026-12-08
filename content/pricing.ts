@@ -47,11 +47,11 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       "Up to 10 custom pages with editable content sections",
       "CMS setup for blog posts or service updates",
-      "Cal.com appointment booking or custom enquiry integration",
+      "Google Calendar & Google Meet consultation booking or custom enquiry integration",
       "Google Analytics 4 with cookie consent and conversion tracking",
     ],
     highlighted: true,
-    badge: "Most Popular",
+    badge: "Most popular",
   },
   {
     id: "website-ecommerce",
@@ -161,3 +161,27 @@ export const PRICING_TIERS: PricingTier[] = [
     ],
   },
 ];
+
+export const PRICING_FAQS = [
+  {
+    question: "What is included in the starting prices?",
+    answer:
+      "Each tier covers design, development, testing, and deployment of the listed deliverables under a written Statement of Work (SOW). After full payment, you own the custom code, domain registrations, and customer data.",
+  },
+  {
+    question: "How are third-party fees handled?",
+    answer:
+      "Our setup fees cover engineering and integration. Third-party charges such as domain renewals, cloud hosting, Razorpay transaction fees, and official WhatsApp Business API conversation charges are billed separately at actual cost.",
+  },
+  {
+    question: "What are your payment terms?",
+    answer:
+      "Payment milestones for one-time builds are agreed in each written Statement of Work (SOW) signed by both sides before work begins. Monthly care plans are billed monthly with no long-term lock-in, and you can switch or cancel at any time.",
+  },
+  {
+    question: "How do you handle change requests or new features?",
+    answer:
+      "Any additions or changes outside the agreed Statement of Work are quoted in writing for your approval before we build them. Ongoing small copy, image, and section edits are included in our Growth and Pro monthly care plans.",
+  },
+];
+

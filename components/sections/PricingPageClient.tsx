@@ -1,14 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { Check, CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ChevronDown } from "lucide-react";
 import { PRICING_HEADER, PRICING_TIERS } from "@/content/pricing";
-import { Badge } from "@/components/ui/Badge";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { CheckList } from "@/components/ui/CheckList";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
+import { usePrefersReducedMotion } from "@/lib/motion";
 import { trackFormSubmission } from "@/lib/analytics";
 import {
   PRICING_BUDGET_OPTIONS,
@@ -18,9 +19,9 @@ import {
   TurnstileWidget,
   resetTurnstileWidget,
 } from "@/components/forms/TurnstileWidget";
+import { cn } from "@/lib/utils";
 
 const PRICING_TURNSTILE_ID = "pricing-turnstile";
-import { cn } from "@/lib/utils";
 
 const TIER_SERVICE_MAP: Record<string, string> = {
   "website-starter": "web-development",
@@ -40,7 +41,14 @@ function getTierContactHref(tierId: string): string {
 }
 
 export function PricingPageClient() {
-  const [billingMode, setBillingMode] = React.useState<"one-time" | "monthly">("one-time");
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [billingMode, setBillingMode] = React.useState<"one-time" | "monthly">(
+    "one-time"
+  );
+  const [expandedTiers, setExpandedTiers] = React.useState<
+    Record<string, boolean>
+  >({});
+
   const [quoteSent, setQuoteSent] = React.useState(false);
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
@@ -50,10 +58,20 @@ export function PricingPageClient() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   const [submittedEmail, setSubmittedEmail] = React.useState("");
-  const [confirmationEmailSent, setConfirmationEmailSent] = React.useState(false);
+  const [confirmationEmailSent, setConfirmationEmailSent] =
+    React.useState(false);
   const [turnstileToken, setTurnstileToken] = React.useState("");
 
-  const visibleTiers = PRICING_TIERS.filter((tier) => tier.billingMode === billingMode);
+  const visibleTiers = PRICING_TIERS.filter(
+    (tier) => tier.billingMode === billingMode
+  );
+
+  const toggleTierExpanded = (tierId: string) => {
+    setExpandedTiers((prev) => ({
+      ...prev,
+      [tierId]: !prev[tierId],
+    }));
+  };
 
   const handleQuoteSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -114,29 +132,48 @@ export function PricingPageClient() {
     }
   };
 
+  const isMonthly = billingMode === "monthly";
+
   return (
-    <div className="space-y-14">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-card border border-border bg-surface p-4">
+    <div className="space-y-16">
+      {/* 1. One-time / Monthly Shared Segmented Control with Sliding Thumb (400ms translateX) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-medium text-primary">{PRICING_HEADER.badge}</p>
-          <p className="text-xs text-text-muted">{PRICING_HEADER.disclaimer}</p>
+          <p className="font-heading text-lg font-semibold text-text">
+            {isMonthly
+              ? "Monthly technical care & hosting oversight"
+              : "One-time setup & project builds"}
+          </p>
+          <p className="text-small text-text-muted">
+            {isMonthly
+              ? "No long-term lock-in. Upgrade, downgrade, or cancel any month."
+              : "Founding client rates for our first 10 clients. You own the code and data."}
+          </p>
         </div>
 
         <div
           role="tablist"
           aria-label="Billing view toggle"
-          className="inline-flex items-center rounded-lg border border-border bg-surface-2/80 p-1 self-start sm:self-center"
+          className="relative grid grid-cols-2 items-center rounded-card border border-border bg-surface-2/60 p-1 text-xs font-medium self-start sm:self-center min-w-[290px]"
         >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg border border-border bg-surface transition-transform",
+              prefersReducedMotion
+                ? "duration-0"
+                : "duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              isMonthly ? "translate-x-full" : "translate-x-0"
+            )}
+          />
           <button
             type="button"
             role="tab"
-            aria-selected={billingMode === "one-time"}
+            aria-selected={!isMonthly}
             onClick={() => setBillingMode("one-time")}
             className={cn(
-              "rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors",
-              billingMode === "one-time"
-                ? "bg-surface text-text border border-border/80"
-                : "text-text-muted hover:text-text border border-transparent"
+              "relative z-10 min-h-9 rounded-lg px-3.5 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+              !isMonthly ? "text-text" : "text-text-muted hover:text-text"
             )}
           >
             One-time Setup
@@ -144,98 +181,177 @@ export function PricingPageClient() {
           <button
             type="button"
             role="tab"
-            aria-selected={billingMode === "monthly"}
+            aria-selected={isMonthly}
             onClick={() => setBillingMode("monthly")}
             className={cn(
-              "rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors",
-              billingMode === "monthly"
-                ? "bg-surface text-text border border-border/80"
-                : "text-text-muted hover:text-text border border-transparent"
+              "relative z-10 min-h-9 rounded-lg px-3.5 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+              isMonthly ? "text-text" : "text-text-muted hover:text-text"
             )}
           >
-            Monthly Care Plans
+            Monthly Care
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-        {visibleTiers.map((tier) => (
-          <Card
-            key={tier.id}
-            variant={tier.highlighted ? "elevated" : "default"}
-            className={cn(
-              "flex flex-col justify-between gap-6 hover:border-text-muted/40",
-              tier.highlighted && "border-primary/60"
-            )}
-          >
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <Badge variant="default" size="sm">{tier.category}</Badge>
-                {tier.badge && <Badge variant="gold" size="sm">{tier.badge}</Badge>}
-              </div>
-              <div>
-                <h2 className="font-heading text-lg md:text-2xl font-semibold text-text">{tier.name}</h2>
-                <div className="mt-2 flex items-baseline gap-1.5">
-                  <span className="font-mono text-2xl md:text-3xl font-semibold tabular-nums text-primary">{tier.price}</span>
-                  <span className="text-xs text-text-muted">{tier.unit}</span>
+      {/* 2. Pricing Ledger / Table-Style Layout */}
+      <div className="border-t border-border">
+        {visibleTiers.map((tier, idx) => {
+          const isExpanded = Boolean(expandedTiers[tier.id]);
+          const hasMore = tier.features.length > 3;
+          const visibleFeatures = isExpanded
+            ? tier.features
+            : tier.features.slice(0, 3);
+
+          return (
+            <div
+              key={tier.id}
+              className={cn(
+                "grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start py-7 md:py-8 transition-colors duration-200",
+                tier.highlighted
+                  ? "my-3 rounded-card border border-primary/40 bg-surface px-5 sm:px-7"
+                  : "border-b border-border px-1 sm:px-2"
+              )}
+            >
+              {/* Left: Name + Summary */}
+              <div className="lg:col-span-4 space-y-2">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
+                  <span className="font-mono tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{tier.category}</span>
+                  {tier.highlighted && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-medium text-primary">
+                        Most popular
+                      </span>
+                    </>
+                  )}
                 </div>
+
+                <h2 className="font-heading text-xl md:text-2xl font-semibold text-text">
+                  {tier.name}
+                </h2>
+
+                <p className="text-small text-text-muted leading-relaxed">
+                  {tier.summary}
+                </p>
               </div>
-              <p className="text-small text-text-muted">{tier.summary}</p>
-              <ul className="space-y-2 pt-2 border-t border-border/60">
-                {tier.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2 text-xs text-text">
-                    <Check strokeWidth={1.5} className="h-4 w-4 text-success shrink-0 mt-0.5" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
+
+              {/* Middle: Features (Collapsed to 3 CheckList items + "See all" disclosure) */}
+              <div className="lg:col-span-5 space-y-3">
+                <CheckList items={visibleFeatures} />
+
+                {hasMore && (
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() => toggleTierExpanded(tier.id)}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+                  >
+                    <span>
+                      {isExpanded
+                        ? "Show fewer"
+                        : `See all (${tier.features.length})`}
+                    </span>
+                    <ChevronDown
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                      className={cn(
+                        "h-3.5 w-3.5 transition-transform duration-200",
+                        isExpanded && "rotate-180"
+                      )}
+                    />
+                  </button>
+                )}
+              </div>
+
+              {/* Right: Price in font-mono right-aligned + CTA at the end */}
+              <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-end justify-between gap-4 lg:text-right">
+                <div>
+                  <p className="font-mono text-2xl md:text-3xl font-semibold text-text tabular-nums">
+                    {tier.price}
+                  </p>
+                  <p className="mt-0.5 text-xs text-text-muted">{tier.unit}</p>
+                </div>
+
+                <Button
+                  href={getTierContactHref(tier.id)}
+                  variant={tier.highlighted ? "primary" : "secondary"}
+                  size="sm"
+                  withArrow
+                >
+                  Choose {tier.name}
+                </Button>
+              </div>
             </div>
-            <div className="pt-2">
-              <Button
-                href={getTierContactHref(tier.id)}
-                variant={tier.highlighted ? "primary" : "secondary"}
-                size="md"
-                fullWidth
-                withArrow
-              >
-                Choose {tier.name}
-              </Button>
-            </div>
-          </Card>
-        ))}
+          );
+        })}
       </div>
 
-      <Card variant="default" padding="lg" id="custom-quote" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-5 space-y-3">
-          <p className="text-xs font-medium uppercase tracking-wide text-primary">Custom Scope</p>
-          <h2 className="text-h3">Request a custom quote</h2>
-          <p className="text-small text-text-muted leading-relaxed">
-            Need a combined Website + WhatsApp Automation bundle or a multi-module CRM? Share your requirements and we will reply within one business day.
-          </p>
-          <p className="text-xs text-text-muted pt-2">{PRICING_HEADER.disclaimer}</p>
+      {/* 3. Custom Quote Form (Two columns aligned top and bottom) */}
+      <div
+        id="custom-quote"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch border-t border-border pt-14"
+      >
+        {/* Left: Explains custom scope, aligned top and bottom */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+          <div className="space-y-4">
+            <Eyebrow>Custom Scope</Eyebrow>
+            <h2 className="text-h2">Request a custom quote</h2>
+            <p className="text-body text-text-muted leading-relaxed">
+              Need a combined Website + WhatsApp Automation bundle or a
+              multi-module CRM? Share your requirements and a co-founder will
+              reply within one business day.
+            </p>
+          </div>
+
+          <div className="border-t border-border pt-4 space-y-1.5">
+            <p className="text-xs font-medium text-text">
+              Written scope before work starts
+            </p>
+            <p className="text-xs text-text-muted leading-relaxed">
+              {PRICING_HEADER.disclaimer}
+            </p>
+          </div>
         </div>
 
-        <div className="lg:col-span-7">
+        {/* Right: Form container sharing top and bottom edges */}
+        <div className="lg:col-span-7 flex flex-col justify-between rounded-card border border-border bg-surface p-6 sm:p-8">
           {quoteSent ? (
-            <div className="rounded-card border border-success/40 bg-success/10 p-6 space-y-2">
+            <div className="rounded-card border border-border bg-surface-2/40 p-6 space-y-2">
               <div className="flex items-center gap-2 font-heading text-lg font-semibold text-text">
-                <CheckCircle2 strokeWidth={1.5} className="h-5 w-5 text-success" />
+                <CheckCircle2
+                  strokeWidth={1.5}
+                  className="h-5 w-5 text-success"
+                />
                 <span>Custom quote request received</span>
               </div>
               <p className="text-small text-text-muted">
-                Thank you, <span className="font-medium text-text">{name}</span>.{" "}
+                Thank you, <span className="font-medium text-text">{name}</span>
+                .{" "}
                 {confirmationEmailSent ? (
                   <>
-                    We have notified the EliavaTech team and sent a confirmation email to{" "}
-                    <span className="font-medium text-text">{submittedEmail}</span>.
+                    We have notified the EliavaTech team and sent a confirmation
+                    email to{" "}
+                    <span className="font-medium text-text">
+                      {submittedEmail}
+                    </span>
+                    .
                   </>
                 ) : (
                   <>
-                    We have notified the EliavaTech team. We could not send an automatic confirmation email, but we will reply to{" "}
-                    <span className="font-medium text-text">{submittedEmail}</span>.
+                    We have notified the EliavaTech team. We could not send an
+                    automatic confirmation email, but we will reply to{" "}
+                    <span className="font-medium text-text">
+                      {submittedEmail}
+                    </span>
+                    .
                   </>
                 )}{" "}
-                A co-founder will review your scope and reply within one business day.
+                A co-founder will review your scope and reply within one
+                business day.
               </p>
             </div>
           ) : (
@@ -281,7 +397,10 @@ export function PricingPageClient() {
                 />
               </div>
               <div className="sm:col-span-2">
-                <TurnstileWidget id={PRICING_TURNSTILE_ID} onToken={setTurnstileToken} />
+                <TurnstileWidget
+                  id={PRICING_TURNSTILE_ID}
+                  onToken={setTurnstileToken}
+                />
               </div>
               {submitError && (
                 <p role="alert" className="sm:col-span-2 text-xs text-danger">
@@ -302,7 +421,7 @@ export function PricingPageClient() {
             </form>
           )}
         </div>
-      </Card>
+      </div>
     </div>
   );
 }

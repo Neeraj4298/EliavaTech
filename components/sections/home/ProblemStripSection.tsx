@@ -280,11 +280,10 @@ export function ProblemStripSection() {
 
         {/* 12-Col Body: Left Vertical Tablist (cols 1-5) + Right Guided Stage (cols 6-12) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-6 lg:gap-16">
-          {/* LEFT (lg: cols 1-5): Vertical Tablist */}
+          {/* LEFT (lg: cols 1-5): Vertical Selector List */}
           <div
-            role="tablist"
+            role="group"
             aria-label="Common business problems"
-            aria-orientation="vertical"
             className="hidden lg:flex lg:col-span-5 flex-col justify-between border-t border-border"
           >
             {PROBLEM_CARDS.map((card, idx) => {
@@ -302,12 +301,10 @@ export function ProblemStripSection() {
                       desktopTabRefs.current[idx] = el;
                     }}
                     type="button"
-                    role="tab"
                     id={`problem-tab-${card.id}`}
-                    aria-selected={isSelected}
+                    aria-expanded={isSelected}
                     aria-controls={`problem-stage-${card.id}`}
                     aria-describedby={isSelected ? outcomeId : undefined}
-                    tabIndex={isSelected ? 0 : -1}
                     onClick={() => selectTabManually(idx)}
                     onKeyDown={(e) => handleKeyDown(e, idx, desktopTabRefs)}
                     className="group flex w-full items-baseline gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"

@@ -11,7 +11,7 @@ export interface IndustryDetailData {
     action: string;
     outcome: string;
   }>;
-  conceptProjectSlug: string;
+  conceptProjectSlug?: string;
 }
 
 export const INDUSTRIES_DATA: IndustryDetailData[] = [
@@ -109,7 +109,6 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
       { step: "03", trigger: "1 hour before demo class", action: "Automated WhatsApp reminder", outcome: "Higher demo class attendance" },
       { step: "04", trigger: "Enrolment and Razorpay fee payment", action: "Receipt generated automatically", outcome: "Student added to batch roster" },
     ],
-    conceptProjectSlug: "clinic-booking-system",
   },
   {
     slug: "retail",
@@ -157,7 +156,6 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
       { step: "03", trigger: "Order enters production", action: "Milestone updated in dashboard", outcome: "Dealer receives automated status update" },
       { step: "04", trigger: "Lorry receipt (LR) or dispatch details uploaded", action: "WhatsApp and email dispatch alert", outcome: "Fewer inbound status phone calls" },
     ],
-    conceptProjectSlug: "real-estate-lead-crm",
   },
   {
     slug: "professional-services",
@@ -181,7 +179,6 @@ export const INDUSTRIES_DATA: IndustryDetailData[] = [
       { step: "03", trigger: "Two hours before meeting", action: "Automated reminder sent", outcome: "High show-up rate on consultations" },
       { step: "04", trigger: "Post-consultation", action: "Proposal and next-step summary", outcome: "Structured client onboarding" },
     ],
-    conceptProjectSlug: "clinic-booking-system",
   },
 ];
 

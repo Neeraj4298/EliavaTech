@@ -92,7 +92,7 @@ export function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: MOTION_DURATION.base, ease: EASE_STANDARD }}
-          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 glass-surface rounded-card border border-border p-4 shadow-[var(--shadow-card-hover)]"
+          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 glass-surface rounded-card border border-border p-4"
         >
           <div className="space-y-3">
             <div className="flex items-start gap-2.5">
