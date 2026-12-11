@@ -91,7 +91,7 @@ export function ChatLauncherGroup({
       {/* Three separate 44px circular buttons stacked vertically with gap-2 */}
       <div className="flex flex-col items-center gap-2">
         {!isContactPage && (
-          <div className={cn(open && "hidden sm:block")}>
+          <div className="hidden sm:block">
             <Tooltip content="Call us" placement="left">
               <a
                 href={`tel:${BUSINESS.phoneE164}`}

@@ -92,42 +92,40 @@ export function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: MOTION_DURATION.base, ease: EASE_STANDARD }}
-          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40 glass-surface rounded-card border border-border p-4"
+          className="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-md z-40 glass-surface rounded-card border border-border p-3.5 sm:p-4"
         >
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <div className="flex items-start gap-2.5">
               <ShieldCheck
                 strokeWidth={1.5}
-                className="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                className="mt-0.5 h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-primary"
                 aria-hidden="true"
               />
               <div className="space-y-1">
-                <h2 className="font-heading text-small font-semibold text-text">
+                <h2 className="font-heading text-xs sm:text-small font-semibold text-text">
                   Privacy &amp; Analytics Consent
                 </h2>
-                <p className="text-xs text-text-muted leading-relaxed">
-                  We use essential storage for theme preferences and spam
-                  protection. With your consent, we enable Google Analytics 4 to
-                  understand how visitors use our site. Read our{" "}
+                <p className="text-xs text-text-muted leading-snug">
+                  We use essential storage for theme and security, and enable
+                  Google Analytics 4 only with your consent.{" "}
                   <Link
                     href="/cookies"
                     className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
                   >
-                    Cookie Policy
+                    Cookies
                   </Link>{" "}
-                  and{" "}
+                  ·{" "}
                   <Link
                     href="/privacy"
                     className="font-medium text-primary underline underline-offset-2 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
                   >
-                    Privacy Policy
+                    Privacy
                   </Link>
-                  .
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-end gap-2 pt-0.5">
               <Button
                 type="button"
                 variant="secondary"

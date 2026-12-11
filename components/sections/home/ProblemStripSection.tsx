@@ -363,7 +363,7 @@ export function ProblemStripSection() {
             onFocus={handleStageFocus}
             onBlur={handleStageBlur}
             className={cn(
-              "lg:col-span-7 flex h-[320px] md:h-[380px] lg:h-[440px] flex-col justify-between overflow-hidden rounded-card border bg-surface-2/40 transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+              "lg:col-span-7 flex min-h-[390px] sm:h-[410px] lg:h-[440px] flex-col justify-between overflow-hidden rounded-card border bg-surface-2/40 transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
               phase === "with" ? "border-primary/40" : "border-border",
               isFinePointer && "cursor-pointer"
             )}
@@ -374,12 +374,15 @@ export function ProblemStripSection() {
             </p>
 
             {/* Top Bar: Segmented Phase Control with Sliding Active Thumb */}
-            <div className="flex items-center justify-end px-5 pt-4 sm:px-6 lg:px-8 lg:pt-6">
+            <div className="flex items-center justify-between gap-2 border-b border-border/60 bg-surface/50 px-4 py-2.5 sm:px-6">
+              <span className="text-xs font-medium text-text-muted">
+                {activeCard.title}
+              </span>
               <div
                 data-phase-control="true"
                 role="group"
                 aria-label="Scene comparison phase"
-                className="relative grid grid-cols-2 items-center rounded-lg border border-border bg-surface p-1"
+                className="relative grid grid-cols-2 items-center rounded-lg border border-border bg-surface p-0.5"
               >
                 {/* Sliding Active Thumb */}
                 <span
@@ -427,8 +430,8 @@ export function ProblemStripSection() {
               </div>
             </div>
 
-            {/* Center: Large Readable Scene (outgoing 250ms fade-out, incoming 450ms fade-in) */}
-            <div className="flex flex-1 min-h-0 items-center justify-center px-5 py-2 sm:px-6 lg:px-8">
+            {/* Center: Large Readable Scene */}
+            <div className="flex flex-1 min-h-0 items-center justify-center px-4 py-4 sm:px-6 lg:px-8">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={activeCard.id}
@@ -470,11 +473,8 @@ export function ProblemStripSection() {
                   aria-hidden="true"
                   className="h-4 w-4 shrink-0 text-text-muted"
                 />
-                <span>
-                  {isFinePointer
-                    ? "Hover to see it solved"
-                    : "Tap to see it solved"}
-                </span>
+                <span className="lg:hidden">Tap to see it solved</span>
+                <span className="hidden lg:inline">Hover to see it solved</span>
               </div>
 
               {/* With State Outcome */}
