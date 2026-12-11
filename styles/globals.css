@@ -414,6 +414,15 @@ svg text {
   .text-primary {
     color: var(--primary-text);
   }
+  .duration-250 {
+    transition-duration: 250ms;
+  }
+  .duration-400 {
+    transition-duration: 400ms;
+  }
+  .h-13 {
+    height: 3.25rem;
+  }
 }
 
 /* Below-the-fold sections: the browser skips layout/paint until they approach the

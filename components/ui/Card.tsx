@@ -16,7 +16,7 @@ const variantClasses: Record<CardVariant, string> = {
   elevated:
     "bg-surface-2 border border-border",
   interactive:
-    "bg-surface border border-border hover:border-primary/50 hover:-translate-y-0.5 cursor-pointer",
+    "bg-surface border border-border hover:border-primary/40 cursor-pointer",
   outline:
     "bg-transparent border border-border",
 };

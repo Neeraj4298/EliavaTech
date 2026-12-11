@@ -1,15 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
-import {
-  EASE_STANDARD,
-  MOTION_DURATION,
-  usePrefersReducedMotion,
-} from "@/lib/motion";
-import { cn } from "@/lib/utils";
 
-export interface RevealProps {
+export interface RevealProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
   delay?: number;
@@ -20,40 +13,31 @@ export interface RevealProps {
 }
 
 /**
- * Section 5.4 - Reveal on scroll:
- * Fade in and move up 24 px, triggered once when 20 percent visible.
- * Respects `prefers-reduced-motion` per Section 5.8.
+ * Reveal wrapper:
+ * Renders content immediately visible (opacity: 1) on SSR and initial paint
+ * so pages never appear blank, laggy, or ghosted on load or fast scroll.
  */
 export function Reveal({
   children,
   className,
-  delay = 0,
-  yOffset = 24,
-  duration = MOTION_DURATION.slow,
-  once = true,
-  amount = 0.05,
+  delay: _delay,
+  yOffset: _yOffset,
+  duration: _duration,
+  once: _once,
+  amount: _amount,
+  ... rest
 }: RevealProps) {
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
+  void _delay;
+  void _yOffset;
+  void _duration;
+  void _once;
+  void _amount;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, amount, margin: "0px 0px 40px 0px" }}
-      transition={{
-        duration,
-        delay,
-        ease: EASE_STANDARD,
-      }}
-      className={cn("will-change-[transform,opacity]", className)}
-    >
+    <div className={className} {...rest}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export default Reveal;
+

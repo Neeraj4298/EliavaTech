@@ -6,8 +6,8 @@ import { ArrowRight } from "lucide-react";
 import { CONCEPT_PROJECTS } from "@/content/navigation";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Card } from "@/components/ui/Card";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
-import { TiltCard } from "@/components/motion/TiltCard";
 
 export function WorkConceptPreviewPanel({ slug }: { slug: string }) {
   if (slug === "clinic-booking-system") {
@@ -124,7 +124,11 @@ export function WorkPreviewSection() {
                 href={project.href}
                 className="block h-full group rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <TiltCard className="flex h-full flex-col">
+                <Card
+                  variant="default"
+                  padding="md"
+                  className="flex h-full flex-col transition-colors duration-200 group-hover:border-primary/40"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center rounded-md border border-border px-2 py-0.5 text-xs font-medium text-text-muted">
                       Concept project
@@ -148,7 +152,7 @@ export function WorkPreviewSection() {
                     <span>View concept demo</span>
                     <ArrowRight strokeWidth={1.5} className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1.5" />
                   </div>
-                </TiltCard>
+                </Card>
               </Link>
             </StaggerItem>
           ))}

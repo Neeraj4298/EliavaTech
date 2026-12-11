@@ -1,16 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
-import {
-  EASE_STANDARD,
-  MOTION_DURATION,
-  STAGGER_SIBLINGS,
-  usePrefersReducedMotion,
-} from "@/lib/motion";
-import { cn } from "@/lib/utils";
 
-export interface StaggerGroupProps {
+export interface StaggerGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
   stagger?: number;
@@ -19,47 +11,27 @@ export interface StaggerGroupProps {
   amount?: number;
 }
 
-/**
- * Section 5.3 & 5.4 - StaggerGroup:
- * Staggers sibling elements by 60 to 80 ms (default 70ms),
- * animating only transform (translateY) and opacity.
- */
 export function StaggerGroup({
   children,
   className,
-  stagger = STAGGER_SIBLINGS,
-  delayChildren = 0.05,
-  once = true,
-  amount = 0.05,
+  stagger: _stagger,
+  delayChildren: _delayChildren,
+  once: _once,
+  amount: _amount,
+  ...rest
 }: StaggerGroupProps) {
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
+  void _stagger;
+  void _delayChildren;
+  void _once;
+  void _amount;
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, amount, margin: "0px 0px 40px 0px" }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: stagger,
-            delayChildren,
-          },
-        },
-      }}
-      className={className}
-    >
+    <div className={className} {...rest}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
-export interface StaggerItemProps {
+export interface StaggerItemProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
   yOffset?: number;
@@ -68,32 +40,16 @@ export interface StaggerItemProps {
 export function StaggerItem({
   children,
   className,
-  yOffset = 24,
+  yOffset: _yOffset,
+  ...rest
 }: StaggerItemProps) {
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
+  void _yOffset;
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: yOffset },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: MOTION_DURATION.slow,
-            ease: EASE_STANDARD,
-          },
-        },
-      }}
-      className={cn("will-change-[transform,opacity]", className)}
-    >
+    <div className={className} {...rest}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export default StaggerGroup;
+
