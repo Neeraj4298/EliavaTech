@@ -2,7 +2,10 @@ export interface ConceptProjectDetail {
   slug: string;
   title: string;
   label: "Concept project";
-  serviceFilter: "Web Development" | "E-commerce" | "WhatsApp & AI Automation" | "Custom Software";
+  serviceFilter:
+    | "Website Design & Development"
+    | "Integrations, Chatbots & Automation"
+    | "Custom Software";
   industryFilter: "Clinics & Healthcare" | "Retail & D2C Stores" | "Real Estate";
   summary: string;
   challenge: string;
@@ -19,7 +22,7 @@ export const WORK_PROJECTS: ConceptProjectDetail[] = [
     slug: "clinic-booking-system",
     title: "Clinic booking system",
     label: "Concept project",
-    serviceFilter: "WhatsApp & AI Automation",
+    serviceFilter: "Integrations, Chatbots & Automation",
     industryFilter: "Clinics & Healthcare",
     summary:
       "Website, appointment booking, and automated WhatsApp reminders designed for multi-doctor clinics.",
@@ -39,14 +42,14 @@ export const WORK_PROJECTS: ConceptProjectDetail[] = [
       "Automated WhatsApp messages for confirmations and reminders",
       "Organised doctor schedules and patient intake",
     ],
-    demoUrl: "demo.eliavatech.com/clinic-booking-system",
+    demoUrl: "Interactive concept demo · Clinic booking workflow",
     demoType: "clinic",
   },
   {
     slug: "retail-store-ecommerce",
     title: "Retail store e-commerce",
     label: "Concept project",
-    serviceFilter: "E-commerce",
+    serviceFilter: "Website Design & Development",
     industryFilter: "Retail & D2C Stores",
     summary:
       "Product catalogue, Razorpay checkout, GST invoice generation, and live inventory dashboard.",
@@ -66,7 +69,7 @@ export const WORK_PROJECTS: ConceptProjectDetail[] = [
       "Simulated Razorpay order creation and payment verification flow",
       "Live stock updates and merchant order status changes",
     ],
-    demoUrl: "demo.eliavatech.com/retail-store-ecommerce",
+    demoUrl: "Interactive concept demo · Online store & GST checkout",
     demoType: "ecommerce",
   },
   {
@@ -93,7 +96,7 @@ export const WORK_PROJECTS: ConceptProjectDetail[] = [
       "Preview of automated WhatsApp brochures and site-visit confirmations",
       "Filterable property inventory linked directly to buyer budget ranges",
     ],
-    demoUrl: "demo.eliavatech.com/real-estate-lead-crm",
+    demoUrl: "Interactive concept demo · Real estate lead CRM",
     demoType: "crm",
   },
 ];

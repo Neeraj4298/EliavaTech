@@ -270,20 +270,20 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
     value: 6,
     suffix: " Lines",
     numberSuffix: "",
-    unit: "lines",
-    label: "Lifecycle Service Lines",
+    unit: "stages",
+    label: "Complete Lifecycle Coverage",
     description:
-      "Websites and stores, custom software, integrations and AI, hosting, upgrades and fixes, and ongoing care.",
+      "Websites and stores, custom software, integrations and AI, deployment and hosting, upgrades and fixes, and ongoing care.",
   },
   {
     id: "response-time",
-    value: 24,
-    suffix: "h",
+    value: 1,
+    suffix: " Day",
     numberSuffix: "",
-    unit: "h",
-    label: "Target Reply Time",
+    unit: "business day",
+    label: "Direct Founder Reply",
     description:
-      "We aim to reply directly from our founding team within one business day.",
+      "Every enquiry is reviewed directly by our founding team, with a clear reply within one business day.",
   },
   {
     id: "typical-launch",
@@ -291,17 +291,17 @@ export const WHY_ELIAVA_STATS: StatPointData[] = [
     suffix: "–3 Weeks",
     numberSuffix: "–3",
     unit: "weeks",
-    label: "Typical Website & Flow Launch",
+    label: "Predictable Written Timelines",
     description:
-      "Typically 2 to 3 weeks, confirmed in writing before we start. The clock starts when we receive your content.",
+      "Standard websites and WhatsApp flows typically launch in 2 to 3 weeks, confirmed in writing before work starts.",
   },
   {
     id: "transparent-scope",
     value: 100,
     suffix: "%",
-    label: "Transparent Ownership",
+    label: "Client Account Ownership",
     description:
-      "Honest launch pricing and documented deliverables. After full payment, the domain, code and data are yours.",
+      "Written scope and fixed or agreed pricing up front. After full payment, the domain, hosting, code and customer data are yours.",
   },
 ];
 

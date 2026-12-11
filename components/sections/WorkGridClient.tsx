@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 
 const SERVICE_FILTERS = [
   "All Services",
-  "WhatsApp & AI Automation",
-  "E-commerce",
+  "Website Design & Development",
+  "Integrations, Chatbots & Automation",
   "Custom Software",
 ] as const;
 

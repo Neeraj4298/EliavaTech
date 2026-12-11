@@ -127,7 +127,7 @@ export default async function ServiceDetailPage({
         rightSlot={
           <DashboardPreview
             initialTab={service.previewTab}
-            url={`portal.eliavatech.app/${service.slug}`}
+            url={`Sample view · ${service.shortTitle}`}
             title={service.shortTitle}
           />
         }

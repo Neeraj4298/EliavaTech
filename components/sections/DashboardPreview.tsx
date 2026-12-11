@@ -121,7 +121,7 @@ export interface DashboardPreviewProps {
 export function DashboardPreview({
   initialTab = "leads",
   title = "Concept CRM",
-  url = "portal.eliavatech.app/dashboard",
+  url = "Sample dashboard preview",
   className,
 }: DashboardPreviewProps) {
   const [tab, setTab] = React.useState<DashboardTab>(initialTab);

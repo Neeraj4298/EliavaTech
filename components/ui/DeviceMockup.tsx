@@ -11,13 +11,20 @@ export interface DeviceMockupProps {
 
 function formatMockupPath(rawUrl: string): string {
   const trimmed = rawUrl.trim();
+  if (!trimmed) return "Sample preview";
+  if (
+    !trimmed.includes("eliavatech.") &&
+    !trimmed.startsWith("http") &&
+    !trimmed.startsWith("/")
+  ) {
+    return trimmed;
+  }
   if (trimmed.startsWith("/")) return trimmed;
   const withoutProtocol = trimmed.replace(/^https?:\/\//i, "");
   const slashIndex = withoutProtocol.indexOf("/");
-  if (slashIndex === -1) return "/work";
-  const pathPart = withoutProtocol.slice(slashIndex);
-  if (pathPart.startsWith("/work/")) return pathPart;
-  return `/work${pathPart}`;
+  if (slashIndex === -1) return "Sample preview";
+  const pathPart = withoutProtocol.slice(slashIndex + 1).replace(/-/g, " ");
+  return `Sample view · ${pathPart}`;
 }
 
 export function DeviceMockup({
