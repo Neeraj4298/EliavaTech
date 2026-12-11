@@ -9,8 +9,8 @@ import { INDUSTRIES_DATA } from "@/content/industries";
  * - Primary fast chat model: `gemini-3.6-flash` (configurable via `GEMINI_MODEL` env var)
  * - Secondary fallback model: `gemini-2.5-flash`
  */
-export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.6-flash";
-export const FALLBACK_GEMINI_MODEL = "gemini-2.5-flash";
+export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+export const FALLBACK_GEMINI_MODEL = "gemini-2.0-flash";
 
 import type { ChatErrorType, ChatTurn } from "@/lib/chat-config";
 

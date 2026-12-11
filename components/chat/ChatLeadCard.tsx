@@ -125,7 +125,7 @@ export function ChatLeadCard({ onClose, onSuccess }: ChatLeadCardProps) {
     >
       <div className="flex items-center justify-between gap-2">
         <h3 className="font-heading text-small font-semibold text-text">Request a Custom Quote</h3>
-        <button type="button" onClick={onClose} aria-label="Close quote form" className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted hover:bg-surface hover:text-text">
+        <button type="button" onClick={onClose} aria-label="Close quote form" className="inline-flex h-9 w-9 items-center justify-center rounded-full text-text-muted hover:bg-surface hover:text-text">
           <X strokeWidth={1.5} className="h-4 w-4" />
         </button>
       </div>
