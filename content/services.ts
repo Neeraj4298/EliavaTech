@@ -1,3 +1,10 @@
+export type ServiceSceneId =
+  | "web-development"
+  | "ecommerce"
+  | "whatsapp-ai-automation"
+  | "custom-software"
+  | "cloud-support";
+
 export interface ServiceDetailData {
   slug: string;
   title: string;
@@ -5,6 +12,11 @@ export interface ServiceDetailData {
   icon: "Globe" | "ShoppingBag" | "MessageSquareCode" | "Boxes" | "CloudCog";
   headline: string;
   outcome: string;
+  outcomeShort: string;
+  bullets: [string, string, string];
+  sceneId: ServiceSceneId;
+  caption: string;
+  href: string;
   startingPrice: string;
   priceNote: string;
   whoItIsFor: string[];
@@ -51,6 +63,16 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     headline: "Fast, search-ready websites that turn local searches into enquiries",
     outcome:
       "Give your business a trusted online presence that loads quickly on mobile, appears on Google, and sends leads straight to your inbox or WhatsApp.",
+    outcomeShort:
+      "Fast, search-ready websites that load on mobile and send enquiries straight to you.",
+    bullets: [
+      "Mobile-first design in light and dark themes",
+      "On-page SEO, sitemap, and structured data",
+      "Lead forms with calendar booking integration",
+    ],
+    sceneId: "web-development",
+    caption: "Concept project, not client work.",
+    href: "/work",
     startingPrice: "From ₹9,999",
     priceNote: "Starter (up to 5 pages) from ₹9,999, Business (up to 10 pages + CMS/booking) from ₹24,999",
     whoItIsFor: [
@@ -100,6 +122,16 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     headline: "Online stores built for Indian checkout, UPI, and GST invoicing",
     outcome:
       "Sell directly to customers across India without marketplace commissions. Includes product variants, Razorpay checkout, inventory sync and WhatsApp order updates.",
+    outcomeShort:
+      "Direct online storefronts with product variants, Razorpay UPI checkout, and automated GST invoices.",
+    bullets: [
+      "Searchable catalogue with variant stock tracking",
+      "Razorpay UPI, card, and netbanking checkout",
+      "Automated GST invoice generation per order",
+    ],
+    sceneId: "ecommerce",
+    caption: "Concept project, not client work.",
+    href: "/work/retail-store-ecommerce",
     startingPrice: "From ₹34,999",
     priceNote: "Complete storefront with catalogue, Razorpay checkout, orders, and GST invoices",
     whoItIsFor: [
@@ -149,6 +181,16 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     headline: "Instant lead capture, appointment reminders, and 24/7 AI customer support",
     outcome:
       "Reply to every customer message in seconds, qualify leads automatically, send appointment reminders and sync chats to your CRM or Google Sheet.",
+    outcomeShort:
+      "Automated WhatsApp replies, lead qualification, appointment reminders, and CRM or sheet sync.",
+    bullets: [
+      "Structured WhatsApp greeting and qualification flows",
+      "AI support grounded in your business details",
+      "Automated booking reminders and lead routing",
+    ],
+    sceneId: "whatsapp-ai-automation",
+    caption: "Concept project, not client work.",
+    href: "/work/clinic-booking-system",
     startingPrice: "From ₹12,999",
     priceNote: "WhatsApp automation from ₹12,999 setup, 24/7 AI customer support from ₹14,999 setup",
     whoItIsFor: [
@@ -198,6 +240,16 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     headline: "Custom CRM, billing, inventory, and internal dashboards built around your team",
     outcome:
       "Replace messy spreadsheets and rigid ready-made software with a fast web application built around your team's roles, stages and reports.",
+    outcomeShort:
+      "Custom web applications built around your team's roles, pipeline stages, and daily operations.",
+    bullets: [
+      "Custom PostgreSQL database and role permissions",
+      "Pipeline boards, tables, and PDF exports",
+      "Connected to WhatsApp, Razorpay, and email",
+    ],
+    sceneId: "custom-software",
+    caption: "Concept project, not client work.",
+    href: "/work/real-estate-lead-crm",
     startingPrice: "From ₹49,999",
     priceNote: "CRM or business dashboard from ₹49,999 (quoted after discovery)",
     whoItIsFor: [
@@ -247,6 +299,16 @@ export const SERVICES_DATA: ServiceDetailData[] = [
     headline: "Hosting oversight, backups, monitoring, and monthly technical care",
     outcome:
       "Keep your website, database, and automation workflows fast, secure, and backed up every day without hiring an in-house IT engineer.",
+    outcomeShort:
+      "Daily backups, uptime monitoring, DNS security, and monthly updates managed for your stack.",
+    bullets: [
+      "Automated uptime monitoring and incident alerts",
+      "Scheduled database and file restore backups",
+      "Cloudflare DNS, SSL, and monthly updates",
+    ],
+    sceneId: "cloud-support",
+    caption: "Concept project, not client work.",
+    href: "/work",
     startingPrice: "From ₹1,499/mo",
     priceNote: "Essential ₹1,499/mo, Growth ₹2,999/mo, Pro ₹5,999/mo",
     whoItIsFor: [
