@@ -150,21 +150,31 @@ export function IndustriesShowcaseSection() {
                     onClick={() => setSelectedSlug(item.slug)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
                     className={cn(
-                      "snap-start shrink-0 lg:flex-1 min-h-11 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-small font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                      "relative snap-start shrink-0 lg:flex-1 min-h-11 inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-small font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                       isSelected
-                        ? "border border-border bg-surface text-text"
-                        : "border border-transparent text-text-muted hover:text-text"
+                        ? "text-text"
+                        : "text-text-muted hover:text-text"
                     )}
                   >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="home-industry-active-pill"
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.25,
+                          ease: EASE_STANDARD,
+                        }}
+                        className="absolute inset-0 rounded-lg border border-border bg-surface"
+                      />
+                    )}
                     <IconComp
                       className={cn(
-                        "h-4 w-4 shrink-0 transition-colors",
+                        "relative z-10 h-4 w-4 shrink-0 transition-colors",
                         isSelected ? "text-primary" : "text-text-muted"
                       )}
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
-                    <span>{item.tabLabel}</span>
+                    <span className="relative z-10">{item.tabLabel}</span>
                   </button>
                 );
               })}

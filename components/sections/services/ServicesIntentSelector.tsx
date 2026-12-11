@@ -1,13 +1,14 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { SERVICES_DATA } from "@/content/services";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { usePrefersReducedMotion } from "@/lib/motion";
+import { EASE_STANDARD, usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface IntentOption {
@@ -157,13 +158,23 @@ export function ServicesIntentSelector() {
                     onClick={() => setSelectedId(option.id)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
                     className={cn(
-                      "min-h-12 flex items-center justify-between md:justify-center gap-3 rounded-lg px-4 py-3 text-left md:text-center text-small font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                      "relative min-h-12 flex items-center justify-between md:justify-center gap-3 rounded-lg px-4 py-3 text-left md:text-center text-small font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                       isSelected
-                        ? "border border-border bg-surface text-text"
-                        : "border border-transparent text-text-muted hover:text-text"
+                        ? "text-text"
+                        : "text-text-muted hover:text-text"
                     )}
                   >
-                    <span className="flex items-baseline gap-2.5">
+                    {isSelected && (
+                      <motion.span
+                        layoutId="services-intent-active-pill"
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.25,
+                          ease: EASE_STANDARD,
+                        }}
+                        className="absolute inset-0 rounded-lg border border-border bg-surface"
+                      />
+                    )}
+                    <span className="relative z-10 flex items-baseline gap-2.5">
                       <span
                         className={cn(
                           "font-mono text-xs tabular-nums transition-colors",

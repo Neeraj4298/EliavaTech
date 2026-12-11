@@ -121,6 +121,11 @@
   --spacing-section-desktop: var(--section-py-desktop);
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
 html,
 body {
   background-color: var(--bg);
@@ -430,8 +435,7 @@ svg text {
    back does not jump. Anchor links (#faq, #services, ...) still scroll correctly. */
 @layer utilities {
   .cv-auto {
-    content-visibility: auto;
-    contain-intrinsic-size: auto var(--cv-height, 720px);
+    content-visibility: visible;
   }
 }
 

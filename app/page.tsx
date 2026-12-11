@@ -63,13 +63,13 @@ export default function HomePage() {
     <div className="flex flex-col">
       <JsonLd data={schemas} />
       <HeroSection />
-      <ProblemStripSection />
       <ServicesOverviewSection />
-      <ProcessTimelineSection />
-      <IndustriesShowcaseSection />
+      <ProblemStripSection />
       <WhatsAppDemoSection />
-      <WhyEliavaSection />
+      <IndustriesShowcaseSection />
       <WorkPreviewSection />
+      <ProcessTimelineSection />
+      <WhyEliavaSection />
       <FoundersPreviewSection />
       <FAQSection />
       <CTABandSection />

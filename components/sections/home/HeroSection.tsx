@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   CalendarCheck,
@@ -15,6 +16,7 @@ import {
 import { HERO_CONTENT } from "@/content/home";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { EASE_STANDARD, usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type HeroTabId = "booking" | "store" | "crm";
@@ -151,6 +153,8 @@ const TRUST_COMMITMENTS = [
 
 export function HeroSection() {
   const [activeTabId, setActiveTabId] = React.useState<HeroTabId>("booking");
+  const [hoverPaused, setHoverPaused] = React.useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
   const selectedIndex = Math.max(
@@ -159,6 +163,18 @@ export function HeroSection() {
   );
   const activeTab =
     HERO_WORKFLOW_TABS[selectedIndex] ?? HERO_WORKFLOW_TABS[0];
+
+  React.useEffect(() => {
+    if (prefersReducedMotion || hoverPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveTabId((prev) => {
+        const idx = HERO_WORKFLOW_TABS.findIndex((t) => t.id === prev);
+        const nextIdx = (idx + 1) % HERO_WORKFLOW_TABS.length;
+        return HERO_WORKFLOW_TABS[nextIdx].id;
+      });
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion, hoverPaused]);
 
   const handleKeyDown = (
     e: React.KeyboardEvent<HTMLButtonElement>,
@@ -240,7 +256,13 @@ export function HeroSection() {
           </ul>
         </div>
 
-        <div className="mx-auto max-w-5xl rounded-card border border-border bg-surface overflow-hidden">
+        <div
+          onMouseEnter={() => setHoverPaused(true)}
+          onMouseLeave={() => setHoverPaused(false)}
+          onFocusCapture={() => setHoverPaused(true)}
+          onBlurCapture={() => setHoverPaused(false)}
+          className="mx-auto max-w-5xl rounded-card border border-border bg-surface overflow-hidden"
+        >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-border bg-surface-2/60 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-2 text-xs text-text-muted">
               <span className="inline-flex items-center rounded-md border border-border bg-surface px-2.5 py-0.5 font-medium text-text">
@@ -274,25 +296,44 @@ export function HeroSection() {
                     onClick={() => setActiveTabId(tab.id)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
                     className={cn(
-                      "shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                      "relative shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                       isSelected
-                        ? "bg-primary text-on-primary"
+                        ? "text-on-primary"
                         : "text-text-muted hover:text-text"
                     )}
                   >
-                    {tab.label}
+                    {isSelected && (
+                      <motion.span
+                        layoutId="hero-wf-active-pill"
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.25,
+                          ease: EASE_STANDARD,
+                        }}
+                        className="absolute inset-0 rounded-md bg-primary"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div
-            id={`hero-wf-panel-${activeTab.id}`}
-            role="tabpanel"
-            aria-labelledby={`hero-wf-tab-${activeTab.id}`}
-            className="p-5 sm:p-8 space-y-6"
-          >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeTab.id}
+              id={`hero-wf-panel-${activeTab.id}`}
+              role="tabpanel"
+              aria-labelledby={`hero-wf-tab-${activeTab.id}`}
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.22,
+                ease: EASE_STANDARD,
+              }}
+              className="p-5 sm:p-8 space-y-6"
+            >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="font-heading text-lg sm:text-xl font-semibold text-text">
                 {activeTab.headline}
@@ -371,7 +412,8 @@ export function HeroSection() {
                 />
               </Link>
             </div>
-          </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
