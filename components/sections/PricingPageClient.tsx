@@ -26,13 +26,13 @@ const PRICING_TURNSTILE_ID = "pricing-turnstile";
 const TIER_SERVICE_MAP: Record<string, string> = {
   "website-starter": "web-development",
   "website-business": "web-development",
-  "website-ecommerce": "ecommerce",
-  "automation-whatsapp": "whatsapp-ai-automation",
-  "automation-ai-assistant": "whatsapp-ai-automation",
+  "website-ecommerce": "web-development",
+  "automation-whatsapp": "integrations-automation",
+  "automation-ai-assistant": "integrations-automation",
   "software-crm-dashboard": "custom-software",
-  "care-essential": "cloud-support",
-  "care-growth": "cloud-support",
-  "care-pro": "cloud-support",
+  "care-essential": "ongoing-support",
+  "care-growth": "ongoing-support",
+  "care-pro": "ongoing-support",
 };
 
 function getTierContactHref(tierId: string): string {

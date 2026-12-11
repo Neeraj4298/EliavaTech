@@ -5,10 +5,11 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Globe,
-  ShoppingBag,
-  MessageSquareCode,
   Boxes,
-  CloudCog,
+  Plug,
+  Server,
+  Wrench,
+  LifeBuoy,
   ArrowRight,
 } from "lucide-react";
 import { SERVICE_ITEMS, type ServiceNavItem } from "@/content/navigation";
@@ -24,10 +25,11 @@ const iconMap: Record<
   React.ComponentType<{ className?: string; strokeWidth?: number }>
 > = {
   Globe,
-  ShoppingBag,
-  MessageSquareCode,
   Boxes,
-  CloudCog,
+  Plug,
+  Server,
+  Wrench,
+  LifeBuoy,
 };
 
 export interface MegaMenuProps {
@@ -68,7 +70,7 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
                   hidden: {},
                   visible: { transition: { staggerChildren: STAGGER_SIBLINGS } },
                 }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"
               >
                 {SERVICE_ITEMS.map((service) => {
                   const Icon = iconMap[service.icon];
@@ -94,11 +96,11 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
                       <Link
                         href={service.href}
                         onClick={onClose}
-                        className="group flex h-full flex-col justify-between gap-4 rounded-card border border-border/70 bg-surface-2/50 p-4 transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="group flex h-full flex-col justify-between gap-4 rounded-card border border-border/70 bg-surface-2/50 p-4 transition-colors duration-200 hover:border-primary/40 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between">
-                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-input bg-primary/12 text-primary transition-transform duration-200 group-hover:scale-105">
+                            <span className="inline-flex h-9 w-9 items-center justify-center rounded-input bg-primary/12 text-primary">
                               <Icon strokeWidth={1.5} className="h-4 w-4" />
                             </span>
                             <ArrowRight
@@ -130,7 +132,7 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
 
               <div className="mt-4 pt-4 border-t border-border flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-text-muted">
-                  Websites, e-commerce, WhatsApp automation, custom CRM/ERP software, and managed cloud support.
+                  Websites and stores, custom software, integrations and AI, deployment and hosting, upgrades and fixes, and ongoing care.
                 </p>
                 <Link
                   href="/services"

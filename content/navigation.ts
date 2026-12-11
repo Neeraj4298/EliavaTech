@@ -1,3 +1,5 @@
+import { SERVICES_DATA, type ServiceIconName } from "@/content/services";
+
 export interface ServiceNavItem {
   slug: string;
   title: string;
@@ -5,7 +7,7 @@ export interface ServiceNavItem {
   href: string;
   description: string;
   startingPrice: string;
-  icon: "Globe" | "ShoppingBag" | "MessageSquareCode" | "Boxes" | "CloudCog";
+  icon: ServiceIconName;
 }
 
 export interface IndustryNavItem {
@@ -26,58 +28,15 @@ export interface ConceptProjectItem {
   summary: string;
 }
 
-export const SERVICE_ITEMS: ServiceNavItem[] = [
-  {
-    slug: "web-development",
-    title: "Web Development",
-    shortTitle: "Websites",
-    href: "/services/web-development",
-    description:
-      "Fast, search-ready websites and booking portals built on Next.js.",
-    startingPrice: "From ₹9,999",
-    icon: "Globe",
-  },
-  {
-    slug: "ecommerce",
-    title: "E-commerce",
-    shortTitle: "E-commerce",
-    href: "/services/ecommerce",
-    description:
-      "Direct online storefronts with Razorpay UPI checkout and GST billing.",
-    startingPrice: "From ₹34,999",
-    icon: "ShoppingBag",
-  },
-  {
-    slug: "whatsapp-ai-automation",
-    title: "WhatsApp & AI Automation",
-    shortTitle: "WhatsApp & AI",
-    href: "/services/whatsapp-ai-automation",
-    description:
-      "WhatsApp click-to-chat, instant lead capture, 24/7 AI customer support, appointment reminders and automated workflows.",
-    startingPrice: "From ₹12,999",
-    icon: "MessageSquareCode",
-  },
-  {
-    slug: "custom-software",
-    title: "Custom Software",
-    shortTitle: "Custom Software",
-    href: "/services/custom-software",
-    description:
-      "Custom CRM pipelines, inventory tracking, and internal dashboards.",
-    startingPrice: "From ₹49,999",
-    icon: "Boxes",
-  },
-  {
-    slug: "cloud-support",
-    title: "Cloud & Support",
-    shortTitle: "Cloud & Care",
-    href: "/services/cloud-support",
-    description:
-      "Managed hosting, daily backups, uptime monitoring, and monthly care.",
-    startingPrice: "From ₹1,499/mo",
-    icon: "CloudCog",
-  },
-];
+export const SERVICE_ITEMS: ServiceNavItem[] = SERVICES_DATA.map((service) => ({
+  slug: service.slug,
+  title: service.title,
+  shortTitle: service.shortTitle,
+  href: `/services/${service.slug}`,
+  description: service.outcomeShort,
+  startingPrice: service.startingPrice,
+  icon: service.icon,
+}));
 
 export const INDUSTRY_ITEMS: IndustryNavItem[] = [
   {

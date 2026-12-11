@@ -77,6 +77,25 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/services/ecommerce",
+        destination: "/services/web-development",
+        permanent: true,
+      },
+      {
+        source: "/services/whatsapp-ai-automation",
+        destination: "/services/integrations-automation",
+        permanent: true,
+      },
+      {
+        source: "/services/cloud-support",
+        destination: "/services/ongoing-support",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

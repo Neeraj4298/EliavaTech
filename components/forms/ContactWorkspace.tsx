@@ -15,9 +15,16 @@ export interface BookingPrefill {
   service?: string;
 }
 
+const LEGACY_SERVICE_PARAM_MAP: Record<string, string> = {
+  ecommerce: "web-development",
+  "whatsapp-ai-automation": "integrations-automation",
+  "cloud-support": "ongoing-support",
+};
+
 function getValidServiceParam(raw: string | null): string | undefined {
   if (!raw) return undefined;
-  const match = SERVICE_OPTIONS.find((opt) => opt.value === raw);
+  const normalized = LEGACY_SERVICE_PARAM_MAP[raw] ?? raw;
+  const match = SERVICE_OPTIONS.find((opt) => opt.value === normalized);
   return match ? match.value : undefined;
 }
 

@@ -78,13 +78,13 @@ export function WhatsAppDemoSection() {
           <Reveal delay={0.16}>
             <div className="pt-1">
               <Button
-                href="/services/whatsapp-ai-automation"
+                href="/services/integrations-automation"
                 variant="primary"
                 size="md"
                 withArrow
                 className="w-full lg:w-auto"
               >
-                Explore WhatsApp &amp; AI
+                Explore Integrations &amp; AI
               </Button>
             </div>
           </Reveal>

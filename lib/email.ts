@@ -54,10 +54,18 @@ export interface LeadEmailResult {
 }
 
 const SERVICE_LABELS: Record<string, string> = {
-  "web-development": "Web Development (from ₹9,999)",
+  "web-development": "Website Design & Development (from ₹9,999)",
+  "custom-software": "Custom Software / CRM (from ₹49,999)",
+  "integrations-automation":
+    "Integrations, Chatbots & Automation (from ₹12,999)",
+  "deployment-hosting": "Deployment & Hosting (scoped after review)",
+  "upgrades-and-fixes":
+    "Upgrades, Fixes & New Features (scoped after review)",
+  "ongoing-support": "Ongoing Support & Care (from ₹1,499/mo)",
+  "existing-system":
+    "Improve or fix what I already have (scoped after review)",
   ecommerce: "E-commerce Store (from ₹34,999)",
   "whatsapp-ai-automation": "WhatsApp & AI Automation (from ₹12,999)",
-  "custom-software": "Custom Software / CRM (from ₹49,999)",
   "cloud-support": "Cloud & Monthly Care (from ₹1,499/mo)",
   "not-sure": "Not sure yet, help me decide",
   bundle: "Website + WhatsApp Automation Bundle",

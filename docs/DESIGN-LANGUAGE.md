@@ -28,9 +28,10 @@ This document codifies the visual, structural, typographic, and interaction rule
 2. **Ledger with Hairline Rows (`WhyEliavaSection`, `LedgerList`)**:
    - 12-col grid (`lg:grid-cols-12 items-stretch gap-12 lg:gap-20`). Left (`lg:col-span-5 flex flex-col justify-between`) holds `SectionHeading` at top and secondary CTA + 36px founder avatars at bottom. Right (`lg:col-span-7`) is a semantic `<dl>` (`border-t border-border`) where each row (`flex-1 min-h-[112px] border-b border-border grid grid-cols-1 md:grid-cols-12 items-center gap-2 md:gap-4 py-6`) pairs a number/label cell (`md:col-span-5`) with a `<dt>` title + `<dd>` description cell (`md:col-span-7`). Left and right columns share top and bottom edges.
    - *When to use*: Proof points, deliverables, timelines, or structured comparisons where card boxes add noise.
-3. **Split Header / Sticky Left Column + Right Detail List (`FAQSection`)**:
+3. **Split Header / Sticky Left Column + Right Detail List (`FAQSection`, `ServicesCapabilityLedger`)**:
    - 12-col grid (`lg:grid-cols-12 gap-10 lg:gap-20 items-start`). Left (`lg:col-span-5 lg:sticky lg:top-28 space-y-8`) stacks `SectionHeading` above a compact help/action `Card` (ordered below the list on `<1024px` via `contents lg:block` + `order-*`). Right (`lg:col-span-7`) holds a hairline-divided `FAQAccordion` (`border-t border-border divide-y divide-border`).
-   - *When to use*: FAQs, scope checklists, or long-form lists needing a persistent action anchor.
+   - On `/services`, the **Intent Selector (`ServicesIntentSelector`) + Scroll-Spy Capability Ledger (`ServicesCapabilityLedger`)** pairs a 3-way vertical `TabStage` intent selector with a sticky scroll-spy lifecycle index (`lg:col-span-4`) and six hairline capability blocks (`lg:col-span-8`).
+   - *When to use*: FAQs, scope checklists, capability ledgers, or long-form lists needing a persistent action or scroll-spy anchor.
 4. **Contained 12-Column CTA Band (`CTABandSection`)**:
    - `rounded-card border border-border bg-surface p-8 sm:p-12 md:p-14` with `lg:grid-cols-12 gap-8 items-center`: left `lg:col-span-8` (eyebrow, H2, subtext), right `lg:col-span-4` (primary + secondary full-width buttons).
    - *When to use*: End-of-page conversion bands.

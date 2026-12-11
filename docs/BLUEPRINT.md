@@ -109,7 +109,7 @@ Formal, clear, confident. Short sentences. Talk about the customer's problem fir
 ## 3. Sitemap
 
 1. Home `/`
-2. Services `/services` and detail pages `/services/web-development`, `/services/ecommerce`, `/services/whatsapp-ai-automation`, `/services/custom-software`, `/services/cloud-support`
+2. Services `/services` and detail pages `/services/web-development`, `/services/custom-software`, `/services/integrations-automation`, `/services/deployment-hosting`, `/services/upgrades-and-fixes`, `/services/ongoing-support` (with permanent 308 redirects from `/services/ecommerce`, `/services/whatsapp-ai-automation`, and `/services/cloud-support`)
 3. Industries `/industries` with detail pages: clinics, real estate, restaurants, education, retail, manufacturing, professional services
 4. Work `/work` (concept projects now, real case studies later) and `/work/[slug]`
 5. Pricing `/pricing`
@@ -125,17 +125,17 @@ Global elements: sticky navbar with theme toggle and primary CTA, footer, floati
 
 ### 4.1 Global navbar
 
-Logo left; links Services, Industries, Work, Pricing, About, Blog; theme toggle (sun/moon, animated); primary button *Book a Free Consultation*. Transparent on top, becomes a blurred glass bar after 40px scroll. Services opens a mega-menu with five service tiles and short descriptions. Mobile: full-screen animated menu with staggered links.
+Logo left; links Services, Industries, Work, Pricing, About, Blog; theme toggle (sun/moon, animated); primary button *Book a Free Consultation*. Transparent on top, becomes a blurred glass bar after 40px scroll. Services opens a mega-menu with six service tiles (3×2 grid) and short descriptions. Mobile: full-screen animated menu with staggered links.
 
 ### 4.2 Home
 
 1. **Hero.** Left: label *Digital solutions for growing businesses*, H1 *Building What's Next.*, subtext *We design websites, automate operations and build custom software for businesses that want to grow without a technical team.* Buttons: *Book a Free Consultation* and *See Our Work*. Right: interactive 3D scene. Below: a small trust line *Websites. Automation. Software. Support.*
 2. **Problem strip.** Five short cards: not found online, manual orders, lost leads, repeated customer questions, inefficient processes. Each has an icon and a one-line promise.
-3. **Services overview.** Five cards (Web, E-commerce, WhatsApp and AI automation, Custom software, Cloud and support) with hover tilt and an animated arrow.
+3. **Services overview.** Six cards in a 3×2 grid (Website Design & Development, Custom Software, Integrations, Chatbots & Automation, Deployment & Hosting, Upgrades, Fixes & New Features, Ongoing Support & Care) with plain border transitions and an animated arrow.
 4. **How we work.** Four-step horizontal timeline that animates as you scroll: Discover, Design, Build, Support.
 5. **Industries.** Full-width horizontal segmented icon tab bar (`role="tablist"`, keyboard-navigable with `ArrowLeft`/`ArrowRight`/`Home`/`End`, horizontal snap scroll on mobile) above a fixed-height (`460px` desktop) detail card sourced from `content/industry-showcase.ts`. Left column: sector `tabLabel` eyebrow, one short outcome promise (`text-h2`), three concise check points, primary *Explore {tabLabel}* button, and *Talk to us* link. Right column: dot-grid preview stage with a live status card (sample business title, three staggered status rows with `Badge` pills) and an overlapping WhatsApp reminder bubble.
-6. **Interactive demo.** *See automation in action* fixed-size row (`620px` desktop height so neither column ever shifts during playback). Left column: heading, three benefit indicators (*Replies in seconds, 24/7*, *Books real slots and sends reminders*, *Saves every lead for you*) whose 24px circular check indicators light up in sync with the chat state machine, and *Explore WhatsApp & AI* button. Right column: dot-grid stage centering a fixed `320×560px` phone frame (header with `"CP"` avatar, `"CarePlus Clinic"`, `"Online"` status and reachable Pause/Play control; top-flowing compact chat bubbles; decorative bottom message input bar) paired with two floating spring-animated outcome cards (*Appointment booked* and *Lead saved*, stacked in reserved space below the phone on mobile).
-7. **Why EliavaTech.** Four value points with animated counters (use honest numbers only, such as 5 service lines, 24h target reply time, 2–3 weeks typical launch, 100% transparent ownership, and replace with real stats later).
+6. **Interactive demo.** *See automation in action* fixed-size row (`620px` desktop height so neither column ever shifts during playback). Left column: heading, three benefit indicators (*Replies in seconds, 24/7*, *Books real slots and sends reminders*, *Saves every lead for you*) whose 24px circular check indicators light up in sync with the chat state machine, and *Explore Integrations & AI* button. Right column: dot-grid stage centering a fixed `320×560px` phone frame (header with `"CP"` avatar, `"CarePlus Clinic"`, `"Online"` status and reachable Pause/Play control; top-flowing compact chat bubbles; decorative bottom message input bar) paired with two floating spring-animated outcome cards (*Appointment booked* and *Lead saved*, stacked in reserved space below the phone on mobile).
+7. **Why EliavaTech.** Four value points with animated counters (use honest numbers only, such as 6 service lines, 24h target reply time, 2–3 weeks typical launch, 100% transparent ownership, and replace with real stats later).
 8. **Work preview.** Three concept project cards with device mockups.
 9. **Founders preview.** Three responsibility-first founder cards (`focus` as the main H3 heading, `{name} · Co-founder` subtitle, 64px circular avatar with accent ring or optional `photo`, and one plain customer-facing `youllWorkWith` sentence from `content/founders.ts`), followed by a three-point promise strip (*Reply within one business day*, *You own your code, domain and data*, *Clear scope and price before we start*) and a link to About.
 10. **FAQ.** Two-column layout: sticky left column on desktop with the section heading and a *Still have a question?* help card (inline WhatsApp button, *Book a free call* button, and direct email link; ordered below the accordion on mobile), paired on the right with a divider-based `FAQAccordion` (17px Inter questions, rotating `ChevronDown` icon, and concise two-sentence answers).
@@ -143,15 +143,16 @@ Logo left; links Services, Industries, Work, Pricing, About, Blog; theme toggle 
 
 ### 4.3 Services
 
-Introductory header, then a grid of five service cards, then a comparison strip of what is included. Each detail page follows one template: headline and outcome, who it is for, what is included (checklist), process, tech used, sample deliverables, starting price, FAQ, CTA.
+Capability page organised around six lifecycle stages (`Build`, `Connect`, `Launch`, `Improve`, `Care`): hero, "Start where you are" 3-way intent selector (`TabStage` vertical), scroll-spy capability ledger with sticky index, "Already have a website or software?" review-first ledger, one hairline comparison table (with mobile stacked ledger view), FAQ, and CTA band. Each detail page follows one template: headline and outcome, who it is for + pricing hairline list, "If you already have this" checklist, what is included, process, tech used, sample deliverables, FAQ, related services (3 hairline rows), and CTA.
 
 Service content summary:
 
-- **Web development:** business sites, landing pages, booking sites, portfolios. Next.js, SEO-ready, mobile-first.
-- **E-commerce:** online stores, Razorpay payments, catalogues, inventory sync, shipping and GST invoicing.
-- **WhatsApp and AI automation:** WhatsApp Business API flows, lead capture, AI customer support, reminders, n8n workflows.
-- **Custom software:** CRM, inventory, billing, ERP modules, dashboards, customer portals.
-- **Cloud and support:** hosting, backups, monitoring, security updates, monthly support plans.
+- **01 Website Design & Development (`web-development`, Build):** custom business websites, booking portals, and online stores with Razorpay UPI checkout, variant inventory, and GST invoicing.
+- **02 Custom Software (`custom-software`, Build):** CRM, ERP modules, inventory, billing, and internal dashboards built around your team's workflow.
+- **03 Integrations, Chatbots & Automation (`integrations-automation`, Connect):** WhatsApp Business flows, grounded AI customer-support assistants, and tool integrations (Razorpay, Google Calendar, Sheets, CRM, email).
+- **04 Deployment & Hosting (`deployment-hosting`, Launch):** domain, Cloudflare DNS, SSL, Google Workspace email authentication (MX, SPF, DKIM, DMARC), production hosting, automated backups, and zero-downtime host migrations on accounts the client owns.
+- **05 Upgrades, Fixes & New Features (`upgrades-and-fixes`, Improve):** codebase review, bug fixing, speed/mobile/SEO improvements, security updates, and new features for existing websites or software without a full rebuild.
+- **06 Ongoing Support & Care (`ongoing-support`, Care):** monthly uptime monitoring, backups, security updates, and content edits for systems we built or existing modern React/Next.js projects onboarded after a code review.
 
 ### 4.4 Industries
 

@@ -1,67 +1,86 @@
 import type { Metadata } from "next";
+import { SERVICES_PAGE_FAQS } from "@/content/services";
 import { PageHero } from "@/components/layout/PageHero";
-import { Section } from "@/components/layout/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { ServicesPinnedStage } from "@/components/sections/services/ServicesPinnedStage";
-import { ServiceComparison } from "@/components/sections/services/ServiceComparison";
+import { ServicesIntentSelector } from "@/components/sections/services/ServicesIntentSelector";
+import { ServicesCapabilityLedger } from "@/components/sections/services/ServicesCapabilityLedger";
+import { ExistingSystemsSection } from "@/components/sections/services/ExistingSystemsSection";
+import { ServicesCompareTable } from "@/components/sections/services/ServicesCompareTable";
+import { FAQSection } from "@/components/sections/home/FAQSection";
 import { CTABandSection } from "@/components/sections/home/CTABandSection";
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Websites, E-commerce, WhatsApp and AI Services",
+  title: "Websites, Software, Integrations, Hosting and Support Services",
   description:
-    "Web development, e-commerce, WhatsApp and AI automation, custom software, and cloud support built for growing Indian businesses.",
+    "Build websites and software, connect WhatsApp and AI chatbots, set up hosting, fix existing systems, or get monthly care.",
   path: "/services",
-  ogTag: "Five Integrated Service Lines",
+  ogTag: "Six Ways We Help",
   keywords: [
     "website development company India",
-    "ecommerce website development",
-    "WhatsApp automation service",
     "custom software development",
+    "WhatsApp automation and AI chatbot",
+    "website fixes and upgrades",
+    "website maintenance plans India",
   ],
 });
 
 export default function ServicesPage() {
-  const breadcrumb = buildBreadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Services", path: "/services" },
-  ]);
+  const schemas = [
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+    ]),
+    buildFaqSchema(SERVICES_PAGE_FAQS),
+  ];
 
   return (
     <div className="flex flex-col">
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={schemas} />
 
       <PageHero
-        eyebrow="Five Integrated Service Lines"
-        title="Websites, automation and custom software built around your business"
-        description="Start with a search-ready website or WhatsApp flow, and add e-commerce or custom CRM as you grow."
+        eyebrow="What we do"
+        title="Build it, connect it, launch it, improve it, look after it"
+        description="Start something new, improve what you already run, or hand over day-to-day care. We work with your existing tools."
         actions={
-          <Button href="/contact" variant="primary" size="md" withArrow>
-            Book a Free Consultation
-          </Button>
+          <>
+            <Button href="/contact" variant="primary" size="md" withArrow>
+              Book a Free Consultation
+            </Button>
+            <Button
+              href="/contact?service=existing-system"
+              variant="ghost"
+              size="md"
+              withArrow
+            >
+              Send us what you have
+            </Button>
+          </>
         }
       />
 
-      {/* Scroll-Pinned Service Sequence */}
-      <Section className="bg-bg">
-        <div className="space-y-10 md:space-y-12">
-          <SectionHeading
-            eyebrow="Service Lines"
-            title="Scroll through each service to inspect deliverables and solved states"
-            description="Every service line connects cleanly with the rest of your stack."
-          />
+      <ServicesIntentSelector />
 
-          <ServicesPinnedStage />
-        </div>
-      </Section>
+      <ServicesCapabilityLedger />
 
-      {/* Card-Based & Table Service Comparison Section */}
-      <ServiceComparison />
+      <ExistingSystemsSection />
+
+      <ServicesCompareTable />
+
+      <FAQSection
+        items={SERVICES_PAGE_FAQS}
+        eyebrow="Services FAQ"
+        title="Common questions before you start"
+      />
 
       <CTABandSection />
     </div>
   );
 }
+
 

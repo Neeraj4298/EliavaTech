@@ -78,7 +78,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     id: "acceptance",
     heading: "1. Using This Website",
     paragraphs: [
-      "By using eliavatech.com you agree to these Terms of Service. Work for clients on web development, e-commerce, WhatsApp automation, custom software or monthly care plans is covered by a separate written Statement of Work (SOW) signed by both sides.",
+      "By using eliavatech.com you agree to these Terms of Service. Work for clients on website design and development, custom software, integrations and automation, deployment and hosting, upgrades and fixes, or ongoing support and care plans is covered by a separate written Statement of Work (SOW) signed by both sides.",
     ],
   },
   {

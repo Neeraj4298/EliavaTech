@@ -4,10 +4,11 @@ import * as React from "react";
 import Link from "next/link";
 import {
   Globe,
-  ShoppingBag,
-  MessageSquareCode,
   Boxes,
-  CloudCog,
+  Plug,
+  Server,
+  Wrench,
+  LifeBuoy,
   ArrowRight,
 } from "lucide-react";
 import { SERVICE_ITEMS, type ServiceNavItem } from "@/content/navigation";
@@ -15,28 +16,32 @@ import { TECH_CAPABILITIES } from "@/content/home";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
-import { TiltCard } from "@/components/motion/TiltCard";
 
 const iconMap: Record<
   ServiceNavItem["icon"],
   React.ComponentType<{ className?: string; strokeWidth?: number }>
 > = {
   Globe,
-  ShoppingBag,
-  MessageSquareCode,
   Boxes,
-  CloudCog,
+  Plug,
+  Server,
+  Wrench,
+  LifeBuoy,
 };
 
 export function ServicesOverviewSection() {
   return (
-    <Section id="services" className="cv-auto [--cv-height:1981px] md:[--cv-height:1839px] lg:[--cv-height:1317px]">
+    <Section
+      id="services"
+      className="cv-auto [--cv-height:1981px] md:[--cv-height:1839px] lg:[--cv-height:1317px]"
+    >
       <div className="space-y-14 md:space-y-16">
         <SectionHeading
-          eyebrow="Five Integrated Service Lines"
-          title="Everything you need to run a modern digital business"
-          description="Start with a search-ready website or WhatsApp flow, and add e-commerce or custom CRM as you grow."
+          eyebrow="Six Ways We Help"
+          title="Everything you need to build, improve and look after your systems"
+          description="Start something new, connect your tools, or hand over fixes and monthly care for what you already run."
           action={
             <Button href="/services" variant="secondary" size="md" withArrow>
               Compare All Services
@@ -45,21 +50,23 @@ export function ServicesOverviewSection() {
         />
 
         <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:auto-rows-fr gap-6 lg:gap-8">
-          {SERVICE_ITEMS.map((service, idx) => {
+          {SERVICE_ITEMS.map((service) => {
             const Icon = iconMap[service.icon];
             return (
-              <StaggerItem
-                key={service.slug}
-                className={
-                  idx === 0 ? "h-full md:col-span-2 lg:col-span-2" : "h-full"
-                }
-              >
-                <Link href={service.href} className="block h-full group">
-                  <TiltCard cursorLabel="View" className="h-full">
+              <StaggerItem key={service.slug} className="h-full">
+                <Link
+                  href={service.href}
+                  className="block h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-card"
+                >
+                  <Card
+                    variant="default"
+                    padding="lg"
+                    className="h-full transition-colors duration-200 group-hover:border-primary/40"
+                  >
                     <div className="flex h-full flex-col justify-between gap-8">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/12 text-primary transition-transform duration-200 group-hover:scale-105">
+                          <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/12 text-primary">
                             <Icon strokeWidth={1.5} className="h-5 w-5" />
                           </span>
                           <span className="inline-flex items-center rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs font-medium text-text-muted tabular-nums">
@@ -72,18 +79,6 @@ export function ServicesOverviewSection() {
                         <p className="text-small text-text-muted leading-relaxed">
                           {service.description}
                         </p>
-                        {idx === 0 && (
-                          <div className="flex flex-wrap items-center gap-2 pt-2">
-                            {["Next.js", "SEO-ready", "Mobile-first"].map((pill) => (
-                              <span
-                                key={pill}
-                                className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs text-text-muted"
-                              >
-                                {pill}
-                              </span>
-                            ))}
-                          </div>
-                        )}
                       </div>
 
                       <div className="pt-4 border-t border-border/60 flex items-center justify-between text-small font-medium text-primary">
@@ -94,7 +89,7 @@ export function ServicesOverviewSection() {
                         />
                       </div>
                     </div>
-                  </TiltCard>
+                  </Card>
                 </Link>
               </StaggerItem>
             );

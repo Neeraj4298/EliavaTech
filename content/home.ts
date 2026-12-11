@@ -163,8 +163,8 @@ export const PROBLEM_CARDS: ProblemCardData[] = [
     promise: "Take orders and UPI payments online.",
     outcome: "Paid by UPI",
     icon: "ClipboardList",
-    serviceLabel: "E-commerce",
-    serviceHref: "/services/ecommerce",
+    serviceLabel: "Websites & Stores",
+    serviceHref: "/services/web-development",
   },
   {
     id: "lost-leads",
@@ -172,8 +172,8 @@ export const PROBLEM_CARDS: ProblemCardData[] = [
     promise: "Every website and WhatsApp lead saved in one inbox.",
     outcome: "Every enquiry saved",
     icon: "UserMinus",
-    serviceLabel: "WhatsApp & AI",
-    serviceHref: "/services/whatsapp-ai-automation",
+    serviceLabel: "Integrations & AI",
+    serviceHref: "/services/integrations-automation",
   },
   {
     id: "repeated-questions",
@@ -181,8 +181,8 @@ export const PROBLEM_CARDS: ProblemCardData[] = [
     promise: "Answer timings and pricing automatically, any hour.",
     outcome: "Instant replies",
     icon: "MessageCircleQuestion",
-    serviceLabel: "WhatsApp & AI",
-    serviceHref: "/services/whatsapp-ai-automation",
+    serviceLabel: "Integrations & AI",
+    serviceHref: "/services/integrations-automation",
   },
   {
     id: "inefficient-processes",
@@ -267,13 +267,13 @@ export const WHATSAPP_DEMO_MESSAGES: WhatsAppChatMessage[] = [
 export const WHY_ELIAVA_STATS: StatPointData[] = [
   {
     id: "service-lines",
-    value: 5,
+    value: 6,
     suffix: " Lines",
     numberSuffix: "",
     unit: "lines",
-    label: "Integrated Service Lines",
+    label: "Lifecycle Service Lines",
     description:
-      "Websites, e-commerce, WhatsApp AI, custom CRM, and cloud care.",
+      "Websites and stores, custom software, integrations and AI, hosting, upgrades and fixes, and ongoing care.",
   },
   {
     id: "response-time",

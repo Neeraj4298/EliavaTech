@@ -5,7 +5,7 @@ import { getPublishedBlogPosts } from "@/lib/blog";
 
 /**
  * Section 9 - Dynamic XML Sitemap (`app/sitemap.ts`):
- * Lists all static marketing/legal pages, 5 services, 7 industries,
+ * Lists all static marketing/legal pages, 6 services, 7 industries,
  * 3 concept projects, and all MDX blog posts.
  */
 export default function sitemap(): MetadataRoute.Sitemap {

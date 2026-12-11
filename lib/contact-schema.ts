@@ -1,12 +1,41 @@
 import { z } from "zod";
 
 export const SERVICE_OPTIONS = [
-  { value: "web-development", label: "Web Development (from ₹9,999)" },
-  { value: "ecommerce", label: "E-commerce Store (from ₹34,999)" },
-  { value: "whatsapp-ai-automation", label: "WhatsApp & AI Automation (from ₹12,999)" },
-  { value: "custom-software", label: "Custom Software / CRM (from ₹49,999)" },
-  { value: "cloud-support", label: "Cloud & Monthly Care (from ₹1,499/mo)" },
+  {
+    value: "web-development",
+    label: "Website Design & Development (from ₹9,999)",
+  },
+  {
+    value: "custom-software",
+    label: "Custom Software / CRM (from ₹49,999)",
+  },
+  {
+    value: "integrations-automation",
+    label: "Integrations, Chatbots & Automation (from ₹12,999)",
+  },
+  {
+    value: "deployment-hosting",
+    label: "Deployment & Hosting (scoped after review)",
+  },
+  {
+    value: "upgrades-and-fixes",
+    label: "Upgrades, Fixes & New Features (scoped after review)",
+  },
+  {
+    value: "ongoing-support",
+    label: "Ongoing Support & Care (from ₹1,499/mo)",
+  },
+  {
+    value: "existing-system",
+    label: "Improve or fix what I already have (scoped after review)",
+  },
   { value: "not-sure", label: "Not sure yet, help me decide" },
+] as const;
+
+export const LEGACY_SERVICE_VALUES = [
+  "ecommerce",
+  "whatsapp-ai-automation",
+  "cloud-support",
 ] as const;
 
 export const BUDGET_OPTIONS = [
@@ -35,6 +64,7 @@ export const PRICING_BUDGET_OPTIONS = [
 export const SERVICE_VALUES = [
   ...SERVICE_OPTIONS.map((o) => o.value),
   ...PRICING_SERVICE_OPTIONS.map((o) => o.value),
+  ...LEGACY_SERVICE_VALUES,
 ] as unknown as [string, ...string[]];
 
 const BUDGET_VALUES = [

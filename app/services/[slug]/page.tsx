@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { SERVICES_DATA } from "@/content/services";
+import { PRICING_TIERS } from "@/content/pricing";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
+import { CheckList } from "@/components/ui/CheckList";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
 import { DashboardPreview } from "@/components/sections/DashboardPreview";
@@ -46,15 +48,32 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = SERVICES_DATA.find((item) => item.slug === slug);
-  if (!service) notFound();
+  const serviceIndex = SERVICES_DATA.findIndex((item) => item.slug === slug);
+  if (serviceIndex === -1) notFound();
+  const service = SERVICES_DATA[serviceIndex]!;
 
-  const initialTab =
-    service.slug === "ecommerce"
-      ? "orders"
-      : service.slug === "whatsapp-ai-automation"
-      ? "appointments"
-      : "leads";
+  const matchedTiers = PRICING_TIERS.filter((tier) =>
+    service.pricingTierIds.includes(tier.id)
+  );
+
+  const totalServices = SERVICES_DATA.length;
+  const prevIndex = (serviceIndex - 1 + totalServices) % totalServices;
+  const nextIndex = (serviceIndex + 1) % totalServices;
+  const careIndex = SERVICES_DATA.findIndex(
+    (s) => s.slug === "ongoing-support"
+  );
+
+  const relatedIndices: number[] = [];
+  for (const candidate of [prevIndex, nextIndex, careIndex, 0, 1, 2, 3, 4, 5]) {
+    if (
+      candidate >= 0 &&
+      candidate !== serviceIndex &&
+      !relatedIndices.includes(candidate)
+    ) {
+      relatedIndices.push(candidate);
+    }
+    if (relatedIndices.length === 3) break;
+  }
 
   const schemas = [
     buildServiceSchema({
@@ -75,14 +94,18 @@ export default async function ServiceDetailPage({
     <div className="flex flex-col">
       <JsonLd data={schemas} />
 
-      {/* PageHero with single right-slot visual at lg */}
       <PageHero
-        eyebrow={service.title}
+        eyebrow={`${service.group} · ${service.title}`}
         title={service.headline}
         description={service.outcome}
         actions={
           <>
-            <Button href="/contact" variant="primary" size="md" withArrow>
+            <Button
+              href={`/contact?service=${service.slug}`}
+              variant="primary"
+              size="md"
+              withArrow
+            >
               Book a Free Consultation
             </Button>
             <span className="inline-flex h-11 items-center rounded-lg border border-border bg-surface px-3.5 font-mono text-xs font-medium text-text tabular-nums">
@@ -103,22 +126,59 @@ export default async function ServiceDetailPage({
         }
         rightSlot={
           <DashboardPreview
-            initialTab={initialTab}
+            initialTab={service.previewTab}
             url={`portal.eliavatech.app/${service.slug}`}
             title={service.shortTitle}
           />
         }
       />
 
-      {/* 1. Who It Is For (bg-bg, 2-col: heading left, plain hairline list right, no card boxes) */}
+      {/* 1. Who It Is For + Pricing Hairline List */}
       <Section className="bg-bg">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-start">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 space-y-6">
             <SectionHeading
               eyebrow="Who It Is For"
               title="Built for teams ready to replace manual work"
-              description={service.priceNote}
+              description={
+                matchedTiers.length === 0 ? service.priceNote : undefined
+              }
             />
+
+            {matchedTiers.length > 0 && (
+              <div className="space-y-2.5 pt-2">
+                <p className="text-xs font-medium text-text-muted">Pricing</p>
+                <ul className="border-t border-border divide-y divide-border">
+                  {matchedTiers.map((tier) => (
+                    <li
+                      key={tier.id}
+                      className="flex flex-wrap items-baseline justify-between gap-3 py-3 text-small"
+                    >
+                      <span className="font-medium text-text">{tier.name}</span>
+                      <span className="flex items-baseline gap-2">
+                        <span className="font-mono text-xs font-semibold text-text tabular-nums">
+                          {tier.price}
+                        </span>
+                        <span className="text-xs text-text-muted">
+                          {tier.unit}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/pricing#custom-quote"
+                  className="inline-flex items-center gap-1.5 pt-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+                >
+                  <span>Request a custom quote</span>
+                  <ArrowRight
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5"
+                  />
+                </Link>
+              </div>
+            )}
           </div>
 
           <ul className="lg:col-span-7 border-t border-border divide-y divide-border">
@@ -136,6 +196,25 @@ export default async function ServiceDetailPage({
           </ul>
         </div>
       </Section>
+
+      {/* 1b. If you already have this */}
+      {service.existingSystemNote && (
+        <Section className="border-t border-border/60 bg-bg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-start">
+            <div className="lg:col-span-5">
+              <SectionHeading
+                eyebrow="If You Already Have This"
+                title="Working with your existing setup"
+                description={service.existingSystemNote}
+              />
+            </div>
+
+            <div className="lg:col-span-7 border-t border-border pt-5">
+              <CheckList items={service.existingSystemBullets} />
+            </div>
+          </div>
+        </Section>
+      )}
 
       {/* 2. What Is Included (bg-surface/40, CheckList in 2 columns, hairline-separated, no per-item boxes) */}
       <Section className="border-y border-border/60 bg-surface/40">
@@ -258,7 +337,64 @@ export default async function ServiceDetailPage({
         </div>
       </Section>
 
-      {/* 7. CTABandSection */}
+      {/* 7. Related Services (3 hairline link rows, no cards) */}
+      <Section className="border-t border-border/60 bg-bg">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-start">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              eyebrow="Related Services"
+              title="Continue across the lifecycle"
+              description="Move to the next stage or pair this with ongoing support."
+            />
+          </div>
+
+          <ul className="lg:col-span-7 border-t border-border divide-y divide-border">
+            {relatedIndices.map((idx) => {
+              const related = SERVICES_DATA[idx]!;
+              const num = String(idx + 1).padStart(2, "0");
+
+              return (
+                <li key={related.slug}>
+                  <Link
+                    href={`/services/${related.slug}`}
+                    className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-5 transition-colors duration-150 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-baseline gap-3">
+                        <span className="font-mono text-xs text-text-muted tabular-nums">
+                          {num}
+                        </span>
+                        <span className="text-xs text-text-muted">
+                          {related.group}
+                        </span>
+                      </div>
+                      <p className="font-heading text-lg font-semibold text-text group-hover:text-primary transition-colors">
+                        {related.title}
+                      </p>
+                      <p className="text-small text-text-muted">
+                        {related.outcomeShort}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-3 shrink-0 pt-1 sm:pt-0">
+                      <span className="font-mono text-xs text-text-muted tabular-nums">
+                        {related.startingPrice}
+                      </span>
+                      <ArrowRight
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                        className="h-4 w-4 text-text-muted transition-transform duration-150 group-hover:translate-x-1 group-hover:text-primary"
+                      />
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </Section>
+
+      {/* 8. CTABandSection */}
       <CTABandSection />
     </div>
   );

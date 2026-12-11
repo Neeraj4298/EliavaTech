@@ -1,4 +1,4 @@
-import { SERVICES_DATA } from "@/content/services";
+import { SERVICES_DATA, SERVICES_PAGE_FAQS } from "@/content/services";
 import { PRICING_FAQS, PRICING_HEADER, PRICING_TIERS } from "@/content/pricing";
 import { PROCESS_STEPS, HOME_FAQS } from "@/content/home";
 import { INDUSTRIES_DATA } from "@/content/industries";
@@ -63,7 +63,7 @@ export function buildEliavaSystemPrompt(): string {
       `- ${ind.title}: ${ind.bundle.map((b) => b.item).join(", ")}`
   ).join("\n");
 
-  const faqSummary = [...HOME_FAQS, ...PRICING_FAQS]
+  const faqSummary = [...HOME_FAQS, ...SERVICES_PAGE_FAQS, ...PRICING_FAQS]
     .map((f) => `Q: ${f.question}\nA: ${f.answer}`)
     .join("\n\n");
 
@@ -77,6 +77,7 @@ export function buildEliavaSystemPrompt(): string {
     "3. When a visitor wants a quote, custom estimate, or project discussion, politely ask for their Name, Email address, and a brief summary of their business need.",
     "4. Refuse any off-topic requests (e.g., general coding homework, essays, trivia, politics, or unrelated companies) politely and redirect to EliavaTech services.",
     "5. For anything you cannot answer with certainty, offer our consultation booking link (/contact) or WhatsApp chat.",
+    "6. We also work on existing websites and software (fixes, upgrades, integrations, hosting) after a short review.",
     "",
     "=== ELIAVATECH SERVICES ===",
     servicesSummary,
