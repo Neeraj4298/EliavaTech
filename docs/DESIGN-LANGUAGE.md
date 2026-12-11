@@ -133,3 +133,7 @@ This document codifies the visual, structural, typographic, and interaction rule
 - [ ] Forced dark sections (`data-theme="dark"`) ignoring the active theme.
 - [ ] `TiltCard` or hover lift (`-translate-y-0.5`) on content cards.
 - [ ] Repeated eyebrows duplicating the active tab label above a heading.
+- [ ] `opacity: 0` initial paint wrappers hiding SSR content or delaying LCP.
+- [ ] Full-screen route wipes (`PageTransition`) or wheel-hijacking scroll libraries (`Lenis`).
+- [ ] Non-existent external URLs (`demo.eliavatech.com`, `portal.eliavatech.app`) inside preview chrome.
+

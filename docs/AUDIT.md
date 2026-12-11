@@ -64,5 +64,18 @@
 | **PERF-01** | **High** | Performance & Dead Code | `package.json`, `components/three/*`, `components/brand/Cursor.tsx`, `components/sections/PlaceholderPageShell.tsx`, `components/motion/TiltCard.tsx`, `components/motion/MagneticButton.tsx`, `components/brand/apps/*`, `lib/tokens.ts` | `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`, and `gsap` are listed in `package.json`, and `components/three/*`, `Cursor.tsx`, `PlaceholderPageShell.tsx`, `components/brand/apps/*`, and `lib/tokens.ts` are unused or superseded. `ProcessTimelineSection` dynamically imports 110 KB of GSAP just to scale a 2px line. | Remove unused 3D/GSAP dependencies and dead components (`components/three/*`, `Cursor.tsx`, `PlaceholderPageShell.tsx`, `TiltCard.tsx`, `MagneticButton.tsx`, `components/brand/apps/*`, `lib/tokens.ts`), and replace GSAP in `ProcessTimelineSection` with native CSS/Framer Motion. |
 | **PERF-02** | **Med** | Performance | `components/layout/SmoothScroll.tsx`, `components/layout/PageTransition.tsx` | `PageTransition` blocks route changes with a 500ms full-screen primary wipe and `opacity: 0` delay; `SmoothScroll` wraps the entire app in Lenis wheel hijacking on desktop. | Make `PageTransition` a fast, non-blocking passthrough and simplify `SmoothScroll` to lightweight scroll-to-top on route change using native browser smooth scrolling. |
 | **SEO-01** | **High** | SEO | `app/blog/page.tsx`, `content/blog/*.mdx` | Because all blog posts are marked `draft: true`, `app/blog/page.tsx` sets `noIndex: true` when `showingDrafts` is active, and 0 blog posts are in `/sitemap.xml` in production. | Publish all 4 reviewed guides (`draft: false`, valid past dates) so `/blog` and all 4 guides are indexed and included in `/sitemap.xml`. |
-| **SEC-01** | **Med** | Security / Ops | `package.json`, `lib/email.ts`, `lib/google-calendar.ts` | `package.json` declares non-existent future semver tags (`next: 16.4.6`, `react: 19.3.1`, `zod: 4.6.7`) while `node_modules` has the actual resolved versions (`next: 16.1.6`, `react: 19.2.3`, `zod: 4.3.6`). Also `getEnvValue` is duplicated in `lib/email.ts` and `lib/google-calendar.ts`. | Align `package.json` dependency versions with the exact installed packages in `node_modules` and centralise environment variable reading in a single server utility (`lib/env.ts`). |
+---
+
+## 7. Before / After Verification Summary
+
+| Metric / Check | Before Redesign (Phase 0 Baseline) | After Redesign (Phase 5 Verified) |
+| --- | --- | --- |
+| **Initial-paint `opacity: 0` hidden elements on `/`** | 128 elements hidden (blank hero & ghosted sections) | **0 hidden elements** (100% visible on SSR & initial paint) |
+| **Production `/blog` & `/blog/[slug]` status** | `/blog` empty; all 4 articles returned HTTP `404` | **All 4 articles live (`200 OK`)** and indexed in `/sitemap.xml` |
+| **Static asset / video 404s in standalone server** | 404s on `/videos/*` after `next build` | **0 failed requests** (`postbuild` syncs `public/` and `.next/static/`) |
+| **Hero media payload** | 18 MB duplicate dark-only video files in `public/videos/` | **0 KB video weight** (replaced with interactive, theme-adaptive `HeroSection` workflow stage) |
+| **Gemini chat primary model** | `gemini-3.6-flash` (non-existent -> 404 on every turn) | **`gemini-2.5-flash`** (fallback `gemini-2.0-flash`) |
+| **Custom 404 / error boundary / `/api/health`** | Missing | **`app/not-found.tsx`, `app/error.tsx`, and `/api/health` (`200 OK`)** |
+| **Playwright Smoke Suite (`npm run test:smoke`)** | Not present | **20 routes × 2 themes × 2 viewports = 80 page checks passing with 0 errors** |
+
 

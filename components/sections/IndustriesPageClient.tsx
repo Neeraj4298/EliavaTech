@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useTheme } from "next-themes";
 import {
   ArrowRight,
   Briefcase,
@@ -11,8 +10,6 @@ import {
   Copy,
   Factory,
   GraduationCap,
-  Pause,
-  Play,
   Stethoscope,
   Store,
   UtensilsCrossed,
@@ -60,9 +57,36 @@ const INDUSTRY_OUTCOME_SENTENCE: Record<string, string> = {
     "Book consultations without the back-and-forth using an authority website, Google Meet booking, and automated intake.",
 };
 
-const VIDEO_INDUSTRY_SLUGS = new Set(["clinics", "real-estate", "retail"]);
+function IndustryMediaPanel({
+  industry,
+}: {
+  industry: IndustryDetailData;
+}) {
+  return (
+    <div className="relative aspect-[16/9] w-full rounded-card border border-border bg-surface-2/40 overflow-hidden">
+      <div className="flex h-full w-full items-center justify-center p-5 sm:p-8 pb-12 [&_div]:max-w-none [&_div]:h-full [&_div]:w-full [&_svg]:h-full [&_svg]:w-full [&_svg]:max-h-full">
+        <IndustrySystemDiagram slug={industry.slug} />
+      </div>
 
-const emptySubscribe = () => () => {};
+      {/* Bottom caption bar */}
+      <div className="absolute inset-x-3.5 bottom-3 z-20 flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center rounded-md border border-border bg-surface/95 px-2.5 py-1 text-xs text-text-muted">
+          Concept workflow diagram
+        </span>
+
+        {industry.conceptProjectSlug && (
+          <Link
+            href={`/work/${industry.conceptProjectSlug}`}
+            className="inline-flex items-center gap-1 rounded-md border border-primary/30 bg-surface/95 px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span>Open interactive concept demo</span>
+            <ArrowRight strokeWidth={1.75} className="h-3 w-3" aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function CopyExampleRow({ text }: { text: string }) {
   const [copied, setCopied] = React.useState(false);
@@ -118,180 +142,6 @@ function CopyExampleRow({ text }: { text: string }) {
     </div>
   );
 }
-function IndustryMediaPanel({
-  industry,
-}: {
-  industry: IndustryDetailData;
-}) {
-  const hasVideo =
-    Boolean(industry.conceptProjectSlug) &&
-    VIDEO_INDUSTRY_SLUGS.has(industry.slug);
-
-  const frameRef = React.useRef<HTMLDivElement>(null);
-  const videoRef = React.useRef<HTMLVideoElement>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const { resolvedTheme } = useTheme();
-
-  const hydrated = React.useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
-
-  const [inView, setInView] = React.useState(false);
-  const [hasEnteredView, setHasEnteredView] = React.useState(false);
-  const [paused, setPaused] = React.useState(false);
-  const [tabVisible, setTabVisible] = React.useState(true);
-
-  React.useEffect(() => {
-    if (!hasVideo) return;
-    const el = frameRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setInView(entry.isIntersecting);
-        if (entry.isIntersecting) {
-          setHasEnteredView(true);
-        }
-      },
-      { rootMargin: "120px 0px", threshold: 0.15 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasVideo]);
-
-  React.useEffect(() => {
-    if (!hasVideo) return;
-    const onVisibilityChange = () => {
-      setTabVisible(document.visibilityState === "visible");
-    };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    return () =>
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-  }, [hasVideo]);
-
-  const activeTheme = hydrated && resolvedTheme === "light" ? "light" : "dark";
-  const basePath = `/videos/industries/${industry.slug}-${activeTheme}`;
-  const posterPath = `${basePath}-poster.webp`;
-
-  const shouldPlay =
-    hasVideo &&
-    hydrated &&
-    !prefersReducedMotion &&
-    hasEnteredView &&
-    inView &&
-    !paused &&
-    tabVisible;
-
-  React.useEffect(() => {
-    if (!hasVideo) return;
-    const video = videoRef.current;
-    if (!video || prefersReducedMotion || !hasEnteredView) return;
-
-    if (video.networkState === HTMLMediaElement.NETWORK_EMPTY) {
-      video.load();
-    }
-
-    if (shouldPlay) {
-      video.play().catch(() => {
-        setPaused(true);
-      });
-    } else {
-      video.pause();
-    }
-  }, [hasVideo, shouldPlay, prefersReducedMotion, hasEnteredView, activeTheme]);
-
-  return (
-    <div
-      ref={frameRef}
-      className="relative aspect-[16/9] w-full rounded-card border border-border bg-surface-2/40 overflow-hidden"
-    >
-      {hasVideo ? (
-        <>
-          {prefersReducedMotion ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={posterPath}
-              alt=""
-              aria-hidden="true"
-              width={1280}
-              height={800}
-              loading="lazy"
-              className="h-full w-full object-cover object-top"
-            />
-          ) : (
-            <video
-              key={`${basePath}-${hasEnteredView ? "ready" : "idle"}`}
-              ref={videoRef}
-              aria-hidden="true"
-              muted
-              loop
-              playsInline
-              preload="none"
-              poster={posterPath}
-              width={1280}
-              height={800}
-              className="h-full w-full object-cover object-top"
-            >
-              {hasEnteredView && (
-                <>
-                  <source src={`${basePath}.webm`} type="video/webm" />
-                  <source src={`${basePath}.mp4`} type="video/mp4" />
-                </>
-              )}
-            </video>
-          )}
-
-          {!prefersReducedMotion && (
-            <button
-              type="button"
-              onClick={() => setPaused((prev) => !prev)}
-              aria-label={
-                paused
-                  ? `Play ${industry.title} concept project recording`
-                  : `Pause ${industry.title} concept project recording`
-              }
-              aria-pressed={paused}
-              className="absolute bottom-2.5 right-2.5 z-20 inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-muted transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface/95">
-                {paused ? (
-                  <Play
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 text-primary"
-                  />
-                ) : (
-                  <Pause
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 text-text"
-                  />
-                )}
-              </span>
-            </button>
-          )}
-        </>
-      ) : (
-        <div className="flex h-full w-full items-center justify-center p-5 sm:p-8 pb-11 [&_div]:max-w-none [&_div]:h-full [&_div]:w-full [&_svg]:h-full [&_svg]:w-full [&_svg]:max-h-full">
-          <IndustrySystemDiagram slug={industry.slug} />
-        </div>
-      )}
-
-      {/* Bottom-left caption */}
-      <div className="pointer-events-none absolute bottom-3 left-3.5 z-20">
-        <span className="inline-flex items-center rounded-md border border-border bg-surface/95 px-2.5 py-1 text-xs text-text-muted">
-          {hasVideo
-            ? "Concept project · screen recording"
-            : "Concept workflow diagram"}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 
 export function IndustriesPageClient() {
   const [activeSlug, setActiveSlug] = React.useState<string>(
